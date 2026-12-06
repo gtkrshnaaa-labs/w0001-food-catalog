@@ -1,0 +1,15 @@
+{
+  "name": "crumb-and-co-food-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Joyful artisan food catalog with search, filters, favorites, and a tasting tray.",
+  "scripts": {
+    "serve": "python3 -m http.server 4310 --bind 127.0.0.1",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2"
+  }
+}
