@@ -107,7 +107,7 @@ test('dish modal traps focus, adds to tray, and restores focus on close', async 
   await expect(page.locator('[data-close-modal]')).toBeFocused();
 
   await page.locator('[data-modal-add]').click();
-  await expect(page.locator('[data-modal-add]')).toContainText('Add another (1 in tray)');
+  await expect(page.locator('[data-modal-add]')).toContainText('Add another (1)');
 
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();

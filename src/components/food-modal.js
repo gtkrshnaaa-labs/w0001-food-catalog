@@ -83,7 +83,7 @@
       favButton.innerHTML = `${HEART_ICON} ${isFav ? 'Saved to favorites' : 'Save favorite'}`;
       favButton.classList.toggle('is-saved', isFav);
       addButton.innerHTML = `${PLUS_ICON} ${
-        trayQty > 0 ? `Add another (${trayQty} in tray)` : 'Add to tasting tray'
+        trayQty > 0 ? `Add another (${trayQty})` : 'Add to tray'
       }`;
     }
 
@@ -141,30 +141,32 @@
             </div>
 
             <div class="modal-info">
-              <div class="modal-info__header">
-                <div>
-                  <p class="modal-info__kicker">${item.category} &middot; ${item.prepTime} prep</p>
-                  <h2 id="modal-dish-title" class="modal-info__title">${item.name}</h2>
+              <div class="modal-info__scroll">
+                <div class="modal-info__header">
+                  <div>
+                    <p class="modal-info__kicker">${item.category} &middot; ${item.prepTime} prep</p>
+                    <h2 id="modal-dish-title" class="modal-info__title">${item.name}</h2>
+                  </div>
+                  <span class="modal-info__price">$${item.price.toFixed(2)}</span>
                 </div>
-                <span class="modal-info__price">$${item.price.toFixed(2)}</span>
-              </div>
 
-              <p class="modal-info__meta">${item.calories} kcal &middot; ${item.dietary.join(' &middot; ')}</p>
-              <p class="modal-info__desc">${item.description}</p>
+                <p class="modal-info__meta">${item.calories} kcal &middot; ${item.dietary.join(' &middot; ')}</p>
+                <p class="modal-info__desc">${item.description}</p>
 
-              <div class="modal-section">
-                <h3 class="modal-section__label">Key ingredients</h3>
-                <div class="modal-chips">
-                  ${item.ingredients.map((ingredient) => `<span class="meta-chip">${ingredient}</span>`).join('')}
+                <div class="modal-section">
+                  <h3 class="modal-section__label">Key ingredients</h3>
+                  <div class="modal-chips">
+                    ${item.ingredients.map((ingredient) => `<span class="meta-chip">${ingredient}</span>`).join('')}
+                  </div>
                 </div>
-              </div>
 
-              <div class="modal-section">
-                <h3 class="modal-section__label">Taste profile</h3>
-                <div class="taste-meters">
-                  ${renderMeterRow('Sweetness', item.tasteProfile.sweet)}
-                  ${renderMeterRow('Savory', item.tasteProfile.savory)}
-                  ${renderMeterRow('Richness', item.tasteProfile.richness)}
+                <div class="modal-section">
+                  <h3 class="modal-section__label">Taste profile</h3>
+                  <div class="taste-meters">
+                    ${renderMeterRow('Sweetness', item.tasteProfile.sweet)}
+                    ${renderMeterRow('Savory', item.tasteProfile.savory)}
+                    ${renderMeterRow('Richness', item.tasteProfile.richness)}
+                  </div>
                 </div>
               </div>
 
@@ -173,9 +175,7 @@
                   ${HEART_ICON} ${isFav ? 'Saved to favorites' : 'Save favorite'}
                 </button>
                 <button type="button" class="btn btn--primary" data-modal-add>
-                  ${PLUS_ICON} ${
-                    trayQty > 0 ? `Add another (${trayQty} in tray)` : 'Add to tasting tray'
-                  }
+                  ${PLUS_ICON} ${trayQty > 0 ? `Add another (${trayQty})` : 'Add to tray'}
                 </button>
               </div>
             </div>
