@@ -201,66 +201,133 @@ p {
 }
 
 .kitchen-notes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 64px;
+  position: relative;
+  background:
+    radial-gradient(ellipse 55% 80% at 88% -10%, rgba(255, 255, 255, 0.55), transparent 65%),
+    var(--bg-butter);
+  border-top: 1px solid rgba(44, 27, 18, 0.16);
+  border-bottom: 1px solid rgba(44, 27, 18, 0.16);
 }
 
-.kitchen-note {
+.kitchen-notes__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 58px 24px 54px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.kitchen-notes__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b4a1e;
+}
+
+.kitchen-notes__eyebrow::before {
+  content: '';
+  width: 30px;
+  height: 2px;
+  background: var(--accent-tomato);
+}
+
+.kitchen-notes__title {
+  max-width: 17ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+.kitchen-notes__lede {
+  max-width: 54ch;
+  margin-top: 20px;
+  font-size: 0.98rem;
+  color: #5d4436;
+}
+
+.kitchen-notes__aside {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 22px;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
+  gap: 30px;
+  padding-top: 6px;
+  padding-left: 36px;
+  border-left: 1px solid rgba(44, 27, 18, 0.24);
 }
 
-.kitchen-note:nth-child(1) {
-  background: var(--bg-butter-soft);
-}
-
-.kitchen-note:nth-child(2) {
-  background: var(--bg-pistachio-soft);
-}
-
-.kitchen-note:nth-child(3) {
-  background: var(--bg-berry-soft);
-}
-
-.kitchen-note__icon {
+.kitchen-notes__stamp {
   display: grid;
-  place-items: center;
+  place-content: center;
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--bg-surface);
-  box-shadow: 0 4px 10px -4px rgba(44, 27, 18, 0.18);
-}
-
-.kitchen-note__icon--sun {
-  color: var(--accent-saffron);
-}
-
-.kitchen-note__icon--leaf {
-  color: var(--accent-pistachio);
-}
-
-.kitchen-note__icon--heart {
-  color: var(--accent-berry);
-}
-
-.kitchen-note__title {
-  font-family: var(--font-display);
-  font-size: 1.06rem;
+  width: 96px;
+  height: 96px;
+  border: 1.5px solid var(--accent-tomato);
+  border-radius: 50%;
+  color: #9c2f10;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.56rem;
   font-weight: 700;
-  margin-bottom: 4px;
+  line-height: 1.3;
+  transform: rotate(7deg);
 }
 
-.kitchen-note__text {
-  font-size: 0.86rem;
-  color: var(--ink-secondary);
+.kitchen-notes__stamp strong {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.kitchen-notes__facts {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.kitchen-notes__facts div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(44, 27, 18, 0.2);
+}
+
+.kitchen-notes__facts div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.kitchen-notes__facts div:last-child {
+  padding-bottom: 0;
+}
+
+.kitchen-notes__facts dt {
+  padding-top: 2px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b4a1e;
+}
+
+.kitchen-notes__facts dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .site-footer {
@@ -360,12 +427,21 @@ p {
     text-align: left;
   }
 
-  .kitchen-notes {
+  .kitchen-notes__inner {
     grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 44px 24px 42px;
   }
 
-  .kitchen-note {
-    align-items: center;
+  .kitchen-notes__title {
+    max-width: 20ch;
+  }
+
+  .kitchen-notes__aside {
+    padding-top: 26px;
+    padding-left: 0;
+    border-top: 1px solid rgba(44, 27, 18, 0.24);
+    border-left: 0;
   }
 }
 
@@ -406,8 +482,17 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .kitchen-notes {
-    margin-top: 48px;
+  .kitchen-notes__inner {
+    padding: 36px 16px 34px;
+  }
+
+  .kitchen-notes__aside {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .kitchen-notes__facts {
+    width: 100%;
   }
 
   .site-footer__inner {

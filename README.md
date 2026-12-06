@@ -1,6 +1,6 @@
 # Crumb & Co. - Joyful Artisan Food Catalog
 
-A warm, tactile food catalog built with semantic HTML, modular CSS, and dependency-free classic JavaScript. The interface pairs a sunny kitchen palette with 3D food photography, live search, category filters, favorites, a dish detail modal, and a persistent tasting tray.
+A warm, tactile food catalog built with semantic HTML, modular CSS, and dependency-free classic JavaScript. The interface pairs a sunny kitchen palette with procedurally rendered 3D dish illustrations, live search, category filters, favorites, a dish detail modal, and a persistent tasting tray.
 
 The app renders directly from `file://` without a build step, and ships with a hardened nginx container plus Playwright coverage for the full interaction surface.
 
@@ -11,9 +11,9 @@ The app renders directly from `file://` without a build step, and ships with a h
 - **Dish detail modal**: ingredients, prep time, calories, dietary tags, and taste profile meters.
 - **Tasting tray drawer**: increment, decrement, clear, and place a tasting order with `localStorage` persistence.
 - **Favorites**: save dishes locally across reloads.
-- **Joyful design system**: Fraunces display type, DM Sans UI type, butter and tomato accents, category-tinted cards, marquee strip, and kitchen promise cards.
+- **Joyful design system**: Fraunces display type, DM Sans UI type, butter and tomato accents, category-tinted cards, an editorial kitchen-notes band, and a lively ingredient marquee.
 - **Accessibility**: skip link, visible focus rings, focus trap, Escape handling, focus restoration, live regions, and zero WCAG AA or best-practice violations in the automated axe checks.
-- **Performance**: 720px WebP food photography, intrinsic image dimensions, and a total image payload under 250KB.
+- **Performance**: eight 900px 8-bit PNG dish renders, one SVG fallback, intrinsic dimensions, and a total image payload under 220KB.
 
 ## Architecture
 
@@ -35,8 +35,25 @@ w0001-food-catalog/
 │   ├── favicon.svg
 │   └── images/
 │       └── food/
+│           ├── avocado-egg-toast.png
+│           ├── brioche-berry-pancakes.png
+│           ├── chicken-katsu-sando.png
+│           ├── dish-placeholder.svg
+│           ├── iced-caramel-latte.png
+│           ├── matcha-cream-croissant.png
+│           ├── strawberry-mochi-donut.png
+│           ├── truffle-mushroom-ramen.png
+│           └── yuzu-sparkling-lemonade.png
 ├── scripts/
 │   └── host-budget.sh
+├── tools/
+│   ├── food-renderer/
+│   │   ├── index.html
+│   │   ├── materials.js
+│   │   ├── renderer.js
+│   │   └── models/
+│   ├── optimize-food.py
+│   └── render-food.js
 ├── src/
 │   ├── main.js
 │   ├── data/
@@ -59,7 +76,9 @@ w0001-food-catalog/
 ├── tasks/
 └── tests/
     ├── e2e/
-    │   └── catalog.spec.js
+    │   ├── catalog.spec.js
+    │   ├── capture-evidence.js
+    │   └── finalize-evidence.js
     └── verifications/
 ```
 
@@ -105,7 +124,7 @@ npx playwright test
 
 On a machine that already has a matching Chromium cache, the install command is a no-op.
 
-Coverage includes HTTP and `file://` rendering, search and category filters, empty states, modal focus trapping and restoration, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, and axe accessibility audits.
+Coverage includes HTTP and `file://` rendering, the eight-render asset set, search and category filters, empty states, modal focus trapping and restoration, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, and axe accessibility audits.
 
 ## Verification Evidence
 
@@ -115,6 +134,18 @@ The [global verification report](tests/verifications/GLOBAL_VERIFICATION.md) lis
 
 ## Design Notes
 
-The visual direction is a sunlit neighborhood bakery: warm cream canvases, butter highlights, tomato CTAs, berry and pistachio accents, editorial Fraunces headlines, and rounded tactile surfaces. Cards inherit a category tint while keeping text contrast at WCAG AA.
+The visual direction is a sunlit neighborhood bakery with an editorial backbone: warm cream canvases, butter highlights, tomato CTAs, berry and pistachio accents, Fraunces headlines, hairline rules, and a full-width kitchen-notes band instead of a generic three-card feature grid. Cards inherit a category tint while keeping text contrast at WCAG AA.
 
-All images are locally served WebP assets derived from the original 1024px sources and resized to 720px for a crisp 2x rendering on cards and hero media.
+The dish media is authored in code. `tools/food-renderer` builds each dish from Three.js primitives, renders it with warm studio lighting and contact shadows, and snapshots the WebGL canvas to a transparent PNG. The PNGs are quantized to a 256-color palette at 900px for a crisp 2x rendering while keeping the whole set near 200KB. A single hand-authored `dish-placeholder.svg` is used only when a render fails to load.
+
+### Why PNG instead of SVG
+
+Three.js can render true 3D geometry with lighting, shadows, and transparency to a raster canvas. Its optional `SVGRenderer` can emit SVG nodes, but it drops most lighting and shadow behavior and produces large, brittle DOM output. A PNG snapshot preserves the intended material and lighting, while the flat SVG placeholder covers failure states.
+
+### Re-rendering the dish set
+
+```bash
+npm run render:food
+```
+
+The script starts a temporary local server, launches headless Chromium with WebGL enabled, writes the eight PNGs, and runs `tools/optimize-food.py` to quantize them. It requires the pinned `three` devDependency and Pillow. Runtime delivery remains dependency-free: the container only serves the generated PNGs and the SVG fallback.
