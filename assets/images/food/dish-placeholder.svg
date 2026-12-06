@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="dish-placeholder-title">
+  <title id="dish-placeholder-title">Dish placeholder illustration</title>
+
+  <defs>
+    <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE9A8" />
+      <stop offset="0.58" stop-color="#FFD66B" />
+      <stop offset="1" stop-color="#F2B338" />
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="0.7" stop-color="#FFF8EC" />
+      <stop offset="1" stop-color="#F3E3D0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7E5CD" />
+      <stop offset="1" stop-color="#E4CCB2" />
+    </linearGradient>
+    <radialGradient id="shine" cx="0.36" cy="0.24" r="0.68">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.82" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="400" cy="668" rx="252" ry="30" fill="#2C1B12" opacity="0.1" />
+
+  <ellipse cx="400" cy="628" rx="272" ry="76" fill="url(#rim)" />
+  <ellipse cx="400" cy="616" rx="252" ry="68" fill="url(#plate)" />
+  <ellipse cx="400" cy="606" rx="196" ry="48" fill="#FFF8EC" stroke="#EBD8C1" stroke-width="3" />
+
+  <path
+    d="M176 606C176 434 276 318 400 318C524 318 624 434 624 606Z"
+    fill="url(#dome)"
+    stroke="#E2A838"
+    stroke-width="4"
+  />
+  <path
+    d="M176 606C176 434 276 318 400 318C524 318 624 434 624 606Z"
+    fill="url(#shine)"
+  />
+  <path d="M170 606H630" stroke="#BC3B18" stroke-width="18" stroke-linecap="round" />
+
+  <circle cx="400" cy="306" r="28" fill="#BC3B18" />
+  <circle cx="390" cy="297" r="8" fill="#FFF8EC" opacity="0.55" />
+
+  <path
+    d="M247 548C252 444 316 374 398 350"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="20"
+    stroke-linecap="round"
+    opacity="0.32"
+  />
+
+  <path d="M652 330L662 356L688 366L662 376L652 402L642 376L616 366L642 356Z" fill="#B3244C" />
+  <path d="M158 362L165 380L183 387L165 394L158 412L151 394L133 387L151 380Z" fill="#3D6B31" opacity="0.85" />
+  <circle cx="618" cy="250" r="8" fill="#BC3B18" opacity="0.6" />
+  <circle cx="190" cy="488" r="6" fill="#BC3B18" opacity="0.45" />
+
+  <path d="M598 586C626 556 664 548 690 560C678 594 644 614 602 604Z" fill="#3D6B31" opacity="0.82" />
+  <path d="M692 558C662 562 638 574 620 594" fill="none" stroke="#2F5626" stroke-width="5" stroke-linecap="round" opacity="0.55" />
+</svg>

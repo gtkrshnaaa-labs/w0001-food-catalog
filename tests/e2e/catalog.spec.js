@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { AxeBuilder } = require('@axe-core/playwright');
@@ -31,6 +32,30 @@ test('renders the full catalog over HTTP without console errors', async ({ page 
   await expect(page.locator('.hero__title')).toContainText('Good food');
   await expect(page.locator('.brand__name')).toHaveText('Crumb & Co.');
   await expectAllImagesLoaded(page);
+
+  const foodAssets = fs
+    .readdirSync(path.resolve(__dirname, '../../assets/images/food'))
+    .sort();
+  expect(foodAssets).toEqual(
+    [
+      'avocado-egg-toast.png',
+      'brioche-berry-pancakes.png',
+      'chicken-katsu-sando.png',
+      'dish-placeholder.svg',
+      'iced-caramel-latte.png',
+      'matcha-cream-croissant.png',
+      'strawberry-mochi-donut.png',
+      'truffle-mushroom-ramen.png',
+      'yuzu-sparkling-lemonade.png',
+    ].sort()
+  );
+
+  const cardSources = await page.$$eval('.food-card [data-dish-image]', (images) =>
+    Array.from(new Set(images.map((image) => image.getAttribute('src'))))
+  );
+  expect(cardSources).toHaveLength(8);
+  expect(cardSources.every((source) => source.endsWith('.png'))).toBe(true);
+
   expect(errors).toEqual([]);
 });
 

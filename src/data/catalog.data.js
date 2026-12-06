@@ -1,6 +1,8 @@
 (function (App) {
   'use strict';
 
+  const PLACEHOLDER_IMAGE = './assets/images/food/dish-placeholder.svg';
+
   const CATEGORIES = [
     { id: 'all', label: 'Everything' },
     { id: 'breakfast', label: 'Breakfast' },
@@ -20,7 +22,7 @@
       calories: 520,
       badge: 'House Favorite',
       featured: true,
-      image: './assets/images/food/brioche-berry-pancakes.webp',
+      image: './assets/images/food/brioche-berry-pancakes.png',
       description:
         'Three cloud-soft brioche pancakes layered with macerated strawberries, wild blueberries, whipped vanilla bean cream, and pure maple syrup.',
       ingredients: ['Brioche Batter', 'Strawberries', 'Blueberries', 'Vanilla Cream', 'Maple Syrup'],
@@ -36,7 +38,7 @@
       calories: 380,
       badge: 'Freshly Baked',
       featured: false,
-      image: './assets/images/food/matcha-cream-croissant.webp',
+      image: './assets/images/food/matcha-cream-croissant.png',
       description:
         'Twenty-seven layers of cultured French butter pastry filled with ceremonial Uji matcha diplomat cream and finished with a delicate matcha dusting.',
       ingredients: ['Cultured Butter', 'Uji Matcha', 'Custard Cream', 'Stoneground Flour'],
@@ -52,7 +54,7 @@
       calories: 640,
       badge: 'Chef Pick',
       featured: false,
-      image: './assets/images/food/chicken-katsu-sando.webp',
+      image: './assets/images/food/chicken-katsu-sando.png',
       description:
         'Golden panko-crusted chicken thigh tucked between toasted Japanese milk bread with crisp shredded cabbage and house-brewed tonkatsu glaze.',
       ingredients: ['Milk Bread', 'Chicken Thigh', 'Panko', 'Shredded Cabbage', 'Tonkatsu Sauce'],
@@ -68,7 +70,7 @@
       calories: 590,
       badge: 'Warm Bowl',
       featured: false,
-      image: './assets/images/food/truffle-mushroom-ramen.webp',
+      image: './assets/images/food/truffle-mushroom-ramen.png',
       description:
         'Silky roasted mushroom and kombu broth poured over springy wheat noodles, topped with seared shiitake, soft-boiled ajitama egg, and black truffle oil.',
       ingredients: ['Wheat Noodles', 'Shiitake & Maitake', 'Ajitama Egg', 'Black Truffle Oil', 'Nori'],
@@ -84,7 +86,7 @@
       calories: 290,
       badge: 'Sweet Treat',
       featured: false,
-      image: './assets/images/food/strawberry-mochi-donut.webp',
+      image: './assets/images/food/strawberry-mochi-donut.png',
       description:
         'Chewy tapioca-flour ring glazed in bright strawberry icing and sprinkled with crisp freeze-dried berry crumble.',
       ingredients: ['Sweet Rice Flour', 'Strawberry Glaze', 'Freeze-Dried Berries', 'Vanilla'],
@@ -100,7 +102,7 @@
       calories: 210,
       badge: 'Signature Sip',
       featured: false,
-      image: './assets/images/food/iced-caramel-latte.svg',
+      image: './assets/images/food/iced-caramel-latte.png',
       description:
         'Double-shot single-origin espresso poured over crystal ice and creamy barista oat milk, swirled with burnt-sugar salted caramel.',
       ingredients: ['Single-Origin Espresso', 'Barista Oat Milk', 'Salted Caramel', 'Sea Salt'],
@@ -116,7 +118,7 @@
       calories: 460,
       badge: 'Morning Classic',
       featured: false,
-      image: './assets/images/food/avocado-egg-toast.webp',
+      image: './assets/images/food/avocado-egg-toast.png',
       description:
         'Thick-cut griddled brioche topped with smashed Hass avocado, a runny sunny-side-up egg, Aleppo chili flakes, and flaky sea salt.',
       ingredients: ['Griddled Brioche', 'Hass Avocado', 'Pasture-Raised Egg', 'Aleppo Pepper', 'Lemon'],
@@ -132,7 +134,7 @@
       calories: 110,
       badge: 'Refreshing',
       featured: false,
-      image: './assets/images/food/yuzu-sparkling-lemonade.webp',
+      image: './assets/images/food/yuzu-sparkling-lemonade.png',
       description:
         'Bright Japanese yuzu citrus juice shaken with raw wildflower honey, topped with crisp sparkling water and fresh garden mint.',
       ingredients: ['Yuzu Juice', 'Sparkling Water', 'Wildflower Honey', 'Fresh Mint'],
@@ -141,6 +143,7 @@
     },
   ];
 
+  App.PLACEHOLDER_IMAGE = PLACEHOLDER_IMAGE;
   App.CATEGORIES = CATEGORIES;
   App.FOOD_ITEMS = FOOD_ITEMS;
 })(window.CrumbApp = window.CrumbApp || {});

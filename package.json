@@ -5,11 +5,13 @@
   "description": "Joyful artisan food catalog with search, filters, favorites, and a tasting tray.",
   "scripts": {
     "serve": "python3 -m http.server 4310 --bind 127.0.0.1",
+    "render:food": "node tools/render-food.js && python3 tools/optimize-food.py",
     "test": "playwright test",
     "test:headed": "playwright test --headed"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.2",
+    "three": "0.187.0"
   }
 }

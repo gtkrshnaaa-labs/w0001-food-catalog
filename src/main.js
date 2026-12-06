@@ -56,7 +56,23 @@
     document.querySelector(`[data-item-id="${reference.itemId}"] ${selector}`)?.focus();
   }
 
+  function installDishImageFallback() {
+    const placeholderUrl = new URL(App.PLACEHOLDER_IMAGE, document.baseURI).href;
+
+    document.addEventListener(
+      'error',
+      (event) => {
+        const image = event.target;
+        if (!(image instanceof HTMLImageElement) || !image.matches('[data-dish-image]')) return;
+        if (image.src === placeholderUrl) return;
+        image.src = App.PLACEHOLDER_IMAGE;
+      },
+      true
+    );
+  }
+
   function initApp() {
+    installDishImageFallback();
     const store = createCatalogState(FOOD_ITEMS);
 
     const headerRoot = document.getElementById('site-header');

@@ -100,10 +100,11 @@
                     src="${item.image}"
                     alt="${item.name}"
                     class="tray-item__img"
-                    width="56"
-                    height="56"
+                    width="900"
+                    height="900"
                     loading="lazy"
                     decoding="async"
+                    data-dish-image
                   />
                   <div class="tray-item__info">
                     <p class="tray-item__name">${item.name}</p>

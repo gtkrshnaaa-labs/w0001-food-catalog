@@ -32,9 +32,10 @@
           src="${item.image}"
           alt="${item.name}"
           class="food-card__img"
-          width="720"
-          height="720"
+          width="900"
+          height="900"
           decoding="async"
+          data-dish-image
         />
         <span class="food-card__badge">
           <span class="food-card__badge-dot" aria-hidden="true"></span>

@@ -18,14 +18,14 @@
       <div class="hero__content">
         <p class="hero__eyebrow">
           <span class="hero__dot" aria-hidden="true"></span>
-          Freshly crafted every morning
+          Ovens on at 6:30
         </p>
         <h1 class="hero__title">
           Good food.<br />
           <span class="hero__highlight">Sunny mood.</span>
         </h1>
         <p class="hero__subtitle">
-          A small-batch menu of warm plates, buttery pastries, and cheerful sips. Pick a craving, peek at every ingredient, and build your tasting tray.
+          Pancakes with too much maple, croissants with ceremonial matcha, and a ramen bowl worth staying for. Build a tray and we will plate it at the counter.
         </p>
         <div class="hero__actions">
           <button type="button" class="btn btn--primary" data-hero-explore>
@@ -41,15 +41,15 @@
         <ul class="hero__facts">
           <li>
             <strong>${totalCount}</strong>
-            <span>small-batch dishes</span>
+            <span>dishes made today</span>
           </li>
           <li>
-            <strong>7am</strong>
-            <span>oven warm</span>
+            <strong>6:30</strong>
+            <span>ovens on</span>
           </li>
           <li>
-            <strong>100%</strong>
-            <span>real ingredients</span>
+            <strong>In-house</strong>
+            <span>bread, broth, caramel</span>
           </li>
         </ul>
       </div>
@@ -68,11 +68,12 @@
               src="${featuredItem.image}"
               alt="${featuredItem.name}"
               class="hero__showcase-img"
-              width="720"
-              height="720"
+              width="900"
+              height="900"
               loading="eager"
               fetchpriority="high"
               decoding="async"
+              data-dish-image
             />
             <div class="hero__showcase-meta">
               <div>
