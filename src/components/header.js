@@ -30,7 +30,7 @@ export function createHeader(root, store) {
           <input
             type="search"
             class="search-field__input"
-            placeholder="Search pastries, bowls, sips..."
+            placeholder="Search dishes, flavors..."
             data-search-input
             autocomplete="off"
           />
