@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFF9F2" />
+      <stop offset="100%" stop-color="#FFF4E6" />
+    </radialGradient>
+    <linearGradient id="cupGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
+      <stop offset="20%" stop-color="#FFF7EE" stop-opacity="0.35" />
+      <stop offset="80%" stop-color="#FFEAD5" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.65" />
+    </linearGradient>
+    <linearGradient id="latteBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E6C29F" />
+      <stop offset="45%" stop-color="#C98A5B" />
+      <stop offset="100%" stop-color="#7B4323" />
+    </linearGradient>
+    <linearGradient id="caramel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+    <radialGradient id="foam" cx="45%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F5E6D3" />
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#2B1E16" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg)" />
+  <ellipse cx="200" cy="336" rx="86" ry="18" fill="#2B1E16" opacity="0.1" />
+
+  <g filter="url(#shadow)">
+    <!-- Cup body -->
+    <path d="M128 128 L272 128 L250 318 C248 328 238 334 226 334 L174 334 C162 334 152 328 150 318 Z" fill="url(#latteBody)" />
+
+    <!-- Caramel swirl -->
+    <path d="M142 185 Q175 210 200 190 T256 205 L252 238 Q210 250 185 225 T146 235 Z" fill="url(#caramel)" opacity="0.78" />
+
+    <!-- Ice cubes -->
+    <rect x="155" y="142" width="38" height="36" rx="10" transform="rotate(-12 174 160)" fill="#FFFFFF" opacity="0.72" />
+    <rect x="202" y="146" width="40" height="38" rx="10" transform="rotate(14 222 165)" fill="#FFFFFF" opacity="0.65" />
+    <rect x="176" y="176" width="36" height="34" rx="9" transform="rotate(6 194 193)" fill="#FFFFFF" opacity="0.55" />
+
+    <!-- Glass overlay -->
+    <path d="M128 128 L272 128 L250 318 C248 328 238 334 226 334 L174 334 C162 334 152 328 150 318 Z" fill="url(#cupGlass)" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.75" />
+
+    <!-- Whipped oat foam dome -->
+    <path d="M122 132 C122 92 158 72 200 72 C242 72 278 92 278 132 C278 144 260 148 200 148 C140 148 122 144 122 132 Z" fill="url(#foam)" />
+    <path d="M156 102 Q185 88 212 104 T252 108" fill="none" stroke="url(#caramel)" stroke-width="7" stroke-linecap="round" />
+
+    <!-- Straw -->
+    <rect x="214" y="42" width="14" height="96" rx="7" transform="rotate(14 221 90)" fill="#E85D04" />
+    <rect x="217" y="45" width="4" height="90" rx="2" transform="rotate(14 221 90)" fill="#FF9E64" opacity="0.7" />
+  </g>
+</svg>
