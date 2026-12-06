@@ -1,8 +1,60 @@
 (function (App) {
   'use strict';
 
-  const { CATEGORIES, FOOD_ITEMS, createCatalogState, createHeader, renderHero, createCategoryBar, createFoodCard, createFoodModal, createTrayDrawer } = App;
+  const {
+    CATEGORIES,
+    FOOD_ITEMS,
+    createCatalogState,
+    createHeader,
+    renderHero,
+    createCategoryBar,
+    createFoodCard,
+    createFoodModal,
+    createTrayDrawer,
+  } = App;
 
+  const EMPTY_ICON = `
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <line x1="21" y1="21" x2="16" y2="16"></line>
+      <path d="M8.5 11h5"></path>
+    </svg>
+  `;
+
+  function gridSignature(state) {
+    const favorites = Array.from(state.favorites).sort().join(',');
+    const tray = Object.entries(state.tray)
+      .filter(([, quantity]) => quantity > 0)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([id, quantity]) => `${id}:${quantity}`)
+      .join(',');
+    return `${state.activeCategory}|${state.searchQuery}|${favorites}|${tray}`;
+  }
+
+  function captureGridFocus() {
+    const element = document.activeElement;
+    const card = element?.closest?.('[data-item-id]');
+    if (!card) return null;
+
+    let action = null;
+    if (element.matches('[data-toggle-fav]')) action = 'favorite';
+    else if (element.matches('[data-add-tray]')) action = 'add';
+    else if (element.matches('[data-details]')) action = 'details';
+    if (!action) return null;
+
+    return { itemId: card.dataset.itemId, action };
+  }
+
+  function restoreGridFocus(reference) {
+    if (!reference) return;
+    const selector =
+      reference.action === 'favorite'
+        ? '[data-toggle-fav]'
+        : reference.action === 'add'
+          ? '[data-add-tray]'
+          : '[data-details]';
+    document.querySelector(`[data-item-id="${reference.itemId}"] ${selector}`)?.focus();
+  }
 
   function initApp() {
     const store = createCatalogState(FOOD_ITEMS);
@@ -35,7 +87,11 @@
     renderHero(
       heroRoot,
       featured,
-      () => categoryRoot.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      FOOD_ITEMS.length,
+      () => {
+        categoryRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        categoryRoot.querySelector('[data-category-id]')?.focus({ preventScroll: true });
+      },
       (itemId) => store.openModal(itemId)
     );
 
@@ -46,16 +102,19 @@
       if (filtered.length === 0) {
         gridRoot.innerHTML = `
           <div class="empty-state">
-            <h3 class="empty-state__title">No dishes match your search</h3>
-            <p class="empty-state__desc">Try another keyword or switch back to All Menu.</p>
-            <button type="button" class="btn btn--soft" data-reset-filters>Reset Filters</button>
+            <span class="empty-state__icon" aria-hidden="true">${EMPTY_ICON}</span>
+            <h3 class="empty-state__title">No happy plates found</h3>
+            <p class="empty-state__desc">Try another craving, or clear the filters to see the full menu.</p>
+            <button type="button" class="btn btn--primary btn--sm" data-reset-filters>Show the full menu</button>
           </div>
         `;
+
         gridRoot.querySelector('[data-reset-filters]')?.addEventListener('click', () => {
-          store.setCategory('all');
-          store.setSearchQuery('');
           const searchInput = headerRoot.querySelector('[data-search-input]');
           if (searchInput) searchInput.value = '';
+          store.setCategory('all');
+          store.setSearchQuery('');
+          searchInput?.focus();
         });
         return;
       }
@@ -76,10 +135,20 @@
       gridRoot.appendChild(fragment);
     }
 
+    let lastGridSignature = null;
+
     function renderAll(state) {
       updateHeader(state);
       updateCategoryBar(state);
-      renderGrid(state);
+
+      const signature = gridSignature(state);
+      if (signature !== lastGridSignature) {
+        const focusReference = captureGridFocus();
+        renderGrid(state);
+        lastGridSignature = signature;
+        restoreGridFocus(focusReference);
+      }
+
       updateModal(state);
       updateTrayDrawer(state);
     }

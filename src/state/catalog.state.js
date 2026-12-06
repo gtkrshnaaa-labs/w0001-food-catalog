@@ -116,6 +116,14 @@
         });
       },
 
+      getCategoryCounts() {
+        const counts = { all: state.items.length };
+        for (const item of state.items) {
+          counts[item.category] = (counts[item.category] || 0) + 1;
+        }
+        return counts;
+      },
+
       getTraySummary() {
         let count = 0;
         let total = 0;

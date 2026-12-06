@@ -1,43 +1,51 @@
 :root {
-  /* Warm Bakery & Bistro Palette (WCAG AA Contrast Verified) */
-  --bg-canvas: #FFFBF5;
-  --bg-surface: #FFFFFF;
-  --bg-almond: #FFF4E6;
-  --bg-almond-deep: #F9E7D2;
+  color-scheme: light;
 
-  --ink-primary: #2B1E16;
-  --ink-secondary: #59463B;
-  --ink-muted: #705C50;
+  /* Sunny kitchen palette */
+  --bg-canvas: #fff8ec;
+  --bg-surface: #ffffff;
+  --bg-cream: #fff1d6;
+  --bg-cream-deep: #ffe4b3;
+  --bg-butter: #ffd66b;
+  --bg-butter-soft: #fff3c9;
+  --bg-pistachio-soft: #edf4df;
+  --bg-berry-soft: #fde8ee;
 
-  --accent-caramel: #C44900;
-  --accent-caramel-hover: #A63E00;
-  --accent-caramel-soft: #FFF0E5;
+  --ink-primary: #2c1b12;
+  --ink-secondary: #5d4436;
+  --ink-muted: #74604f;
+  --ink-inverse: #fff8ec;
 
-  --accent-pistachio: #3B6B3A;
-  --accent-pistachio-soft: #EEF5ED;
+  --accent-tomato: #bc3b18;
+  --accent-tomato-hover: #9c2f10;
+  --accent-tomato-soft: #fdebe2;
+  --accent-saffron: #e89b00;
+  --accent-pistachio: #3d6b31;
+  --accent-berry: #b3244c;
+  --accent-chocolate: #3a2417;
 
-  --accent-berry: #B52B52;
-  --accent-berry-soft: #FDEEF2;
-
-  --border-hairline: rgba(43, 30, 22, 0.1);
-  --border-strong: rgba(43, 30, 22, 0.2);
+  --border-hairline: rgba(44, 27, 18, 0.1);
+  --border-strong: rgba(44, 27, 18, 0.18);
 
   /* Typography */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Radii */
+  --radius-xs: 8px;
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-pill: 9999px;
 
-  /* Shadows */
-  --shadow-card: 0 4px 20px -4px rgba(43, 30, 22, 0.06), 0 1px 3px rgba(43, 30, 22, 0.04);
-  --shadow-card-hover: 0 16px 34px -8px rgba(43, 30, 22, 0.12), 0 4px 10px rgba(43, 30, 22, 0.05);
-  --shadow-modal: 0 24px 60px -12px rgba(43, 30, 22, 0.24);
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(44, 27, 18, 0.04), 0 12px 26px -18px rgba(44, 27, 18, 0.22);
+  --shadow-card-hover: 0 2px 4px rgba(44, 27, 18, 0.05), 0 24px 40px -22px rgba(44, 27, 18, 0.28);
+  --shadow-modal: 0 30px 70px -20px rgba(44, 27, 18, 0.35);
+  --shadow-float: 0 10px 24px -12px rgba(44, 27, 18, 0.3);
 
-  /* Transitions */
+  /* Motion */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

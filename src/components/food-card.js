@@ -14,14 +14,32 @@
     </svg>
   `;
 
+  const CHECK_ICON = `
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+  `;
+
   function createFoodCard(item, { isFavorite, trayQty }, store, onNotify) {
     const card = document.createElement('article');
     card.className = 'food-card';
     card.dataset.itemId = item.id;
+    card.dataset.category = item.category;
 
     card.innerHTML = `
       <div class="food-card__media" data-open-detail>
-        <span class="food-card__badge">${item.badge}</span>
+        <img
+          src="${item.image}"
+          alt="${item.name}"
+          class="food-card__img"
+          width="720"
+          height="720"
+          decoding="async"
+        />
+        <span class="food-card__badge">
+          <span class="food-card__badge-dot" aria-hidden="true"></span>
+          ${item.badge}
+        </span>
         <button
           type="button"
           class="food-card__fav ${isFavorite ? 'is-favorite' : ''}"
@@ -31,17 +49,19 @@
         >
           ${HEART_ICON}
         </button>
-        <img
-          src="${item.image}"
-          alt="${item.name}"
-          class="food-card__img"
-          loading="lazy"
-        />
+        ${
+          trayQty > 0
+            ? `<span class="food-card__tray-flag">${CHECK_ICON} In tray: ${trayQty}</span>`
+            : ''
+        }
       </div>
 
       <div class="food-card__body">
         <div class="food-card__top" data-open-detail>
-          <h3 class="food-card__title">${item.name}</h3>
+          <div class="food-card__heading">
+            <span class="food-card__kicker">${item.category}</span>
+            <h3 class="food-card__title">${item.name}</h3>
+          </div>
           <span class="food-card__price">$${item.price.toFixed(2)}</span>
         </div>
         <p class="food-card__desc" data-open-detail>${item.description}</p>
@@ -52,17 +72,26 @@
         </div>
 
         <div class="food-card__footer">
-          <button type="button" class="btn btn--soft btn--sm" data-open-detail aria-label="View details for ${item.name}">Details</button>
-          <button type="button" class="btn btn--primary btn--sm" data-add-tray aria-label="Add ${item.name} to tasting tray">
+          <button
+            type="button"
+            class="btn btn--soft btn--sm"
+            data-open-detail
+            data-details
+            aria-label="View details for ${item.name}"
+          >
+            Details
+          </button>
+          <button type="button" class="btn btn--primary btn--sm" data-add-tray>
             ${PLUS_ICON}
-            <span>${trayQty > 0 ? `In Tray (${trayQty})` : 'Add to Tray'}</span>
+            <span>${trayQty > 0 ? `In tray (${trayQty})` : 'Add to tray'}</span>
+            <span class="sr-only"> ${item.name}</span>
           </button>
         </div>
       </div>
     `;
 
-    card.querySelectorAll('[data-open-detail]').forEach((el) => {
-      el.addEventListener('click', (event) => {
+    card.querySelectorAll('[data-open-detail]').forEach((element) => {
+      element.addEventListener('click', (event) => {
         if (event.target.closest('[data-toggle-fav]')) return;
         store.openModal(item.id);
       });
