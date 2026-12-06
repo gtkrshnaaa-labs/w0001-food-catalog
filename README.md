@@ -99,8 +99,11 @@ The runtime container is an unprivileged nginx image (`USER 101`), drops all Lin
 
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund
+npx playwright install chromium
 npx playwright test
 ```
+
+On a machine that already has a matching Chromium cache, the install command is a no-op.
 
 Coverage includes HTTP and `file://` rendering, search and category filters, empty states, modal focus trapping and restoration, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, and axe accessibility audits.
 
