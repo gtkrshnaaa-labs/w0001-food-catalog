@@ -1,52 +1,111 @@
-# Crumb & Co. - 3D Artisan Food Catalog
+# Crumb & Co. - Joyful Artisan Food Catalog
 
-A tactile, joyful food catalog built with semantic HTML, modular CSS, and dependency-free classic JavaScript modules, featuring 3D food illustrations.
+A warm, tactile food catalog built with semantic HTML, modular CSS, and dependency-free classic JavaScript. The interface pairs a sunny kitchen palette with 3D food photography, live search, category filters, favorites, a dish detail modal, and a persistent tasting tray.
+
+The app renders directly from `file://` without a build step, and ships with a hardened nginx container plus Playwright coverage for the full interaction surface.
+
+## Features
+
+- **Standalone delivery**: classic deferred scripts through the `window.CrumbApp` namespace, so opening `index.html` works without a server.
+- **Live search and category filters**: filter across breakfast, pastry, savory, desserts, and drinks with live result counts.
+- **Dish detail modal**: ingredients, prep time, calories, dietary tags, and taste profile meters.
+- **Tasting tray drawer**: increment, decrement, clear, and place a tasting order with `localStorage` persistence.
+- **Favorites**: save dishes locally across reloads.
+- **Joyful design system**: Fraunces display type, DM Sans UI type, butter and tomato accents, category-tinted cards, marquee strip, and kitchen promise cards.
+- **Accessibility**: skip link, visible focus rings, focus trap, Escape handling, focus restoration, live regions, and zero WCAG AA or best-practice violations in the automated axe checks.
+- **Performance**: 720px WebP food photography, intrinsic image dimensions, and a total image payload under 250KB.
 
 ## Architecture
-
-Only `index.html`, `README.md`, and `LICENSE` live at the repository root. All source code and assets are organized cleanly:
 
 ```text
 w0001-food-catalog/
 ├── index.html
 ├── README.md
 ├── LICENSE
+├── Dockerfile
+├── docker-compose.yml
+├── nginx.conf
+├── deploy.sh
+├── redeploy.sh
+├── runtest.sh
+├── teardown.sh
+├── package.json
+├── playwright.config.js
 ├── assets/
+│   ├── favicon.svg
 │   └── images/
 │       └── food/
-└── src/
-    ├── main.js
-    ├── data/
-    │   └── catalog.data.js
-    ├── state/
-    │   └── catalog.state.js
-    ├── components/
-    │   ├── header.js
-    │   ├── hero.js
-    │   ├── category-bar.js
-    │   ├── food-card.js
-    │   ├── food-modal.js
-    │   └── tray-drawer.js
-    └── styles/
-        ├── tokens.css
-        ├── base.css
-        └── components.css
+├── scripts/
+│   └── host-budget.sh
+├── src/
+│   ├── main.js
+│   ├── data/
+│   │   └── catalog.data.js
+│   ├── lib/
+│   │   └── focus-trap.js
+│   ├── state/
+│   │   └── catalog.state.js
+│   ├── components/
+│   │   ├── header.js
+│   │   ├── hero.js
+│   │   ├── category-bar.js
+│   │   ├── food-card.js
+│   │   ├── food-modal.js
+│   │   └── tray-drawer.js
+│   └── styles/
+│       ├── tokens.css
+│       ├── base.css
+│       └── components.css
+├── tasks/
+└── tests/
+    ├── e2e/
+    │   └── catalog.spec.js
+    └── verifications/
 ```
-
-## Features
-
-- **Live Search & Category Filtering**: Filter across Breakfast, Pastry, Savory, Desserts, and Drinks.
-- **Dish Detail Modal**: Inspect ingredients, prep time, calories, and taste profile meters.
-- **Tasting Tray Drawer**: Add, increment, decrement, or clear items with `localStorage` persistence.
-- **Favorites**: Save favorite dishes locally.
 
 ## Local Preview
 
-Open `index.html` directly in a browser, or serve the folder over HTTP:
+Open `index.html` directly in any modern browser. No server or install step is required.
+
+To serve over HTTP instead:
 
 ```bash
-python3 -m http.server 4310
+python3 -m http.server 4310 --bind 127.0.0.1
 ```
 
-The app loads classic deferred scripts through the shared `window.CrumbApp`
-namespace, so it renders from `file://` and from any static host without a build step.
+Then visit `http://127.0.0.1:4310`.
+
+## Container Deployment
+
+`deploy.sh` samples the host CPU and `MemAvailable` at launch, computes 50% of the free capacity, and injects those values into the container limits. It refuses to start when host headroom is below the safety floor.
+
+```bash
+./deploy.sh
+```
+
+The catalog is published on `http://127.0.0.1:4310` by default. Override the port with `HOST_PORT=4311 ./deploy.sh`.
+
+Other lifecycle commands:
+
+```bash
+./redeploy.sh   # fast-forward the current branch, then redeploy
+./runtest.sh    # start the container if needed and run Playwright
+./teardown.sh   # remove the catalog container and network
+```
+
+The runtime container is an unprivileged nginx image (`USER 101`), drops all Linux capabilities, enables `no-new-privileges`, and applies explicit CPU, memory, swap, and PID caps.
+
+## Automated Tests
+
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npx playwright test
+```
+
+Coverage includes HTTP and `file://` rendering, search and category filters, empty states, modal focus trapping and restoration, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, and axe accessibility audits.
+
+## Design Notes
+
+The visual direction is a sunlit neighborhood bakery: warm cream canvases, butter highlights, tomato CTAs, berry and pistachio accents, editorial Fraunces headlines, and rounded tactile surfaces. Cards inherit a category tint while keeping text contrast at WCAG AA.
+
+All images are locally served WebP assets derived from the original 1024px sources and resized to 720px for a crisp 2x rendering on cards and hero media.

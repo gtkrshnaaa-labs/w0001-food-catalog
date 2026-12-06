@@ -199,8 +199,10 @@ test('responsive layouts avoid overflow and keep the hero image square', async (
   }
 });
 
-test('page, modal, and tray pass WCAG AA and best-practice checks', async ({ page }) => {
-  await page.goto('/');
+test('page, modal, and tray pass WCAG AA and best-practice checks', async ({ browser }) => {
+  const context = await browser.newContext({ bypassCSP: true });
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4310/');
 
   const pageResults = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
@@ -221,4 +223,6 @@ test('page, modal, and tray pass WCAG AA and best-practice checks', async ({ pag
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
     .analyze();
   expect(trayResults.violations).toEqual([]);
+
+  await context.close();
 });
