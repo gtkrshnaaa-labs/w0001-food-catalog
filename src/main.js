@@ -16,11 +16,23 @@ function initApp() {
   const gridRoot = document.getElementById('catalog-grid');
   const modalRoot = document.getElementById('food-modal');
   const trayRoot = document.getElementById('tray-drawer');
+  const toastRoot = document.getElementById('live-toast');
+
+  let toastTimer = null;
+  function notify(message) {
+    if (!toastRoot) return;
+    toastRoot.textContent = message;
+    toastRoot.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastRoot.classList.remove('is-visible');
+    }, 2600);
+  }
 
   const updateHeader = createHeader(headerRoot, store);
   const updateCategoryBar = createCategoryBar(categoryRoot, CATEGORIES, store);
-  const updateModal = createFoodModal(modalRoot, store);
-  const updateTrayDrawer = createTrayDrawer(trayRoot, store);
+  const updateModal = createFoodModal(modalRoot, store, notify);
+  const updateTrayDrawer = createTrayDrawer(trayRoot, store, notify);
 
   const featured = FOOD_ITEMS.find((item) => item.featured) || FOOD_ITEMS[0];
   renderHero(
@@ -59,7 +71,8 @@ function initApp() {
           isFavorite: state.favorites.has(item.id),
           trayQty: state.tray[item.id] || 0,
         },
-        store
+        store,
+        notify
       );
       fragment.appendChild(card);
     }

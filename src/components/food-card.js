@@ -11,7 +11,7 @@ const PLUS_ICON = `
   </svg>
 `;
 
-export function createFoodCard(item, { isFavorite, trayQty }, store) {
+export function createFoodCard(item, { isFavorite, trayQty }, store, onNotify) {
   const card = document.createElement('article');
   card.className = 'food-card';
   card.dataset.itemId = item.id;
@@ -49,8 +49,8 @@ export function createFoodCard(item, { isFavorite, trayQty }, store) {
       </div>
 
       <div class="food-card__footer">
-        <button type="button" class="btn btn--soft btn--sm" data-open-detail>Details</button>
-        <button type="button" class="btn btn--primary btn--sm" data-add-tray>
+        <button type="button" class="btn btn--soft btn--sm" data-open-detail aria-label="View details for ${item.name}">Details</button>
+        <button type="button" class="btn btn--primary btn--sm" data-add-tray aria-label="Add ${item.name} to tasting tray">
           ${PLUS_ICON}
           <span>${trayQty > 0 ? `In Tray (${trayQty})` : 'Add to Tray'}</span>
         </button>
@@ -68,10 +68,12 @@ export function createFoodCard(item, { isFavorite, trayQty }, store) {
   card.querySelector('[data-toggle-fav]').addEventListener('click', (event) => {
     event.stopPropagation();
     store.toggleFavorite(item.id);
+    onNotify?.(isFavorite ? `Removed ${item.name} from favorites` : `Saved ${item.name} to favorites`);
   });
 
   card.querySelector('[data-add-tray]').addEventListener('click', () => {
     store.addToTray(item.id, 1);
+    onNotify?.(`Added ${item.name} to tasting tray`);
   });
 
   return card;

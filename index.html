@@ -19,9 +19,10 @@
     <link rel="stylesheet" href="./src/styles/components.css" />
   </head>
   <body id="top">
+    <a href="#main-content" class="skip-link">Skip to menu</a>
     <header id="site-header" class="site-header"></header>
 
-    <main class="page-main">
+    <main id="main-content" class="page-main" tabindex="-1">
       <section id="hero-section" class="hero" aria-label="Featured dish"></section>
 
       <section class="catalog-section" aria-label="Food catalog">
@@ -39,6 +40,7 @@
 
     <div id="food-modal"></div>
     <div id="tray-drawer"></div>
+    <div id="live-toast" class="live-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script type="module" src="./src/main.js"></script>
   </body>

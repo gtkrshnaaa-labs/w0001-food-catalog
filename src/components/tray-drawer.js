@@ -5,9 +5,11 @@ const CLOSE_ICON = `
   </svg>
 `;
 
-export function createTrayDrawer(root, store) {
+export function createTrayDrawer(root, store, onNotify) {
   root.className = 'drawer-backdrop';
   root.setAttribute('aria-hidden', 'true');
+  let wasOpen = false;
+  let lastFocusedEl = null;
 
   root.addEventListener('click', (event) => {
     if (event.target === root) {
@@ -15,11 +17,30 @@ export function createTrayDrawer(root, store) {
     }
   });
 
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && store.getState().isTrayOpen) {
+      store.setTrayOpen(false);
+    }
+  });
+
   return function updateTrayDrawer(state) {
     if (!state.isTrayOpen) {
-      root.classList.remove('is-open');
-      root.setAttribute('aria-hidden', 'true');
+      if (wasOpen) {
+        wasOpen = false;
+        root.classList.remove('is-open');
+        root.setAttribute('aria-hidden', 'true');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+          lastFocusedEl = null;
+        }
+      }
       return;
+    }
+
+    const justOpened = !wasOpen;
+    if (justOpened) {
+      lastFocusedEl = document.activeElement;
+      wasOpen = true;
     }
 
     const { count, total, entries } = store.getTraySummary();
@@ -87,11 +108,19 @@ export function createTrayDrawer(root, store) {
     root.setAttribute('aria-hidden', 'false');
 
     root.querySelector('[data-close-tray]').addEventListener('click', () => store.setTrayOpen(false));
-    root.querySelector('[data-clear-tray]')?.addEventListener('click', () => store.clearTray());
+    root.querySelector('[data-clear-tray]')?.addEventListener('click', () => {
+      store.clearTray();
+      onNotify?.('Tasting tray cleared');
+    });
     root.querySelector('[data-checkout-tray]')?.addEventListener('click', () => {
       store.clearTray();
       store.setTrayOpen(false);
+      onNotify?.('Tasting order placed! Freshly preparing your tray.');
     });
+
+    if (justOpened) {
+      root.querySelector('[data-close-tray]')?.focus();
+    }
 
     root.querySelectorAll('[data-tray-dec]').forEach((btn) => {
       btn.addEventListener('click', () => store.addToTray(btn.dataset.trayDec, -1));

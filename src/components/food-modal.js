@@ -18,9 +18,11 @@ function renderMeterRow(label, value) {
   `;
 }
 
-export function createFoodModal(root, store) {
+export function createFoodModal(root, store, onNotify) {
   root.className = 'modal-backdrop';
   root.setAttribute('aria-hidden', 'true');
+  let lastFocusedEl = null;
+  let activeId = null;
 
   root.addEventListener('click', (event) => {
     if (event.target === root) {
@@ -37,11 +39,24 @@ export function createFoodModal(root, store) {
   return function updateModal(state) {
     const item = state.items.find((entry) => entry.id === state.selectedItemId);
     if (!item) {
-      root.classList.remove('is-open');
-      root.setAttribute('aria-hidden', 'true');
-      root.innerHTML = '';
+      if (activeId) {
+        activeId = null;
+        root.classList.remove('is-open');
+        root.setAttribute('aria-hidden', 'true');
+        root.innerHTML = '';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+          lastFocusedEl = null;
+        }
+      }
       return;
     }
+
+    const justOpened = activeId !== item.id;
+    if (justOpened && !activeId) {
+      lastFocusedEl = document.activeElement;
+    }
+    activeId = item.id;
 
     const trayQty = state.tray[item.id] || 0;
     const isFav = state.favorites.has(item.id);
@@ -100,7 +115,17 @@ export function createFoodModal(root, store) {
     root.setAttribute('aria-hidden', 'false');
 
     root.querySelector('[data-close-modal]').addEventListener('click', () => store.closeModal());
-    root.querySelector('[data-modal-fav]').addEventListener('click', () => store.toggleFavorite(item.id));
-    root.querySelector('[data-modal-add]').addEventListener('click', () => store.addToTray(item.id, 1));
+    root.querySelector('[data-modal-fav]').addEventListener('click', () => {
+      store.toggleFavorite(item.id);
+      onNotify?.(isFav ? `Removed ${item.name} from favorites` : `Saved ${item.name} to favorites`);
+    });
+    root.querySelector('[data-modal-add]').addEventListener('click', () => {
+      store.addToTray(item.id, 1);
+      onNotify?.(`Added ${item.name} to tasting tray`);
+    });
+
+    if (justOpened) {
+      root.querySelector('[data-close-modal]')?.focus();
+    }
   };
 }
