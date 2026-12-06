@@ -1548,8 +1548,18 @@
   }
 
   .hero__facts {
-    gap: 18px;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .hero__facts strong {
+    font-size: 1.12rem;
+  }
+
+  .hero__facts span {
+    font-size: 0.68rem;
+    line-height: 1.35;
   }
 
   .category-bar {
