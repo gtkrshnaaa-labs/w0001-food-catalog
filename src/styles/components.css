@@ -65,6 +65,11 @@
   border-color: var(--ink-primary);
 }
 
+.btn--soft:active:not(:disabled),
+.btn--ghost:active:not(:disabled) {
+  transform: translateY(0);
+}
+
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -897,6 +902,7 @@
   position: relative;
   width: 100%;
   max-width: 880px;
+  max-height: 90vh;
   max-height: 90dvh;
   overflow-y: auto;
   background: var(--bg-surface);
@@ -1122,6 +1128,7 @@
   flex-direction: column;
   width: 100%;
   max-width: 430px;
+  height: 100vh;
   height: 100dvh;
   background: var(--bg-surface);
   box-shadow: var(--shadow-modal);
