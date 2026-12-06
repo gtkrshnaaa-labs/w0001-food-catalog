@@ -1,6 +1,6 @@
 # Crumb & Co. - 3D Artisan Food Catalog
 
-A tactile, joyful food catalog built with semantic HTML, modular CSS, and vanilla ES Modules, featuring 3D cartoon food illustrations.
+A tactile, joyful food catalog built with semantic HTML, modular CSS, and dependency-free classic JavaScript modules, featuring 3D food illustrations.
 
 ## Architecture
 
@@ -42,6 +42,11 @@ w0001-food-catalog/
 
 ## Local Preview
 
+Open `index.html` directly in a browser, or serve the folder over HTTP:
+
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 4310
 ```
+
+The app loads classic deferred scripts through the shared `window.CrumbApp`
+namespace, so it renders from `file://` and from any static host without a build step.
