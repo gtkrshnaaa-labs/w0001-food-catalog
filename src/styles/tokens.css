@@ -1,26 +1,26 @@
 :root {
-  /* Warm Bakery & Bistro Palette */
+  /* Warm Bakery & Bistro Palette (WCAG AA Contrast Verified) */
   --bg-canvas: #FFFBF5;
   --bg-surface: #FFFFFF;
   --bg-almond: #FFF4E6;
   --bg-almond-deep: #F9E7D2;
 
   --ink-primary: #2B1E16;
-  --ink-secondary: #6E594D;
-  --ink-muted: #9C887B;
+  --ink-secondary: #59463B;
+  --ink-muted: #705C50;
 
-  --accent-caramel: #E85D04;
-  --accent-caramel-hover: #D05000;
+  --accent-caramel: #C44900;
+  --accent-caramel-hover: #A63E00;
   --accent-caramel-soft: #FFF0E5;
 
-  --accent-pistachio: #4E7D4D;
+  --accent-pistachio: #3B6B3A;
   --accent-pistachio-soft: #EEF5ED;
 
-  --accent-berry: #C93B62;
+  --accent-berry: #B52B52;
   --accent-berry-soft: #FDEEF2;
 
-  --border-hairline: rgba(43, 30, 22, 0.08);
-  --border-strong: rgba(43, 30, 22, 0.16);
+  --border-hairline: rgba(43, 30, 22, 0.1);
+  --border-strong: rgba(43, 30, 22, 0.2);
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, serif;
@@ -36,7 +36,7 @@
   /* Shadows */
   --shadow-card: 0 4px 20px -4px rgba(43, 30, 22, 0.06), 0 1px 3px rgba(43, 30, 22, 0.04);
   --shadow-card-hover: 0 16px 34px -8px rgba(43, 30, 22, 0.12), 0 4px 10px rgba(43, 30, 22, 0.05);
-  --shadow-modal: 0 24px 60px -12px rgba(43, 30, 22, 0.22);
+  --shadow-modal: 0 24px 60px -12px rgba(43, 30, 22, 0.24);
 
   /* Transitions */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
