@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Global Verification Report</title>
+<style>
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: #2c1b12;
+    background: #fffdf8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10.5px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.12; margin: 0; }
+  h1 { font-size: 28px; letter-spacing: -0.02em; }
+  h2 { font-size: 18px; margin-top: 24px; padding-bottom: 6px; border-bottom: 1px solid #e6d8c8; }
+  h3 { font-size: 14px; }
+  p { margin: 6px 0; }
+  a { color: #a63312; text-decoration: none; }
+  .cover {
+    background: linear-gradient(135deg, #fff1d6 0%, #fff8ec 55%, #fde8ee 100%);
+    border: 1px solid #eadac6;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    margin: 0 0 5px;
+    color: #a63312;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .lede { margin-top: 10px; color: #5d4436; font-size: 11.5px; max-width: 72ch; }
+  .meta-table, .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 10px 0 4px;
+  }
+  .meta-table th, .meta-table td, .data-table th, .data-table td {
+    border: 1px solid #e6d8c8;
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+    word-wrap: break-word;
+  }
+  .meta-table th, .data-table th { background: #fff3d6; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .data-table td:first-child { width: 42px; }
+  .data-table td:nth-child(2) { width: 26%; }
+  .data-table td:nth-child(4) { width: 60px; }
+  .data-table td:nth-child(5), .data-table td:nth-child(6) { width: 60px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+  .summary-card { border: 1px solid #eadac6; border-radius: 10px; padding: 10px; background: #fff; }
+  .summary-card strong { display: block; font-family: Georgia, serif; font-size: 20px; }
+  .summary-card span { color: #74604f; font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .evidence-card {
+    border: 1px solid #e6d8c8;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 14px 0;
+    background: #fff;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .evidence-card__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .evidence-card__image {
+    margin: 10px 0;
+    padding: 8px;
+    background: #fff8ec;
+    border: 1px solid #f0e3d2;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .evidence-card__image img { max-width: 100%; max-height: 125mm; object-fit: contain; }
+  .score { font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: #2f6b3a; white-space: nowrap; }
+  .evidence-card__meta { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+  .evidence-card__meta div { break-inside: avoid; }
+  .evidence-card__meta dt { font-size: 8px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9a806b; }
+  .evidence-card__meta dd { margin: 1px 0 5px; color: #4a3629; }
+  .mono { font-family: "SFMono-Regular", Consolas, monospace; font-size: 8px; word-break: break-all; }
+  .tall-note { margin: 0 0 8px; color: #74604f; font-size: 8.5px; }
+  .verdict { color: #2f6b3a; font-weight: 700; }
+  .seal {
+    margin-top: 18px;
+    padding: 14px;
+    border: 1px dashed #b8a58f;
+    border-radius: 10px;
+    background: #fff8ec;
+  }
+  .seal .mono { font-size: 9px; }
+  ul { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .muted { color: #74604f; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e7f2e4; color: #2f6b3a; font-size: 9px; font-weight: 700; }
+  .page-break { page-break-before: always; break-before: page; }
+</style>
+</head>
+<body>
+
+      <section class="cover">
+        <p class="eyebrow">Crumb &amp; Co. - Verification</p>
+        <h1>Global Verification Report</h1>
+        <p class="lede">Only sealed 100/100 packages are listed. Drafts and sub-100 results remain gaps.</p>
+        <p><span class="badge">1 SEALED PACKAGE</span></p>
+      </section>
+      <div class="summary-grid">
+        <div class="summary-card"><strong>1</strong><span>Sealed packages</span></div>
+        <div class="summary-card"><strong>100</strong><span>Minimum score</span></div>
+        <div class="summary-card"><strong>20</strong><span>Evidence passed</span></div>
+        <div class="summary-card"><strong>9/9</strong><span>Tests passed</span></div>
+      </div>
+      <h2>Sealed Packages</h2>
+      <table class="data-table">
+        <thead><tr><th>Package</th><th>Scope</th><th>Rev</th><th>Score</th><th>Evidence</th></tr></thead>
+        <tbody><tr><td>Joyful food catalog redesign and static delivery</td><td>Task 001</td><td>1</td><td>100/100</td><td>20/20</td></tr></tbody>
+      </table>
+      <h2>Package Detail</h2>
+      <p><strong>Joyful food catalog redesign and static delivery</strong></p>
+      <p>Rebuilt the food catalog into a joyful sunlit kitchen experience, restored standalone file:// rendering, optimized food photography, hardened overlays, and added Docker delivery plus automated browser checks.</p>
+      <p class="muted">Commit 2995b22ccbc5b5934dfa42388f416cb0289a545a on devv - sealed 2026-12-06T17:12:55.109Z</p>
+      <section class="seal">
+        <p class="eyebrow">Package seal</p>
+        <p class="mono">103d570572e1c15a39be4b4b3d1fb30ee1e30703fbad4a55943a86ff305696d5</p>
+        <p class="eyebrow">Global manifest seal</p>
+        <p class="mono">1ab9ea876ca63445c170d2c2ceea2745b884e4de6b29546b29fc5b7845ffa88e</p>
+      </section>
+      
+</body>
+</html>

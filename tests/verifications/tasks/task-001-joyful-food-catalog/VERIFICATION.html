@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Verification - Joyful food catalog redesign and static delivery</title>
+<style>
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: #2c1b12;
+    background: #fffdf8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10.5px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.12; margin: 0; }
+  h1 { font-size: 28px; letter-spacing: -0.02em; }
+  h2 { font-size: 18px; margin-top: 24px; padding-bottom: 6px; border-bottom: 1px solid #e6d8c8; }
+  h3 { font-size: 14px; }
+  p { margin: 6px 0; }
+  a { color: #a63312; text-decoration: none; }
+  .cover {
+    background: linear-gradient(135deg, #fff1d6 0%, #fff8ec 55%, #fde8ee 100%);
+    border: 1px solid #eadac6;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    margin: 0 0 5px;
+    color: #a63312;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .lede { margin-top: 10px; color: #5d4436; font-size: 11.5px; max-width: 72ch; }
+  .meta-table, .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 10px 0 4px;
+  }
+  .meta-table th, .meta-table td, .data-table th, .data-table td {
+    border: 1px solid #e6d8c8;
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+    word-wrap: break-word;
+  }
+  .meta-table th, .data-table th { background: #fff3d6; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .data-table td:first-child { width: 42px; }
+  .data-table td:nth-child(2) { width: 26%; }
+  .data-table td:nth-child(4) { width: 60px; }
+  .data-table td:nth-child(5), .data-table td:nth-child(6) { width: 60px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+  .summary-card { border: 1px solid #eadac6; border-radius: 10px; padding: 10px; background: #fff; }
+  .summary-card strong { display: block; font-family: Georgia, serif; font-size: 20px; }
+  .summary-card span { color: #74604f; font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .evidence-card {
+    border: 1px solid #e6d8c8;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 14px 0;
+    background: #fff;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .evidence-card__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .evidence-card__image {
+    margin: 10px 0;
+    padding: 8px;
+    background: #fff8ec;
+    border: 1px solid #f0e3d2;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .evidence-card__image img { max-width: 100%; max-height: 125mm; object-fit: contain; }
+  .score { font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: #2f6b3a; white-space: nowrap; }
+  .evidence-card__meta { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+  .evidence-card__meta div { break-inside: avoid; }
+  .evidence-card__meta dt { font-size: 8px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9a806b; }
+  .evidence-card__meta dd { margin: 1px 0 5px; color: #4a3629; }
+  .mono { font-family: "SFMono-Regular", Consolas, monospace; font-size: 8px; word-break: break-all; }
+  .tall-note { margin: 0 0 8px; color: #74604f; font-size: 8.5px; }
+  .verdict { color: #2f6b3a; font-weight: 700; }
+  .seal {
+    margin-top: 18px;
+    padding: 14px;
+    border: 1px dashed #b8a58f;
+    border-radius: 10px;
+    background: #fff8ec;
+  }
+  .seal .mono { font-size: 9px; }
+  ul { margin: 6px 0 6px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .muted { color: #74604f; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e7f2e4; color: #2f6b3a; font-size: 9px; font-weight: 700; }
+  .page-break { page-break-before: always; break-before: page; }
+</style>
+</head>
+<body>
+
+  <section class="cover">
+    <p class="eyebrow">Crumb &amp; Co. - Verification Evidence</p>
+    <h1>Joyful food catalog redesign and static delivery</h1>
+    <p class="lede">Rebuilt the food catalog into a joyful sunlit kitchen experience, restored standalone file:// rendering, optimized food photography, hardened overlays, and added Docker delivery plus automated browser checks.</p>
+    <p><span class="badge">SEALED 100/100</span></p>
+  </section>
+
+  <table class="meta-table">
+    <tr><th>Package</th><td>task-001-joyful-food-catalog</td><th>Revision</th><td>1</td></tr>
+    <tr><th>Commit</th><td>2995b22ccbc5b5934dfa42388f416cb0289a545a</td><th>Branch</th><td>devv</td></tr>
+    <tr><th>Sealed</th><td>2026-12-06T17:12:55.109Z</td><th>Task</th><td>tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md</td></tr>
+    <tr><th>Delivery</th><td>Dockerized unprivileged nginx</td><th>Container</th><td>healthy / 101 / 4.34 CPUs / 5373 MB</td></tr>
+  </table>
+
+  <h2>Verification Summary</h2>
+  <div class="summary-grid">
+    <div class="summary-card"><strong>9/9</strong><span>Playwright pass</span></div>
+    <div class="summary-card"><strong>20/20</strong><span>Evidence pass</span></div>
+    <div class="summary-card"><strong>100</strong><span>Minimum score</span></div>
+    <div class="summary-card"><strong>0</strong><span>Accessibility violations</span></div>
+  </div>
+
+  <h2>Scope and Intent</h2>
+  <p>The package proves that the catalog renders correctly from HTTP and from <code>file://</code>, and that the joyful food theme remains coherent across desktop, tablet, phone, search, filters, empty states, dish details, favorites, tray, and checkout feedback.</p>
+  <p>The automated suite exercises rendering, filters, focus management, tray arithmetic, persistence, responsive overflow, square hero media, and axe accessibility audits. All nine tests pass in the deployed container.</p>
+
+  <h2>Automated Verification</h2>
+  <table class="meta-table">
+    <tr><th>Command</th><td>./runtest.sh</td><th>Tests</th><td>9/9 passed</td></tr>
+    <tr><th>Failed</th><td>0</td><th>Flaky</th><td>0</td></tr>
+    <tr><th>Duration</th><td>24735 ms</td><th>Accessibility</th><td>0 violations</td></tr>
+    <tr><th>Food assets</th><td>212 KB WebP</td><th>Evidence</th><td>20/20 screenshots at 100/100</td></tr>
+  </table>
+
+  <h2 class="page-break">Visual Evidence</h2>
+  
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 01</p>
+            <h3>landing desktop</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/01-landing-desktop.jpg" alt="landing desktop" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Full landing page renders header, hero, filters, eight cards, kitchen promises, and footer without clipping.</dd></div>
+          <div><dt>Intent</dt><dd>Communicate a joyful bakery identity and make the menu immediately scannable.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 2534 px - 349973 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">4909847ee61033cb37d1bba9b1ffd51c2dda2b7e5259cb6950832312d1c1455e</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 02</p>
+            <h3>landing mobile</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/02-landing-mobile.jpg" alt="landing mobile" />
+        </div>
+        <p class="tall-note">Full-page capture is 390 x 7024 px. The preview is scaled to fit this page; open the linked JPEG for the complete scroll.</p>
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Single-column mobile layout renders every section without horizontal overflow.</dd></div>
+          <div><dt>Intent</dt><dd>Keep the same warm identity and comfortable tap targets on phones.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>390 x 7024 px - 345409 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">020468923cc6d9417539f3e514c2726222790d9364989ba52b5666973dbde586</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 03</p>
+            <h3>hero desktop</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/03-hero-desktop.jpg" alt="hero desktop" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Hero shows the editorial headline, highlighted phrase, CTAs, facts, and a square featured image.</dd></div>
+          <div><dt>Intent</dt><dd>Lead with joy and appetite appeal before the catalog.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 130509 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">01546ad7a0f711d47f0a43ba052dfe36d848f09c78f529497edd73d4459fb618</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 04</p>
+            <h3>hero mobile</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/04-hero-mobile.jpg" alt="hero mobile" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Compact one-row header and stacked hero remain readable and balanced.</dd></div>
+          <div><dt>Intent</dt><dd>Preserve hero impact on narrow screens.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>390 x 844 px - 46165 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">5123395336d03ac5c3a558c563827b0f85a15bc0e374472dd553a606c372887b</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 05</p>
+            <h3>search focused</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/05-search-focused.jpg" alt="search focused" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Search input shows a clear focus ring and readable placeholder without clipping.</dd></div>
+          <div><dt>Intent</dt><dd>Make the primary filtering affordance obvious.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 131762 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">dc7925228a1e4fed636d68fc77fb7b6395bef1076a732ee615ca3c46a7c5909a</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 06</p>
+            <h3>search results</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/06-search-results.jpg" alt="search results" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>A matcha query filters the grid to one card and updates the live result count.</dd></div>
+          <div><dt>Intent</dt><dd>Search feels immediate and trustworthy.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 92131 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">fac9fffa014c3d7be61ec05ea9aef380c2f8bf6f8c190cba95dc84f46cb6620e</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 07</p>
+            <h3>filter drinks</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/07-filter-drinks.jpg" alt="filter drinks" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>The Drinks pill is active and exactly two drink cards remain.</dd></div>
+          <div><dt>Intent</dt><dd>Category browsing is clear and stateful.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 106969 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">68e8c8d60fbc9f4ddc4e714c11c589e84be86e3110fc48401818dc9218fcaa76</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 08</p>
+            <h3>empty state</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/08-empty-state.jpg" alt="empty state" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>The no-results state explains the outcome and offers a reset CTA.</dd></div>
+          <div><dt>Intent</dt><dd>Dead ends still feel friendly and recoverable.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 98603 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">cc9ece0beb885edbd2332568c3bcb3bf087941e4bbebe6c5aff9c43c5f109894</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 09</p>
+            <h3>modal desktop</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/09-modal-desktop.jpg" alt="modal desktop" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Modal shows image, badge, ingredients, taste meters, actions, and a visible close control.</dd></div>
+          <div><dt>Intent</dt><dd>Dish detail feels rich without leaving the catalog.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 102386 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">e7f452519da03251493bf50b1fd589a9669c24d8cbcaad2e7b27b13602b951fa</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 10</p>
+            <h3>modal mobile</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/10-modal-mobile.jpg" alt="modal mobile" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Modal stacks image over readable detail content inside a scrollable sheet.</dd></div>
+          <div><dt>Intent</dt><dd>Details remain usable on phones.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>390 x 844 px - 47269 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">50e3d03c81d4933e3d5da936e8ab9415ecefe7ecb70de589148f9ca54ac59b92</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 11</p>
+            <h3>tray empty desktop</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/11-tray-empty-desktop.jpg" alt="tray empty desktop" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Empty tray communicates the state and offers a Browse the menu action.</dd></div>
+          <div><dt>Intent</dt><dd>Guide users back to the catalog without friction.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 70613 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">91eaa26a44c022292807f84eaca6a88945e48a084617bc21fbfd5f9633556e28</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 12</p>
+            <h3>tray filled desktop</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/12-tray-filled-desktop.jpg" alt="tray filled desktop" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Filled tray shows items, quantities, unit prices, estimated total, and clear actions.</dd></div>
+          <div><dt>Intent</dt><dd>Order building feels simple and transparent.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 71907 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">18f7f67121898b2c7270ceef4af5b594f3cf59940aa7576645bd8bc3b4c9ce9d</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 13</p>
+            <h3>tray mobile</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/13-tray-mobile.jpg" alt="tray mobile" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Tray fills the phone width with readable rows and a fixed footer action area.</dd></div>
+          <div><dt>Intent</dt><dd>Keep order review comfortable on small screens.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>390 x 844 px - 24366 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">8f9d60e8001705f26cd7f94745ddab291387d60fdd2f52aaa7a8b4f0a00152ec</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 14</p>
+            <h3>favorites</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/14-favorites.jpg" alt="favorites" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Saved hearts are filled and visibly distinct from unsaved hearts.</dd></div>
+          <div><dt>Intent</dt><dd>Favorites feel personal and immediately confirmed.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 171523 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">1df1f1c128af6e12a3c14072986f4dce9e10db4b7992b9aeab9cea1f5ba7c010</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 15</p>
+            <h3>checkout toast</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/15-checkout-toast.jpg" alt="checkout toast" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Checkout closes the tray, resets the count, and shows a success toast.</dd></div>
+          <div><dt>Intent</dt><dd>Give a clear, non-blocking success signal.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 133598 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">f2d249dd752cbe22059f545f86fc3f45fe8965cada9f80d82304ef7a30b79867</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 16</p>
+            <h3>tablet 1024</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/16-tablet-1024.jpg" alt="tablet 1024" />
+        </div>
+        <p class="tall-note">Full-page capture is 1024 x 3160 px. The preview is scaled to fit this page; open the linked JPEG for the complete scroll.</p>
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Two-column hero and responsive card grid balance at 1024px with no overflow.</dd></div>
+          <div><dt>Intent</dt><dd>Preserve hierarchy across tablet breakpoints.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1024 x 3160 px - 349080 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">1832cec73947118c3ca5b9aa0ef6f607740fceffcc8857d5697c97ca3a13456d</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 17</p>
+            <h3>tablet 768</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/17-tablet-768.jpg" alt="tablet 768" />
+        </div>
+        <p class="tall-note">Full-page capture is 768 x 4637 px. The preview is scaled to fit this page; open the linked JPEG for the complete scroll.</p>
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Stacked hero and two-column cards avoid clipping and horizontal overflow at 768px.</dd></div>
+          <div><dt>Intent</dt><dd>Keep touch layouts stable.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>768 x 4637 px - 377969 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">7ea205777a97198f3ceed971f4c390ff0597878e686e4bf71ab08a56ddcc251d</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 18</p>
+            <h3>file protocol</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/18-file-protocol.jpg" alt="file protocol" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>The full catalog renders from file:// with local images and no module blocks.</dd></div>
+          <div><dt>Intent</dt><dd>Standalone delivery works without a dev server.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1440 x 2534 px - 336129 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">8f7ad53f394be38472c1124d504e7d6380b862afedbe460a1cf4f87566929310</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 19</p>
+            <h3>focus visible</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/19-focus-visible.jpg" alt="focus visible" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>The keyboard focus ring is clearly visible around the category target.</dd></div>
+          <div><dt>Intent</dt><dd>Keyboard navigation is confidently usable.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 169981 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">273b4eddd277b8e37baf86eb1732961efd2d0eecc9995972f49fb6e479fd065e</dd></div>
+        </dl>
+      </section>
+    
+
+      <section class="evidence-card">
+        <div class="evidence-card__head">
+          <div>
+            <p class="eyebrow">Evidence 20</p>
+            <h3>kitchen footer</h3>
+          </div>
+          <span class="score">100/100</span>
+        </div>
+        <div class="evidence-card__image">
+          <img src="screenshots/20-kitchen-footer.jpg" alt="kitchen footer" />
+        </div>
+        
+        <dl class="evidence-card__meta">
+          <div><dt>Goal</dt><dd>Kitchen promise cards and the dark footer render completely.</dd></div>
+          <div><dt>Intent</dt><dd>Close the page with warmth and clear kitchen hours.</dd></div>
+          <div><dt>Verdicts</dt><dd>Goal pass - Intent pass</dd></div>
+          <div><dt>Dimensions</dt><dd>1920 x 1080 px - 144029 bytes</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono">cb943bb657bb338431ff0139a19e056f49693e1c083dac717d1eb1ef7f8ef5d3</dd></div>
+        </dl>
+      </section>
+    
+
+  <h2>AI Visual Review</h2>
+  <p>I opened every evidence image after the final capture run. All twenty screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. Two findings were fixed during review: the mobile modal action bar now stays pinned while details scroll, and the duplicate native search clear control was removed. The container was rebuilt, tests were rerun, and every screenshot was recaptured before sealing.</p>
+
+  <h2>Revision History</h2>
+  <table class="data-table">
+    <thead><tr><th>Rev</th><th>Date</th><th>Commit</th><th>Summary</th></tr></thead>
+    <tbody><tr><td>1</td><td>2026-12-06T17:12:55.109Z</td><td class="mono">2995b22ccbc5b5934dfa42388f416cb0289a545a</td><td>Initial sealed package after the final visual review and 9/9 test pass.</td></tr></tbody>
+  </table>
+
+  <section class="seal">
+    <p class="eyebrow">Seal</p>
+    <p>Algorithm: SHA-256</p>
+    <p>Covers: <code>manifest.json</code> without the <code>seal</code> field</p>
+    <p class="mono">103d570572e1c15a39be4b4b3d1fb30ee1e30703fbad4a55943a86ff305696d5</p>
+  </section>
+  
+</body>
+</html>
