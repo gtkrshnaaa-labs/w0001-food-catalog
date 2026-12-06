@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crumb &amp; Co. | 3D Artisan Food Catalog</title>
+    <meta
+      name="description"
+      content="Explore Crumb & Co.'s 3D-illustrated artisan food catalog. Filter by category, inspect ingredients, and build your tasting tray."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+  </head>
+  <body id="top">
+    <header id="site-header" class="site-header"></header>
+
+    <main class="page-main">
+      <section id="hero-section" class="hero" aria-label="Featured dish"></section>
+
+      <section class="catalog-section" aria-label="Food catalog">
+        <div id="category-bar" class="category-bar"></div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <p class="site-footer__brand">Crumb &amp; Co. Kitchen</p>
+        <p class="site-footer__note">Handcrafted 3D-illustrated menu &middot; Open daily 07:00 - 21:00</p>
+      </div>
+    </footer>
+
+    <div id="food-modal"></div>
+    <div id="tray-drawer"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
