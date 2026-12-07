@@ -44,7 +44,10 @@
       lastFocusedItemId = null;
 
       requestAnimationFrame(() => {
-        if (preferred && preferred !== document.body && preferred.isConnected) {
+        const isInteractive =
+          preferred?.isConnected &&
+          preferred.matches('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (isInteractive) {
           preferred.focus();
           return;
         }

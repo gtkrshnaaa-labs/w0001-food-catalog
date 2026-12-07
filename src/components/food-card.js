@@ -54,7 +54,7 @@
         </div>
 
         <div class="food-card__title-row" data-open-detail>
-          <h3 class="food-card__title">${item.name}</h3>
+          <h2 class="food-card__title">${item.name}</h2>
           <span class="food-card__leader" aria-hidden="true"></span>
           <span class="food-card__price">$${item.price.toFixed(2)}</span>
         </div>
