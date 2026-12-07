@@ -2,7 +2,7 @@
   "title": "Crumb & Co. product and code review",
   "video": "docs/review/crumb-and-co-review.webm",
   "poster": "docs/review/crumb-and-co-review-poster.jpg",
-  "duration_seconds": 163.52,
+  "duration_seconds": 616,
   "chapters": [
     {
       "time": 0,
@@ -10,144 +10,201 @@
       "subtitle": "Product and code review"
     },
     {
-      "time": 5.9,
-      "title": "Product tour",
-      "subtitle": "A multi-page menu built from code and rendered in 3D."
+      "time": 6.9,
+      "title": "A full site tour",
+      "subtitle": "Every page, every plate, and every journal note."
     },
     {
-      "time": 8.3,
-      "title": "A joyful landing page",
-      "subtitle": "Hero, featured plates, kitchen notes, journal, and visit band."
+      "time": 29.3,
+      "title": "The full menu",
+      "subtitle": "Seventeen routes begin with one short, searchable menu."
     },
     {
-      "time": 11.3,
-      "title": "Browse the full menu",
-      "subtitle": "A printed-menu ledger with centered dish renders."
-    },
-    {
-      "time": 15.7,
+      "time": 37.9,
       "title": "Search and filter",
       "subtitle": "One query updates the list, the count, and the empty state."
     },
     {
-      "time": 28.4,
+      "time": 49.2,
       "title": "A short preview",
       "subtitle": "The card dialog previews the plate and links to the full page."
     },
     {
-      "time": 38.3,
+      "time": 54.9,
       "title": "The full plate page",
       "subtitle": "Composition, allergens, nutrition, taste, sourcing, and related dishes."
     },
     {
-      "time": 43.1,
-      "title": "Notes from the kitchen",
-      "subtitle": "A journal index, four full articles, and related dishes."
+      "time": 67.2,
+      "title": "1 of 8: Brioche Berry Pancakes",
+      "subtitle": "Full composition, allergens, nutrition, taste, sourcing, and related dishes."
     },
     {
-      "time": 46.4,
-      "title": "Inside a journal article",
-      "subtitle": "Three sections, a pull quote, and related dishes."
+      "time": 89.7,
+      "title": "2 of 8: Matcha Cream Croissant",
+      "subtitle": "Full composition, allergens, nutrition, taste, sourcing, and related dishes."
     },
     {
-      "time": 49.3,
+      "time": 112.2,
+      "title": "3 of 8: Crispy Chicken Katsu Sando",
+      "subtitle": "Full composition, allergens, nutrition, taste, sourcing, and related dishes."
+    },
+    {
+      "time": 134.8,
+      "title": "4 of 8: Truffle Mushroom Ramen",
+      "subtitle": "Full composition, allergens, nutrition, taste, sourcing, and related dishes."
+    },
+    {
+      "time": 157.3,
+      "title": "5 of 8: Strawberry Mochi Donut",
+      "subtitle": "Full composition, allergens, nutrition, taste, sourcing, and related dishes."
+    },
+    {
+      "time": 179.8,
+      "title": "6 of 8: Iced Caramel Oat Latte",
+      "subtitle": "Full composition, allergens, nutrition, taste, sourcing, and related dishes."
+    },
+    {
+      "time": 202.3,
+      "title": "7 of 8: Avocado Egg Brioche Toast",
+      "subtitle": "Full composition, allergens, nutrition, taste, sourcing, and related dishes."
+    },
+    {
+      "time": 224.8,
+      "title": "8 of 8: Yuzu Sparkling Lemonade",
+      "subtitle": "Full composition, allergens, nutrition, taste, sourcing, and related dishes."
+    },
+    {
+      "time": 247.4,
+      "title": "The journal index",
+      "subtitle": "One feature and three more notes from the kitchen."
+    },
+    {
+      "time": 256.8,
+      "title": "1 of 4: Why we bake before sunrise",
+      "subtitle": "Full essay, pull quote, and related dishes."
+    },
+    {
+      "time": 271.2,
+      "title": "2 of 4: A note on matcha",
+      "subtitle": "Full essay, pull quote, and related dishes."
+    },
+    {
+      "time": 285.4,
+      "title": "3 of 4: The case for a short menu",
+      "subtitle": "Full essay, pull quote, and related dishes."
+    },
+    {
+      "time": 299.8,
+      "title": "4 of 4: Rendering the menu in 3D",
+      "subtitle": "Full essay, pull quote, and related dishes."
+    },
+    {
+      "time": 314,
       "title": "The kitchen story",
       "subtitle": "A point of view, three values, and the room."
     },
     {
-      "time": 51.9,
+      "time": 329.5,
       "title": "Plan a visit",
       "subtitle": "Hours, address, walk-in notes, and the neighborhood map."
     },
     {
-      "time": 54.6,
+      "time": 345.5,
       "title": "Build the tray",
       "subtitle": "Quantities, totals, clear, and checkout from the menu."
     },
     {
-      "time": 69.5,
+      "time": 362.1,
       "title": "Close the loop",
-      "subtitle": "Kitchen hours, visit call to action, and the dark footer."
+      "subtitle": "Kitchen hours, creator credit, and the dark footer."
     },
     {
-      "time": 74.4,
+      "time": 381.2,
       "title": "Review: Code and structure review.",
       "subtitle": "Deck slide 1 of 16"
     },
     {
-      "time": 78.6,
+      "time": 388.3,
       "title": "Review: The application, in one scan.",
       "subtitle": "Deck slide 2 of 16"
     },
     {
-      "time": 86.3,
+      "time": 398.9,
       "title": "Review: Tools and delivery, in one scan.",
       "subtitle": "Deck slide 3 of 16"
     },
     {
-      "time": 94,
+      "time": 409.5,
       "title": "Review: Document shell and routes",
       "subtitle": "Deck slide 4 of 16"
     },
     {
-      "time": 99.3,
+      "time": 426.6,
       "title": "Review: Data, state, and focus",
       "subtitle": "Deck slide 5 of 16"
     },
     {
-      "time": 104.6,
+      "time": 443.7,
       "title": "Review: Page controllers and shared chrome",
       "subtitle": "Deck slide 6 of 16"
     },
     {
-      "time": 109.8,
+      "time": 460.7,
       "title": "Review: Cards, search, and preview",
       "subtitle": "Deck slide 7 of 16"
     },
     {
-      "time": 115.1,
+      "time": 477.8,
       "title": "Review: Overlays and detail surfaces",
       "subtitle": "Deck slide 8 of 16"
     },
     {
-      "time": 120.5,
+      "time": 494.9,
       "title": "Review: Visual system and page styles",
       "subtitle": "Deck slide 9 of 16"
     },
     {
-      "time": 125.8,
+      "time": 512,
       "title": "Review: 3D render pipeline",
       "subtitle": "Deck slide 10 of 16"
     },
     {
-      "time": 131.1,
+      "time": 529.1,
       "title": "Review: Tests and sealed evidence",
       "subtitle": "Deck slide 11 of 16"
     },
     {
-      "time": 136.4,
+      "time": 546.2,
       "title": "Review: Delivery and orchestration",
       "subtitle": "Deck slide 12 of 16"
     },
     {
-      "time": 141.7,
+      "time": 563.3,
       "title": "Review: Review pipeline and workspace",
       "subtitle": "Deck slide 13 of 16"
     },
     {
-      "time": 147,
+      "time": 580.4,
       "title": "Review: From landing page to tasting tray.",
       "subtitle": "Deck slide 14 of 16"
     },
     {
-      "time": 152.3,
+      "time": 592.5,
       "title": "Review: Stateful, keyboard-safe, and static.",
       "subtitle": "Deck slide 15 of 16"
     },
     {
-      "time": 158.9,
+      "time": 604.5,
       "title": "Review: Run it, check it, ship it.",
       "subtitle": "Deck slide 16 of 16"
     }
-  ]
+  ],
+  "creator": "gtkrshnaaa",
+  "watermark": "gtkrshnaaa",
+  "sound_events": 52,
+  "soundtrack": "Synthesized click, page transition, pop, success, and slide cues",
+  "routes_toured": 17,
+  "resolution": "1600x900",
+  "quality": "VP9 CRF 25, Opus 96 kbps"
 }

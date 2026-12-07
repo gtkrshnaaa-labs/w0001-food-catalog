@@ -7,3 +7,5 @@ docs/review/.tmp/
 
 __pycache__/
 *.pyc
+
+docs/review/*.webm

@@ -572,9 +572,8 @@ function shell({ title, body, inlineScript = '', className = '' }) {
     .outro-mark { position: absolute; right: 88px; bottom: 76px; font-family: var(--display); font-size: 16px; color: var(--muted); }
     .video-watermark {
       position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 88px;
+      bottom: 104px;
       z-index: 2147483647;
       padding: 5px 11px;
       border: 1px solid rgba(44, 27, 18, 0.16);
@@ -682,7 +681,7 @@ async function injectDemoOverlay(page) {
     style.textContent = `
       #review-cursor { position: fixed; top: 540px; left: 960px; width: 28px; height: 32px; z-index: 2147483647; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(44,27,18,0.3)); transition: transform 60ms linear; will-change: left, top; }
       #review-cursor.is-clicking { transform: scale(0.82) translate(2px, 2px); }
-      #video-watermark { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 2147483647; padding: 5px 11px; border: 1px solid rgba(44,27,18,0.16); border-radius: 999px; background: rgba(255,248,236,0.82); color: #74604f; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; pointer-events: none; }
+      #video-watermark { position: fixed; top: 352px; left: 32px; z-index: 2147483647; padding: 5px 11px; border: 1px solid rgba(44,27,18,0.16); border-radius: 999px; background: rgba(255,248,236,0.82); color: #74604f; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; pointer-events: none; }
       #review-panel { position: fixed; top: 112px; left: 32px; width: 300px; z-index: 2147483646; padding: 18px 19px 20px; border-radius: 16px; background: #2c1b12; color: #fff8ec; box-shadow: 0 24px 50px -26px rgba(44,27,18,0.55); pointer-events: none; }
       #review-panel__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,248,236,0.18); }
       #review-panel__kicker { font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #ffd66b; }
@@ -1126,17 +1125,10 @@ function renderFinalVideo(rawPath, duration, audioPath, finalPath) {
   const budget = hostBudget();
   const targetDuration = Math.max(duration, 610);
   const padSeconds = Math.max(0, targetDuration - duration);
-  const audioBudgetKbps = 64;
-  const sizeBudgetKbps = (80 * 1024 * 8);
-  const videoKbps = Math.max(
-    600,
-    Math.min(1200, Math.floor(sizeBudgetKbps / targetDuration - audioBudgetKbps))
-  );
   const relative = (value) => path.relative(ROOT, value);
-  const filter =
-    padSeconds > 0
-      ? ['-vf', `tpad=stop_mode=clone:stop_duration=${padSeconds.toFixed(2)}`]
-      : [];
+  const filters = ['scale=1600:900:flags=lanczos'];
+  if (padSeconds > 0) filters.push(`tpad=stop_mode=clone:stop_duration=${padSeconds.toFixed(2)}`);
+  const filter = ['-vf', filters.join(',')];
 
   const args = [
     'run',
@@ -1166,18 +1158,14 @@ function renderFinalVideo(rawPath, duration, audioPath, finalPath) {
     ...filter,
     '-c:v',
     'libvpx-vp9',
+    '-crf',
+    '25',
     '-b:v',
-    `${videoKbps}k`,
-    '-minrate',
-    `${videoKbps}k`,
-    '-maxrate',
-    `${videoKbps}k`,
-    '-bufsize',
-    `${videoKbps * 2}k`,
+    '0',
     '-deadline',
-    'realtime',
+    'good',
     '-cpu-used',
-    '5',
+    '3',
     '-row-mt',
     '1',
     '-g',
@@ -1185,7 +1173,7 @@ function renderFinalVideo(rawPath, duration, audioPath, finalPath) {
     '-c:a',
     'libopus',
     '-b:a',
-    '64k',
+    '96k',
     '-ac',
     '1',
     '-t',
@@ -1194,7 +1182,7 @@ function renderFinalVideo(rawPath, duration, audioPath, finalPath) {
     relative(finalPath),
   ];
 
-  console.log(`[video] Encoding ${targetDuration.toFixed(1)}s at ${videoKbps}kbps with ${budget.cpus} CPUs / ${budget.memoryMb}MB`);
+  console.log(`[video] Encoding ${targetDuration.toFixed(1)}s at 1600x900 CRF 25 with ${budget.cpus} CPUs / ${budget.memoryMb}MB`);
   const result = spawnSync('docker', args, { cwd: ROOT, stdio: 'inherit' });
   if (result.status !== 0) throw new Error('FFmpeg render failed');
 }
