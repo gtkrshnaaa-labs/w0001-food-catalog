@@ -1,6 +1,6 @@
 {
   "package": "task-001-joyful-food-catalog",
-  "captured_at": "2026-12-07T04:22:11.048Z",
+  "captured_at": "2026-12-07T04:33:12.071Z",
   "base_url": "http://127.0.0.1:4310",
   "screenshots": [
     {
@@ -28,8 +28,8 @@
       "intent_verdict": "pass",
       "width": 390,
       "height": 6002,
-      "bytes": 271870,
-      "sha256": "71f72d84f023d57a6766cd1b1fd2534f41fa2e1288901f493d81b475b2cce5f8"
+      "bytes": 271851,
+      "sha256": "55642f21468b273230634bc6e057a2b022b5721b30bd79f12727fed9c8a2b1f1"
     },
     {
       "id": "03",
@@ -126,8 +126,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 155569,
-      "sha256": "f30b4f1d7d074298f0f0eed387107ac848afbfd009bcf07a460812b632c4c541"
+      "bytes": 155564,
+      "sha256": "10e5410d9aaee62f62c91939a575b8df86ae94355a1c88103590f7870a9e29b1"
     },
     {
       "id": "10",
@@ -168,8 +168,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 86610,
-      "sha256": "7eb71a5b6f01cd4f81cfe590eeebf061f743b646ef7e4115a2c53fded5ceaa85"
+      "bytes": 86620,
+      "sha256": "b0c298b5001413db6a2ded0b95f74fbf5bf35427dd30f119e7748d9f6465d809"
     },
     {
       "id": "13",
@@ -238,8 +238,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 62886,
-      "sha256": "f4ce89c6b6ca0bcc710677657cb06f52581f1b51c1b3854ccf74a490f8cfedff"
+      "bytes": 62868,
+      "sha256": "9616acdfb3800081a7bfd63594207633659b2c701dd4931ab61023f17b917e15"
     },
     {
       "id": "18",
@@ -252,8 +252,8 @@
       "intent_verdict": "pass",
       "width": 390,
       "height": 844,
-      "bytes": 24102,
-      "sha256": "b8e54fb04c83a1b3b8e4dd57fe3825fca5c8dae2611ec55641ac1d821df32a14"
+      "bytes": 24064,
+      "sha256": "eb32d63dd66fb3d34e5ae0b0d7dd002ed178fe5dd37cf7ea35c648bda94422a6"
     },
     {
       "id": "19",
@@ -489,9 +489,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 390,
-      "height": 3178,
-      "bytes": 167538,
-      "sha256": "055f94b546caf6f7cc51e592b88120c6551d13d8e939a3c05234769257ec584e"
+      "height": 3277,
+      "bytes": 169288,
+      "sha256": "0bdf3412921d73158dc476d957bc4aa3e312d06cc4d0018b6a9e2d7cd746f1d6"
     },
     {
       "id": "36",
@@ -532,8 +532,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1866,
-      "bytes": 158981,
-      "sha256": "66b073a6a0000b031ef816ac7773c4e6af96af29dd6790e74a12f8157330d76e"
+      "bytes": 160040,
+      "sha256": "da03b6048de60c3614a037fc04fc8da8fe6ee2e32142b3d8887eaf737a716a17"
     },
     {
       "id": "39",
@@ -546,8 +546,8 @@
       "intent_verdict": "pass",
       "width": 390,
       "height": 2441,
-      "bytes": 103104,
-      "sha256": "c08fad7fa600e4b243539d7f41b272194e5e69c844c05506c3f0bfdb3079a090"
+      "bytes": 103406,
+      "sha256": "21b91e714ac6c954490217c6aeb9350621520f0467eec62db9ddba0274ad348b"
     },
     {
       "id": "40",

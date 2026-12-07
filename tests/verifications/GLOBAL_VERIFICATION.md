@@ -4,7 +4,7 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
 
 | Package | Scope | Revision | Score | Evidence | Seal |
 | --- | --- | ---: | ---: | ---: | --- |
-| [Joyful food catalog redesign and static delivery](tasks/task-001-joyful-food-catalog/VERIFICATION.md) | Task 001 | 5 | 100/100 | 22/22 | `ad1599d34875b7ad...` |
+| [Expanded multi-page catalog with product detail pages and journal](tasks/task-001-joyful-food-catalog/VERIFICATION.md) | Task 004 | 6 | 100/100 | 45/45 | `71b07d9231ddb784...` |
 
 ## Current Totals
 
@@ -13,12 +13,12 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
 | Sealed packages | 1 |
 | Minimum required score | 100 |
 | Packages at 100/100 | 1 |
-| Evidence screenshots passed | 22 |
-| Automated checks passed | 9/9 |
+| Evidence screenshots passed | 45 |
+| Automated checks passed | 14/14 |
 | Accessibility violations | 0 |
 
 ## Package Detail
 
-- **Joyful food catalog redesign and static delivery**: Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and 3D renders whose alpha content is centered with equal margins in every tile.
-- Commit: `3589cc26b29154f748a489da186431c76f70e404` on `devv`
-- Sealed: 2026-12-07T03:12:40.571Z
+- **Expanded multi-page catalog with product detail pages and journal**: Expanded the single-page catalog into a routed static site with a full menu, eight product detail pages, a four-article journal, story and visit pages, a shortened card preview, and fresh evidence across every route.
+- Commit: `64ecbfd083cafc5d21cf19a428c22457ccc27dff` on `devv`
+- Sealed: 2026-12-07T04:40:09.948Z
