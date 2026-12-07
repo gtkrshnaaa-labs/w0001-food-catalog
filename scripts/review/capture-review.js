@@ -160,6 +160,7 @@ const FILE_GROUPS = [
       fileInfo('tasks/CURRENT.md', 'Active task pointer', 'task, status, started_at'),
       fileInfo('tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md', 'Catalog redesign task', 'Revision criteria from static delivery to centered media'),
       fileInfo('tasks/002-add-automated-playwright-review-video.md', 'Video review task', 'Recording, deck, and export acceptance criteria'),
+      fileInfo('tasks/003-reorganize-repository-tree.md', 'Repository tree refactor task', 'Folder mapping, path updates, test and evidence acceptance criteria'),
       {
         path: 'docs/review/',
         role: 'Generated review artifacts',
@@ -183,24 +184,14 @@ const APP_TREE = `w0001-food-catalog/
 │   ├── components/            header, hero, category-bar,
 │   │                          food-card, food-modal, tray-drawer
 │   └── styles/                tokens, base, components
-├── tasks/                     2 task files + CURRENT.md
+├── tasks/                     3 task files + CURRENT.md
 └── tests/verifications/       22 screenshots + manifest + PDFs`;
 
 const TOOLING_TREE = `├── scripts/
-│   ├── sh/
-│   │   ├── deploy.sh
-│   │   ├── redeploy.sh
-│   │   ├── runtest.sh
-│   │   ├── teardown.sh
-│   │   └── host-budget.sh
-│   ├── tools/
-│   │   ├── food-renderer/
-│   │   │   ├── index.html
-│   │   │   ├── materials.js
-│   │   │   ├── renderer.js
-│   │   │   └── models/        breakfast, pastry, savory, drinks
-│   │   ├── render-food.js
-│   │   └── optimize-food.py
+│   ├── sh/                    deploy, redeploy, runtest,
+│   │                          teardown, host-budget
+│   ├── tools/                 food-renderer, render-food,
+│   │                          optimize-food
 │   └── review/capture-review.js
 ├── docker/
 │   ├── Dockerfile

@@ -4,9 +4,11 @@
       "/usr/bin/node",
       "/home/user/labs/w0001-food-catalog/node_modules/.bin/playwright",
       "test",
+      "--config",
+      "tests/playwright.config.js",
       "--reporter=json"
     ],
-    "configFile": "/home/user/labs/w0001-food-catalog/playwright.config.js",
+    "configFile": "/home/user/labs/w0001-food-catalog/tests/playwright.config.js",
     "rootDir": "/home/user/labs/w0001-food-catalog/tests/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
@@ -23,7 +25,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/user/labs/w0001-food-catalog/test-results",
+        "outputDir": "/home/user/labs/w0001-food-catalog/tests/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -43,7 +45,7 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/home/user/labs/w0001-food-catalog/test-results",
+        "outputDir": "/home/user/labs/w0001-food-catalog/tests/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -97,6 +99,7 @@
     "workers": 5,
     "webServer": {
       "command": "python3 -m http.server 4310 --bind 127.0.0.1",
+      "cwd": "/home/user/labs/w0001-food-catalog",
       "url": "http://127.0.0.1:4310",
       "reuseExistingServer": true,
       "timeout": 15000
@@ -125,12 +128,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1824,
+                  "duration": 1139,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T01:06:45.706Z",
+                  "startTime": "2026-12-07T03:09:08.657Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -140,7 +143,7 @@
           ],
           "id": "d4514cd69630520b3123-123ae8eedf686a2ecab6",
           "file": "catalog.spec.js",
-          "line": 26,
+          "line": 41,
           "column": 1
         },
         {
@@ -159,12 +162,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1321,
+                  "duration": 1158,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T01:06:47.669Z",
+                  "startTime": "2026-12-07T03:09:09.906Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -174,7 +177,7 @@
           ],
           "id": "d4514cd69630520b3123-5e660439178a2fa98352",
           "file": "catalog.spec.js",
-          "line": 62,
+          "line": 77,
           "column": 1
         },
         {
@@ -193,12 +196,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1491,
+                  "duration": 1217,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T01:06:49.008Z",
+                  "startTime": "2026-12-07T03:09:11.082Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -208,7 +211,7 @@
           ],
           "id": "d4514cd69630520b3123-630e1e9e6e36fe743b92",
           "file": "catalog.spec.js",
-          "line": 75,
+          "line": 90,
           "column": 1
         },
         {
@@ -227,12 +230,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1337,
+                  "duration": 1238,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T01:06:50.526Z",
+                  "startTime": "2026-12-07T03:09:12.313Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -242,11 +245,113 @@
           ],
           "id": "d4514cd69630520b3123-20c4a1ae6709e0c0caed",
           "file": "catalog.spec.js",
-          "line": 101,
+          "line": 116,
           "column": 1
         },
         {
           "title": "dish modal traps focus, adds to tray, and restores focus on close",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1473,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T03:09:13.564Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4514cd69630520b3123-faee5b4facfe561d10b5",
+          "file": "catalog.spec.js",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "tray supports browse, quantity changes, clear, and checkout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4833,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T03:09:15.051Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4514cd69630520b3123-d351efe65a4926dce706",
+          "file": "catalog.spec.js",
+          "line": 158,
+          "column": 1
+        },
+        {
+          "title": "favorites persist across reloads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2374,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T03:09:19.900Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d4514cd69630520b3123-7eb3e6f81084835c72bb",
+          "file": "catalog.spec.js",
+          "line": 193,
+          "column": 1
+        },
+        {
+          "title": "responsive layouts avoid overflow and keep the hero image square",
           "ok": true,
           "tags": [],
           "tests": [
@@ -266,109 +371,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T01:06:51.885Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "d4514cd69630520b3123-faee5b4facfe561d10b5",
-          "file": "catalog.spec.js",
-          "line": 115,
-          "column": 1
-        },
-        {
-          "title": "tray supports browse, quantity changes, clear, and checkout",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 6005,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-07T01:06:53.568Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "d4514cd69630520b3123-d351efe65a4926dce706",
-          "file": "catalog.spec.js",
-          "line": 143,
-          "column": 1
-        },
-        {
-          "title": "favorites persist across reloads",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2960,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-07T01:06:59.602Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "d4514cd69630520b3123-7eb3e6f81084835c72bb",
-          "file": "catalog.spec.js",
-          "line": 178,
-          "column": 1
-        },
-        {
-          "title": "responsive layouts avoid overflow and keep the hero image square",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2058,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-07T01:07:02.595Z",
+                  "startTime": "2026-12-07T03:09:22.285Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -378,7 +381,7 @@
           ],
           "id": "d4514cd69630520b3123-e9e6357d1e2c413d08cc",
           "file": "catalog.spec.js",
-          "line": 200,
+          "line": 215,
           "column": 1
         },
         {
@@ -397,12 +400,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10488,
+                  "duration": 6385,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-07T01:07:04.685Z",
+                  "startTime": "2026-12-07T03:09:23.961Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -412,7 +415,7 @@
           ],
           "id": "d4514cd69630520b3123-8c4a85b837081f169b63",
           "file": "catalog.spec.js",
-          "line": 286,
+          "line": 301,
           "column": 1
         }
       ]
@@ -420,8 +423,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-07T01:06:45.034Z",
-    "duration": 30265.365999999998,
+    "startTime": "2026-12-07T03:09:08.010Z",
+    "duration": 22444.33,
     "expected": 9,
     "skipped": 0,
     "unexpected": 0,

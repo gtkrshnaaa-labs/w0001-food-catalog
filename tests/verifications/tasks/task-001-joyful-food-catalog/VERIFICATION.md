@@ -2,9 +2,9 @@
 
 > Package: `task-001-joyful-food-catalog`
 > Status: **SEALED 100/100**
-> Revision: 4
-> Sealed: 2026-12-07T01:08:48.660Z
-> Commit: `5ad4a310f541016b414c5df1618c1f28148a322b` on `devv`
+> Revision: 5
+> Sealed: 2026-12-07T03:12:40.571Z
+> Commit: `3589cc26b29154f748a489da186431c76f70e404` on `devv`
 > Task: [tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md](../../../tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md)
 
 ## Scope and Intent
@@ -29,18 +29,18 @@ The package proves three outcomes:
 | Node | v22.22.1 |
 | Container health | healthy |
 | Container user | 101 |
-| Container CPUs | 4.22 |
-| Container memory | 4308 MB |
+| Container CPUs | 4.47 |
+| Container memory | 5487 MB |
 
 ## Automated Verification
 
 | Suite | Result |
 | --- | --- |
-| Command | `./runtest.sh` |
+| Command | `./scripts/sh/runtest.sh` |
 | Tests | 9/9 passed |
 | Failed | 0 |
 | Flaky | 0 |
-| Duration | 30265 ms |
+| Duration | 22444 ms |
 | Accessibility | 0 violations across page, modal, and tray |
 | Dish media payload | 206 KB total, 720px 8-bit PNG plus SVG fallback |
 
@@ -96,11 +96,12 @@ The mobile modal action bar remains pinned while details scroll, and the duplica
 | 2 | 2026-12-06T23:56:06.668Z | `1352463c503841f38853843c9c0923f74ab56a48` | Revision 2 replaces all photography with procedural 3D renders and turns the bottom feature grid into an editorial kitchen band with specific kitchen copy. |
 | 3 | 2026-12-07T00:46:30.130Z | `3c4710601122ef8e8b1fe2457aa6eef2a99016ba` | Revision 3 replaces generic e-commerce cards with a printed-menu ledger, enlarges the render tiles, removes every image overlay, and adds geometry plus hit-testing audits at four viewports. |
 | 4 | 2026-12-07T01:08:48.660Z | `5ad4a310f541016b414c5df1618c1f28148a322b` | Revision 4 regenerates every dish render with centered alpha content and equal margins, rejects any source clipping, verifies the actual PNG content center within 3px at four viewports, and recaptures all 22 evidence screenshots. |
+| 5 | 2026-12-07T03:12:40.571Z | `3589cc26b29154f748a489da186431c76f70e404` | Revision 5 reorganizes the repository tree without changing the rendered UI. UI screenshots and media remain unchanged; the test command now runs through scripts/sh/runtest.sh and generated reports live under tests. |
 
 ## Seal
 
 - Algorithm: SHA-256
-- Digest: `b8b347873ae8f63ec11c3356aeed9e83f60dc3667798e0c9322dbea2751d99b1`
+- Digest: `ad1599d34875b7adafe061daa6c7ff5b27cf66eaabe693d36b27865ee5849c96`
 - Covers: `manifest.json` without the `seal` field
 
 Any change to an evidence image, score, verdict, test result, commit, or environment field invalidates this seal and requires a new revision.
