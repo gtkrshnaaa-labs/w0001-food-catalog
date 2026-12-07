@@ -14,7 +14,7 @@ const SHOTS_DIR = path.join(PACKAGE_DIR, 'screenshots');
 const SCREENSHOTS = [
   {
     name: '01-landing-desktop.jpg',
-    goal: 'Full landing page renders header, hero, filters, eight cards, the kitchen notes band, and footer without clipping.',
+    goal: 'Full landing page renders header, hero, filters, eight menu entries, the kitchen notes band, and footer without clipping.',
     intent: 'Communicate a joyful bakery identity and make the menu immediately scannable.',
   },
   {
@@ -39,12 +39,12 @@ const SCREENSHOTS = [
   },
   {
     name: '06-search-results.jpg',
-    goal: 'A matcha query filters the grid to one card and updates the live result count.',
+    goal: 'A matcha query filters the menu to one entry and updates the live result count.',
     intent: 'Search feels immediate and trustworthy.',
   },
   {
     name: '07-filter-drinks.jpg',
-    goal: 'The Drinks pill is active and exactly two drink cards remain.',
+    goal: 'The Drinks pill is active and exactly two drink entries remain.',
     intent: 'Category browsing is clear and stateful.',
   },
   {
@@ -89,12 +89,12 @@ const SCREENSHOTS = [
   },
   {
     name: '16-tablet-1024.jpg',
-    goal: 'Two-column hero and responsive card grid balance at 1024px with no overflow.',
+    goal: 'Two-column hero and single-column menu ledger balance at 1024px with no overflow.',
     intent: 'Preserve hierarchy across tablet breakpoints.',
   },
   {
     name: '17-tablet-768.jpg',
-    goal: 'Stacked hero and two-column cards avoid clipping and horizontal overflow at 768px.',
+    goal: 'Stacked hero and single-column menu entries avoid clipping and horizontal overflow at 768px.',
     intent: 'Keep touch layouts stable.',
   },
   {
@@ -111,6 +111,16 @@ const SCREENSHOTS = [
     name: '20-kitchen-footer.jpg',
     goal: 'The editorial kitchen notes band, opening stamp, facts, and dark footer render completely.',
     intent: 'Close the page with warmth and clear kitchen hours.',
+  },
+  {
+    name: '21-menu-media-desktop.jpg',
+    goal: 'Four menu renders sit fully inside their tinted tiles, centered, with no badges, numbers, or buttons covering them.',
+    intent: 'Make the dish itself the first thing the eye lands on in every entry.',
+  },
+  {
+    name: '22-menu-media-mobile.jpg',
+    goal: 'Two phone-width menu entries keep their renders centered, fully visible, and unobstructed inside 120px tiles.',
+    intent: 'Guarantee the food remains visible on small screens.',
   },
 ];
 
@@ -287,6 +297,8 @@ async function capture(page, index, options = {}) {
   results.push(await capture(desktop, 20));
 
   await scrollToElement(desktop, '#catalog-title');
+  results.push(await capture(desktop, 21));
+
   await desktop.locator('[data-category-id="breakfast"]').focus();
   await desktop.keyboard.press('Shift+Tab');
   await desktop.keyboard.press('Tab');
@@ -313,6 +325,9 @@ async function capture(page, index, options = {}) {
   await settle(mobile);
   results.push(await capture(mobile, 2, { fullPage: true }));
   results.push(await capture(mobile, 4));
+
+  await scrollToElement(mobile, '#catalog-title', 110);
+  results.push(await capture(mobile, 22));
 
   await mobile.locator('[data-item-id="brioche-berry-pancakes"] [data-details]').click();
   await mobile.locator('.modal-dialog').waitFor({ state: 'visible' });

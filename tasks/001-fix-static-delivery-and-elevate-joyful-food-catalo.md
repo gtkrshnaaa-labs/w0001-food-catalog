@@ -37,6 +37,14 @@ existing search, filter, favorites, modal, and tray flows.
 - [x] Update copy, README, tests, and metadata to reflect program-authored 3D media
 - [x] Recapture, rescore, reseal, and regenerate the verification package as revision 2
 
+## Revision 3 Criteria
+- [x] Redesign product cards as editorial menu entries instead of generic e-commerce tiles
+- [x] Keep every dish render centered, fully inside its media tile, with no overlay covering it
+- [x] Prove placement with automated geometry and hit-testing assertions at four viewports
+- [x] Verify the full menu media set at desktop and mobile with focused evidence screenshots
+- [x] Reduce dish renders to 720px and keep the full media payload under 180KB without visible blur
+- [x] Recapture, rescore, reseal, and regenerate the verification package as revision 3
+
 ## Context / Notes
 - Root cause: `type="module"` scripts are blocked by CORS on `file://`
 - Target files: `index.html`, `src/**`, `src/styles/**`, `assets/images/food/**`

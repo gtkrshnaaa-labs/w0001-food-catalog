@@ -5,17 +5,17 @@
     "scope": "tasks",
     "task": "001",
     "title": "Joyful food catalog redesign and static delivery",
-    "summary": "Replaced every dish photograph with eight deterministic Three.js renders, kept one program-authored SVG fallback, and rebuilt the generic three-card feature grid as an editorial kitchen notes band.",
+    "summary": "Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and fully visible centered 3D renders, on top of the procedural media pipeline and kitchen-notes band.",
     "status": "sealed",
-    "revision": 2,
+    "revision": 3,
     "created_at": "2026-12-06T17:12:55.109Z",
-    "sealed_at": "2026-12-06T23:56:06.668Z"
+    "sealed_at": "2026-12-07T00:46:30.130Z"
   },
   "project": {
     "name": "Crumb & Co. Food Catalog",
     "root": "/home/user/labs/w0001-food-catalog",
     "branch": "devv",
-    "commit": "1352463c503841f38853843c9c0923f74ab56a48",
+    "commit": "3c4710601122ef8e8b1fe2457aa6eef2a99016ba",
     "task_file": "tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md"
   },
   "environment": {
@@ -26,8 +26,8 @@
     "node_version": "v22.22.1",
     "container_health": "healthy",
     "container_user": "101",
-    "container_cpus": 4.37,
-    "container_memory_mb": 5456
+    "container_cpus": 4.25,
+    "container_memory_mb": 4568
   },
   "tests": {
     "command": "./runtest.sh",
@@ -36,7 +36,7 @@
     "passed": 9,
     "failed": 0,
     "flaky": 0,
-    "duration_ms": 24504,
+    "duration_ms": 29091,
     "results_file": "playwright-results.json"
   },
   "accessibility": {
@@ -56,24 +56,24 @@
     ]
   },
   "performance": {
-    "dish_media_payload_bytes": 216851,
-    "screenshot_payload_bytes": 3096900,
-    "dish_media_format": "900px 8-bit PNG renders + SVG fallback"
+    "dish_media_payload_bytes": 163627,
+    "screenshot_payload_bytes": 3195438,
+    "dish_media_format": "720px 8-bit PNG renders + SVG fallback"
   },
   "screenshots": [
     {
       "id": "01",
       "file": "screenshots/01-landing-desktop.jpg",
       "state": "landing desktop",
-      "goal": "Full landing page renders header, hero, filters, eight cards, the kitchen notes band, and footer without clipping.",
+      "goal": "Full landing page renders header, hero, filters, eight menu entries, the kitchen notes band, and footer without clipping.",
       "intent": "Communicate a joyful bakery identity and make the menu immediately scannable.",
       "score": 100,
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2735,
-      "bytes": 345596,
-      "sha256": "baea0c00e1fc1ed279f8e82188d1b4cd781a7e73201d7446fcd6b11fc87f2237"
+      "height": 2718,
+      "bytes": 337117,
+      "sha256": "3fb5b87250e80d95d71793f90f010a0f0c9c626ae11157c3ad5bf6923b20e78b"
     },
     {
       "id": "02",
@@ -85,9 +85,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 390,
-      "height": 7186,
-      "bytes": 320578,
-      "sha256": "9037592d8145861878f2dca95a5167c8c4774bbc38b7f9714236c9bf1cab7258"
+      "height": 4525,
+      "bytes": 218197,
+      "sha256": "62411645a5a7185d3e907c11e13eae7be6b8e32845f260cce93d866e2d4b864a"
     },
     {
       "id": "03",
@@ -100,8 +100,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 116713,
-      "sha256": "d3d06d6785dd7162209ee931b5187e499368b57f2788e7e3e2e7c434905e5010"
+      "bytes": 125488,
+      "sha256": "a452a7baf97c71b9fca17e86ce0e73349d7cc26cb79c5b9778de14bf3dfd34d1"
     },
     {
       "id": "04",
@@ -114,8 +114,8 @@
       "intent_verdict": "pass",
       "width": 390,
       "height": 844,
-      "bytes": 41983,
-      "sha256": "3279e567aaedc141e8b51f9e527a7719f9de1c24ba29df61c9ff0778e31cb3b5"
+      "bytes": 41734,
+      "sha256": "e2b45a8dc073f52ba77c81fc9d41b3a98b640a783898432072c7628c71856f52"
     },
     {
       "id": "05",
@@ -128,36 +128,36 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 117983,
-      "sha256": "cc7ecbd24ff3cbfa1a3a4d14a2373eee72b32ddb5351f0a5b701d0d70754d600"
+      "bytes": 126816,
+      "sha256": "d6636e9b45cf0f81a1c779cdc9bd4468ca5ba5bd137501cae084e9fb07c48c60"
     },
     {
       "id": "06",
       "file": "screenshots/06-search-results.jpg",
       "state": "search results",
-      "goal": "A matcha query filters the grid to one card and updates the live result count.",
+      "goal": "A matcha query filters the menu to one entry and updates the live result count.",
       "intent": "Search feels immediate and trustworthy.",
       "score": 100,
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 89097,
-      "sha256": "d0f753cbbbd5dd9a5888441c84374d510a6c5c2d0ca6416bed76945a64b0980e"
+      "bytes": 116162,
+      "sha256": "432814b14f178a88653b0f9ab751da696ed08e33ee65b10f29af4524cfd1809b"
     },
     {
       "id": "07",
       "file": "screenshots/07-filter-drinks.jpg",
       "state": "filter drinks",
-      "goal": "The Drinks pill is active and exactly two drink cards remain.",
+      "goal": "The Drinks pill is active and exactly two drink entries remain.",
       "intent": "Category browsing is clear and stateful.",
       "score": 100,
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 106017,
-      "sha256": "f17c5ee361db6fb606d6b185fba9c28be25d28085ba79391cbcb1ada3be7ff51"
+      "bytes": 131580,
+      "sha256": "a65702211f68297d5dadc5bdc46ffbda8cb61e3a48123543a371b6c7299f0e26"
     },
     {
       "id": "08",
@@ -170,8 +170,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 99667,
-      "sha256": "6278b93542cf5beca194ce4c5c47c1f8dc85129fb51bcfb5450369d58f2d3f8d"
+      "bytes": 99584,
+      "sha256": "069abb568110c1d4116e0932ba8ec2f675463246bd2754ace739dab4fc17826d"
     },
     {
       "id": "09",
@@ -184,8 +184,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 82276,
-      "sha256": "81e66c816195b8d887c5a6cad363c7d069ba068e9f19564f2c92ff7714f231c4"
+      "bytes": 80421,
+      "sha256": "b5cab8d3c44417df400bca722bc9d90d2803e56adde2a4e9e8f5e37f82653975"
     },
     {
       "id": "10",
@@ -198,8 +198,8 @@
       "intent_verdict": "pass",
       "width": 390,
       "height": 844,
-      "bytes": 42141,
-      "sha256": "420efc64009df8f7ff52361e617c7b97a9250043387dabdf0bd26aee26a330a5"
+      "bytes": 42303,
+      "sha256": "9ccb356d1521b3b5cd4bbaf350790db1805e42ff9af56f8ec85522bfddbc24fc"
     },
     {
       "id": "11",
@@ -212,8 +212,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 64990,
-      "sha256": "8f118b18d4d44f45ee748a6e8d8af203e6664ec67af8c9a47496d4f57f2f9fbd"
+      "bytes": 62657,
+      "sha256": "c987f4ca717988027417a7b6efd0b76d899c496c23a1f00f7dafd5bf7438d9c5"
     },
     {
       "id": "12",
@@ -226,8 +226,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 70007,
-      "sha256": "cd8b6eb2fe07ef8867c2ef1705553ed968cbc0fb687409356114d9b4812c4a71"
+      "bytes": 62360,
+      "sha256": "2893a9e70812fcf2d2cd8efb962b12cb1c552213717595b7a4b25a432d30669b"
     },
     {
       "id": "13",
@@ -240,8 +240,8 @@
       "intent_verdict": "pass",
       "width": 390,
       "height": 844,
-      "bytes": 23933,
-      "sha256": "2ccb9b9e6d5365f3a5a59b3be3909f3b8fc0d926930c6d9a66bac6758da3cd4f"
+      "bytes": 24052,
+      "sha256": "6ae165ded2bb766dc3812fb8e43b278627885fea717aa3ffa3abaeaaec06d34e"
     },
     {
       "id": "14",
@@ -254,8 +254,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 149500,
-      "sha256": "5b6df0ab2f46ef2168f3552d3a93b5c26d15cfff2412ab92902f75a703e07457"
+      "bytes": 153782,
+      "sha256": "ab694d5a3b072f4dd506f14c4a607506afbebeea5a637ca89c29fe7501a682a3"
     },
     {
       "id": "15",
@@ -268,36 +268,36 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 119927,
-      "sha256": "c45a15bbf02e984f566f2c105326dc0726ffee5265d391244593db82f561a90d"
+      "bytes": 128265,
+      "sha256": "52b3d00717aeb65f6d6f3c963e1233437b62f9f12defa2d13c45ebdb1d71c430"
     },
     {
       "id": "16",
       "file": "screenshots/16-tablet-1024.jpg",
       "state": "tablet 1024",
-      "goal": "Two-column hero and responsive card grid balance at 1024px with no overflow.",
+      "goal": "Two-column hero and single-column menu ledger balance at 1024px with no overflow.",
       "intent": "Preserve hierarchy across tablet breakpoints.",
       "score": 100,
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1024,
-      "height": 3307,
-      "bytes": 332522,
-      "sha256": "3fffd1fc8bf77a611bda43037f2b54802d3e9516fb70bde18b3c7d88ad5574ce"
+      "height": 3614,
+      "bytes": 330171,
+      "sha256": "37ca1c964781a9d8db2e9d54e5ccce81a1a9bb3077b4482caf83769cd7192ba3"
     },
     {
       "id": "17",
       "file": "screenshots/17-tablet-768.jpg",
       "state": "tablet 768",
-      "goal": "Stacked hero and two-column cards avoid clipping and horizontal overflow at 768px.",
+      "goal": "Stacked hero and single-column menu entries avoid clipping and horizontal overflow at 768px.",
       "intent": "Keep touch layouts stable.",
       "score": 100,
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 768,
-      "height": 4673,
-      "bytes": 352126,
-      "sha256": "bd2ca3ba8657fbc4f17cfba482e206d0e8cac5dda0dd78f8bfb20ab000c03d56"
+      "height": 4346,
+      "bytes": 317840,
+      "sha256": "3d51a0e9de55a9d60fa7a9101dc857b3799830f515903609f46f7c0f6ce771e7"
     },
     {
       "id": "18",
@@ -309,9 +309,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1440,
-      "height": 2735,
-      "bytes": 331660,
-      "sha256": "7cf360af585f29da68c9613f1e11cd59ccc0593c74300999c7de9c3d195d0378"
+      "height": 2718,
+      "bytes": 323098,
+      "sha256": "7e9802bef92fc0dd8f3f78ca9caab1c7c6720f273c6b7356333cfe3a5a4e09f0"
     },
     {
       "id": "19",
@@ -324,8 +324,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 148013,
-      "sha256": "3f7ff90f391399554ea33ee32b09faddde1ed73aba1a93ab2c41e14654fde7f4"
+      "bytes": 154746,
+      "sha256": "158a33864fea7a77086f0f3c8186949863ea964a11db3168023e0a6bea80d4b8"
     },
     {
       "id": "20",
@@ -338,14 +338,42 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 142171,
-      "sha256": "4a8f273c85227339d2874a2dd036230aca7a752c37bc89cab2ae1292154c55a9"
+      "bytes": 121608,
+      "sha256": "54dbb97bdb3dd120a0efe3e7def415eff3381f1b0e0af1bd0fb3796155af05c7"
+    },
+    {
+      "id": "21",
+      "file": "screenshots/21-menu-media-desktop.jpg",
+      "state": "menu media desktop",
+      "goal": "Four menu renders sit fully inside their tinted tiles, centered, with no badges, numbers, or buttons covering them.",
+      "intent": "Make the dish itself the first thing the eye lands on in every entry.",
+      "score": 100,
+      "goal_verdict": "pass",
+      "intent_verdict": "pass",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 153747,
+      "sha256": "c8317777b64e94ac7a36b3d7993cb9f9f9b43f3d0431e82dadb7b2646c80fde8"
+    },
+    {
+      "id": "22",
+      "file": "screenshots/22-menu-media-mobile.jpg",
+      "state": "menu media mobile",
+      "goal": "Two phone-width menu entries keep their renders centered, fully visible, and unobstructed inside 120px tiles.",
+      "intent": "Guarantee the food remains visible on small screens.",
+      "score": 100,
+      "goal_verdict": "pass",
+      "intent_verdict": "pass",
+      "width": 390,
+      "height": 844,
+      "bytes": 43710,
+      "sha256": "5047b09cc303088200f9e476e63310b83a3a45f87a1b2d4270261dca793023c3"
     }
   ],
   "summary": {
-    "total": 20,
-    "required": 20,
-    "passed": 20,
+    "total": 22,
+    "required": 22,
+    "passed": 22,
     "minimum_score": 100,
     "average_score": 100,
     "goal_failures": 0,
@@ -363,11 +391,17 @@
       "date": "2026-12-06T23:56:06.668Z",
       "commit": "1352463c503841f38853843c9c0923f74ab56a48",
       "summary": "Revision 2 replaces all photography with procedural 3D renders and turns the bottom feature grid into an editorial kitchen band with specific kitchen copy."
+    },
+    {
+      "revision": 3,
+      "date": "2026-12-07T00:46:30.130Z",
+      "commit": "3c4710601122ef8e8b1fe2457aa6eef2a99016ba",
+      "summary": "Revision 3 replaces generic e-commerce cards with a printed-menu ledger, enlarges the render tiles, removes every image overlay, and adds geometry plus hit-testing audits at four viewports."
     }
   ],
   "seal": {
     "algorithm": "sha256",
-    "digest": "ce5f4d9025c8d12fc8362638b808b3e947c2cacee13ba8d5a1a4847263a786f6",
+    "digest": "0f15754e3e206aa3fe567037da5f9f1d9d474d9132f98316a5bf63713d162094",
     "covers": "manifest.json without the seal field",
     "canonicalization": "JSON.stringify(manifest without seal)"
   }

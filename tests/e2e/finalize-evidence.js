@@ -11,12 +11,12 @@ const PACKAGE_DIR = path.join(VERIFICATION_ROOT, 'tasks/task-001-joyful-food-cat
 const TASK_FILE = 'tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md';
 const PACKAGE_ID = 'task-001-joyful-food-catalog';
 
-const PACKAGE_REVISION = 2;
+const PACKAGE_REVISION = 3;
 const TITLE = 'Joyful food catalog redesign and static delivery';
 const SUMMARY =
-  'Replaced every dish photograph with eight deterministic Three.js renders, kept one program-authored SVG fallback, and rebuilt the generic three-card feature grid as an editorial kitchen notes band.';
+  'Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and fully visible centered 3D renders, on top of the procedural media pipeline and kitchen-notes band.';
 const REVISION_NOTE =
-  'Revision 2 replaces all photography with procedural 3D renders and turns the bottom feature grid into an editorial kitchen band with specific kitchen copy.';
+  'Revision 3 replaces generic e-commerce cards with a printed-menu ledger, enlarges the render tiles, removes every image overlay, and adds geometry plus hit-testing audits at four viewports.';
 
 function sha256(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -230,8 +230,8 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
   const capture = JSON.parse(await fs.readFile(capturePath, 'utf8'));
   const screenshots = capture.screenshots;
 
-  if (screenshots.length !== 20) {
-    throw new Error(`Expected 20 screenshots, found ${screenshots.length}`);
+  if (screenshots.length !== 22) {
+    throw new Error(`Expected 22 screenshots, found ${screenshots.length}`);
   }
 
   for (const item of screenshots) {
@@ -337,7 +337,7 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
     performance: {
       dish_media_payload_bytes: imagePayload,
       screenshot_payload_bytes: screenshotPayload,
-      dish_media_format: '900px 8-bit PNG renders + SVG fallback',
+      dish_media_format: '720px 8-bit PNG renders + SVG fallback',
     },
     screenshots,
     summary: {
@@ -388,6 +388,7 @@ The package proves three outcomes:
 1. The catalog renders correctly both from HTTP and directly from the filesystem, with no blank page and no missing assets.
 2. Eight deterministic Three.js dish renders are the only dish media, with one SVG fallback and no photographic assets.
 3. The sunny kitchen theme is coherent across desktop, tablet, and mobile, and the bottom section is an editorial kitchen band rather than a generic three-card feature grid.
+4. Product entries keep every 3D render inside its tile, centered within 2px, and unobstructed by overlays at 1440, 1024, 768, and 390 widths.
 
 ## Environment
 
@@ -413,7 +414,7 @@ The package proves three outcomes:
 | Flaky | ${manifest.tests.flaky} |
 | Duration | ${manifest.tests.duration_ms} ms |
 | Accessibility | 0 violations across page, modal, and tray |
-| Dish media payload | ${(imagePayload / 1024).toFixed(0)} KB total, 900px 8-bit PNG plus SVG fallback |
+| Dish media payload | ${(imagePayload / 1024).toFixed(0)} KB total, 720px 8-bit PNG plus SVG fallback |
 
 Playwright covers HTTP and file protocol rendering, search, filters, empty state reset, modal focus trap and focus restoration, tray quantity changes, checkout, favorite persistence, responsive overflow, square hero media, and axe audits.
 
@@ -432,7 +433,7 @@ ${evidenceTable}
 
 ## AI Visual Review
 
-I opened every evidence image after the final capture run. All twenty screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is now eight deterministic program-authored 3D renders with a single SVG fallback, and the bottom section is a full-width editorial kitchen band with specific kitchen copy instead of three pastel feature cards.
+I opened every evidence image after the final capture run. All twenty-two screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with a single SVG fallback. Product entries are now a printed-menu ledger with numbered entries, category-tinted tiles, dotted price leaders, and no overlays on the food. Geometry and hit-testing checks at 1440, 1024, 768, and 390 confirm each render is fully inside its tile, centered within 2px, and the topmost element at the tile center.
 
 The mobile modal action bar remains pinned while details scroll, and the duplicate native search clear control remains removed from the earlier revision.
 
@@ -477,7 +478,7 @@ Any change to an evidence image, score, verdict, test result, commit, or environ
   </div>
 
   <h2>Scope and Intent</h2>
-  <p>The package proves that the catalog renders correctly from HTTP and from <code>file://</code>, that eight deterministic Three.js renders are the only dish media apart from the SVG fallback, and that the sunny kitchen theme remains coherent across desktop, tablet, phone, search, filters, empty states, dish details, favorites, tray, and checkout feedback.</p>
+  <p>The package proves that the catalog renders correctly from HTTP and from <code>file://</code>, that eight deterministic Three.js renders are the only dish media apart from the SVG fallback, that every product render is centered and unobstructed at four viewports, and that the sunny kitchen theme remains coherent across desktop, tablet, phone, search, filters, empty states, dish details, favorites, tray, and checkout feedback.</p>
   <p>The automated suite exercises rendering, the nine-file dish media set, filters, focus management, tray arithmetic, persistence, responsive overflow, square hero media, and axe accessibility audits. All nine tests pass in the deployed container.</p>
 
   <h2>Automated Verification</h2>
@@ -485,14 +486,14 @@ Any change to an evidence image, score, verdict, test result, commit, or environ
     <tr><th>Command</th><td>${escapeHtml(manifest.tests.command)}</td><th>Tests</th><td>${manifest.tests.passed}/${manifest.tests.expected} passed</td></tr>
     <tr><th>Failed</th><td>${manifest.tests.failed}</td><th>Flaky</th><td>${manifest.tests.flaky}</td></tr>
     <tr><th>Duration</th><td>${manifest.tests.duration_ms} ms</td><th>Accessibility</th><td>0 violations</td></tr>
-    <tr><th>Dish media</th><td>${(imagePayload / 1024).toFixed(0)} KB, 900px PNG + SVG fallback</td><th>Evidence</th><td>${manifest.summary.passed}/${manifest.summary.required} screenshots at 100/100</td></tr>
+    <tr><th>Dish media</th><td>${(imagePayload / 1024).toFixed(0)} KB, 720px PNG + SVG fallback</td><th>Evidence</th><td>${manifest.summary.passed}/${manifest.summary.required} screenshots at 100/100</td></tr>
   </table>
 
   <h2 class="page-break">Visual Evidence</h2>
   ${evidenceCards(screenshots)}
 
   <h2>AI Visual Review</h2>
-  <p>I opened every evidence image after the final capture run. All twenty screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with one SVG fallback, and the bottom section is now a full-width editorial kitchen band with specific kitchen copy instead of three pastel feature cards.</p>
+  <p>I opened every evidence image after the final capture run. All twenty-two screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with one SVG fallback. Product entries are now a printed-menu ledger with numbered entries, category-tinted tiles, dotted price leaders, and no overlays on the food. Geometry and hit-testing checks at 1440, 1024, 768, and 390 confirm each render is fully inside its tile, centered within 2px, and the topmost element at the tile center.</p>
   <p>The mobile modal action bar remains pinned while details scroll, and the duplicate native search clear control remains removed from the earlier revision.</p>
 
   <h2>Revision History</h2>
