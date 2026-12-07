@@ -8,7 +8,8 @@
     "render:food": "node scripts/tools/render-food.js && python3 scripts/tools/optimize-food.py",
     "review:video": "node scripts/review/capture-review.js",
     "test": "playwright test --config tests/playwright.config.js",
-    "test:headed": "playwright test --headed"
+    "test:headed": "playwright test --headed",
+    "render:thumbnail": "node scripts/review/render-thumbnail.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

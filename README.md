@@ -6,6 +6,8 @@ A warm, tactile multi-page food site built with semantic HTML, modular CSS, and 
 
 The site renders directly from `file://` without a build step, and ships with a hardened nginx container plus Playwright coverage for every route and interaction.
 
+![Crumb & Co. launch thumbnail](docs/review/crumb-and-co-thumbnail-16x9.jpg)
+
 ## Features
 
 - **Standalone delivery**: classic deferred scripts through the `window.CrumbApp` namespace, so opening `index.html` works without a server.
@@ -68,7 +70,7 @@ w0001-food-catalog/
 │   └── verifications/         sealed evidence
 ├── tasks/
 └── docs/
-    └── review/                WebM, poster, chapters
+    └── review/                WebM, poster, thumbnails, chapters
 ```
 ## Pages
 
@@ -140,6 +142,21 @@ Output:
 - `docs/review/crumb-and-co-review.webm` (local render, ignored by Git)
 - `docs/review/crumb-and-co-review-poster.jpg`
 - `docs/review/chapters.json`
+
+## Thumbnail
+
+The launch artwork is generated from the same code-driven design system and dish renders.
+
+```bash
+npm run render:thumbnail
+```
+
+Outputs:
+
+- `docs/review/crumb-and-co-thumbnail-16x9.jpg` for YouTube and wide catalog cards
+- `docs/review/crumb-and-co-thumbnail-1x1.jpg` for square catalog cards
+
+Both variants carry the gtkrshnaaa mark and the Crumb & Co. identity. The renderer is at `scripts/review/render-thumbnail.js`.
 
 The recording runs at 1920x1080 with a constant-speed custom cursor, chapter panel, progress bar, generated slides, and a gtkrshnaaa watermark. It opens every one of the seventeen routes, including all eight dish pages and all four journal articles. Synthesized click, page transition, dialog, and checkout cues are mixed into the final WebM.
 
