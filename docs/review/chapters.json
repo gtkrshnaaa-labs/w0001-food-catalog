@@ -2,7 +2,7 @@
   "title": "Crumb & Co. product and code review",
   "video": "docs/review/crumb-and-co-review.webm",
   "poster": "docs/review/crumb-and-co-review-poster.jpg",
-  "duration_seconds": 158.48,
+  "duration_seconds": 168.56,
   "chapters": [
     {
       "time": 0,
@@ -10,119 +10,134 @@
       "subtitle": "Product and code review"
     },
     {
-      "time": 4.4,
+      "time": 4.2,
       "title": "Product tour",
-      "subtitle": "A menu built from code, rendered in 3D."
+      "subtitle": "A multi-page menu built from code and rendered in 3D."
     },
     {
-      "time": 6.8,
-      "title": "Browse the menu",
+      "time": 6.6,
+      "title": "A joyful landing page",
+      "subtitle": "Hero, featured plates, kitchen notes, journal, and visit band."
+    },
+    {
+      "time": 9.4,
+      "title": "Browse the full menu",
       "subtitle": "A printed-menu ledger with centered dish renders."
     },
     {
-      "time": 11.5,
-      "title": "Search the menu",
-      "subtitle": "One query updates the list and result count."
+      "time": 13.9,
+      "title": "Search and filter",
+      "subtitle": "One query updates the list, the count, and the empty state."
     },
     {
-      "time": 20.2,
-      "title": "Filter by category",
-      "subtitle": "aria-pressed pills keep the menu legible."
+      "time": 26.4,
+      "title": "A short preview",
+      "subtitle": "The card dialog previews the plate and links to the full page."
     },
     {
-      "time": 27.8,
-      "title": "Inspect a dish",
-      "subtitle": "A real dialog with ingredients, metrics, and pinned actions."
+      "time": 36.3,
+      "title": "The full plate page",
+      "subtitle": "Composition, allergens, nutrition, taste, sourcing, and related dishes."
     },
     {
-      "time": 41.7,
-      "title": "Save a favorite",
-      "subtitle": "Favorites persist across reloads."
+      "time": 41,
+      "title": "Notes from the kitchen",
+      "subtitle": "A journal index, four full articles, and related dishes."
     },
     {
-      "time": 45,
+      "time": 46.7,
+      "title": "The story and the counter",
+      "subtitle": "The kitchen point of view and practical visit details."
+    },
+    {
+      "time": 51.5,
       "title": "Build the tray",
-      "subtitle": "Quantities, totals, and a clear checkout path."
+      "subtitle": "Quantities, totals, clear, and checkout from the menu."
     },
     {
-      "time": 59.7,
+      "time": 66.2,
       "title": "Close the loop",
-      "subtitle": "Kitchen notes, hours, and a no-shortcuts footer."
+      "subtitle": "Kitchen hours, visit call to action, and the dark footer."
     },
     {
-      "time": 74,
+      "time": 78.8,
       "title": "Review: Code and structure review.",
-      "subtitle": "Deck slide 1 of 15"
+      "subtitle": "Deck slide 1 of 16"
     },
     {
-      "time": 78.3,
+      "time": 83,
       "title": "Review: The application, in one scan.",
-      "subtitle": "Deck slide 2 of 15"
+      "subtitle": "Deck slide 2 of 16"
     },
     {
-      "time": 86,
+      "time": 90.7,
       "title": "Review: Tools and delivery, in one scan.",
-      "subtitle": "Deck slide 3 of 15"
+      "subtitle": "Deck slide 3 of 16"
     },
     {
-      "time": 93.7,
-      "title": "Review: Application shell and state",
-      "subtitle": "Deck slide 4 of 15"
+      "time": 98.4,
+      "title": "Review: Document shell and routes",
+      "subtitle": "Deck slide 4 of 16"
     },
     {
-      "time": 99,
-      "title": "Review: UI components",
-      "subtitle": "Deck slide 5 of 15"
+      "time": 103.7,
+      "title": "Review: Data, state, and focus",
+      "subtitle": "Deck slide 5 of 16"
     },
     {
-      "time": 104.3,
-      "title": "Review: Styles and brand media",
-      "subtitle": "Deck slide 6 of 15"
+      "time": 109,
+      "title": "Review: Page controllers and shared chrome",
+      "subtitle": "Deck slide 6 of 16"
     },
     {
-      "time": 109.6,
-      "title": "Review: 3D pipeline",
-      "subtitle": "Deck slide 7 of 15"
+      "time": 114.3,
+      "title": "Review: Cards, search, and preview",
+      "subtitle": "Deck slide 7 of 16"
     },
     {
-      "time": 114.9,
-      "title": "Review: 3D dish models",
-      "subtitle": "Deck slide 8 of 15"
+      "time": 119.6,
+      "title": "Review: Overlays and detail surfaces",
+      "subtitle": "Deck slide 8 of 16"
     },
     {
-      "time": 120.2,
-      "title": "Review: Tests and evidence",
-      "subtitle": "Deck slide 9 of 15"
+      "time": 124.8,
+      "title": "Review: Visual system and page styles",
+      "subtitle": "Deck slide 9 of 16"
     },
     {
-      "time": 125.4,
+      "time": 130.1,
+      "title": "Review: 3D render pipeline",
+      "subtitle": "Deck slide 10 of 16"
+    },
+    {
+      "time": 135.4,
+      "title": "Review: Tests and sealed evidence",
+      "subtitle": "Deck slide 11 of 16"
+    },
+    {
+      "time": 140.7,
       "title": "Review: Delivery and orchestration",
-      "subtitle": "Deck slide 10 of 15"
+      "subtitle": "Deck slide 12 of 16"
     },
     {
-      "time": 130.7,
-      "title": "Review: Runtime hygiene and tooling",
-      "subtitle": "Deck slide 11 of 15"
+      "time": 146,
+      "title": "Review: Review pipeline and workspace",
+      "subtitle": "Deck slide 13 of 16"
     },
     {
-      "time": 136,
-      "title": "Review: Workspace and proof",
-      "subtitle": "Deck slide 12 of 15"
-    },
-    {
-      "time": 141.3,
+      "time": 151.2,
       "title": "Review: From landing page to tasting tray.",
-      "subtitle": "Deck slide 13 of 15"
+      "subtitle": "Deck slide 14 of 16"
     },
     {
-      "time": 146.6,
+      "time": 156.5,
       "title": "Review: Stateful, keyboard-safe, and static.",
-      "subtitle": "Deck slide 14 of 15"
+      "subtitle": "Deck slide 15 of 16"
     },
     {
-      "time": 153.1,
+      "time": 163.1,
       "title": "Review: Run it, check it, ship it.",
-      "subtitle": "Deck slide 15 of 15"
+      "subtitle": "Deck slide 16 of 16"
     }
   ]
 }
