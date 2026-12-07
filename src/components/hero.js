@@ -55,7 +55,7 @@
         <span class="hero__spark hero__spark--one" aria-hidden="true">${SPARK_ICON}</span>
         <span class="hero__spark hero__spark--two" aria-hidden="true">${SPARK_ICON}</span>
 
-        <a class="hero__showcase" href="${productPath}" aria-label="Read the full details for ${featuredItem.name}">
+        <a class="hero__showcase" href="${productPath}">
           <span class="hero__showcase-badge">${featuredItem.badge}</span>
           <img
             src="${featuredItem.image}"

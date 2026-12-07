@@ -8,7 +8,7 @@
     card.dataset.category = item.category;
 
     card.innerHTML = `
-      <a class="featured-card__media" href="${productPath}" aria-label="Open ${item.name}">
+      <a class="featured-card__media" href="${productPath}">
         <span class="featured-card__index" aria-hidden="true">${String(position).padStart(2, '0')}</span>
         <img
           src="${item.image}"

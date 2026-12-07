@@ -13,7 +13,7 @@
     card.className = `blog-card ${variant ? `blog-card--${variant}` : ''}`;
 
     card.innerHTML = `
-      <a class="blog-card__media" href="${href}" aria-label="Read ${post.title}">
+      <a class="blog-card__media" href="${href}">
         <img
           src="${post.image}"
           alt="${post.imageAlt}"

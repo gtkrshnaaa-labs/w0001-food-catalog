@@ -38,16 +38,22 @@
     });
 
     function restoreFocus() {
-      if (lastFocusedEl && lastFocusedEl !== document.body && lastFocusedEl.isConnected) {
-        lastFocusedEl.focus();
-      } else if (lastFocusedItemId) {
-        const fallback = document.querySelector(
-          `[data-item-id="${lastFocusedItemId}"] .food-card__details`
-        );
-        fallback?.focus();
-      }
+      const preferred = lastFocusedEl;
+      const itemId = lastFocusedItemId;
       lastFocusedEl = null;
       lastFocusedItemId = null;
+
+      requestAnimationFrame(() => {
+        if (preferred && preferred !== document.body && preferred.isConnected) {
+          preferred.focus();
+          return;
+        }
+        if (itemId) {
+          document
+            .querySelector(`[data-item-id="${itemId}"] .food-card__details`)
+            ?.focus();
+        }
+      });
     }
 
     function updateActionLabel(item, state) {
