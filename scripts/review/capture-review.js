@@ -129,7 +129,7 @@ const FILE_GROUPS = [
       fileInfo('scripts/tools/food-renderer/renderer.js', 'Scene and camera API', 'Alpha WebGL, shadows, frame fit, toDataURL'),
       fileInfo('scripts/tools/render-food.js', 'Headless render runner', 'Static server, Chromium WebGL, PNG capture for eight dishes'),
       fileInfo('scripts/tools/optimize-food.py', 'Alpha crop and palette step', 'Pillow crop, 600px content box, 720 canvas, 256 colors'),
-      fileInfo('scripts/tools/food-renderer/models/', 'Dish model modules', 'Breakfast, pastry, savory, and drinks built from primitives and curves'),
+      fileInfo('scripts/tools/food-renderer/models/', 'Dish model modules', 'Breakfast, pastry, savory, and drinks built from primitives and curves', '4 modules'),
     ],
   },
   {
