@@ -126,6 +126,23 @@ On a machine that already has a matching Chromium cache, the install command is 
 
 Coverage includes HTTP and `file://` rendering, the eight-render asset set, search and category filters, empty states, modal focus trapping and restoration, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, media centering and hit-testing audits at four viewports, and axe accessibility audits.
 
+## Video Review
+
+The repository includes a single-file review pipeline at `scripts/review/capture-review.js`. It drives the live catalog with Playwright, records the walkthrough to WebM, then appends a generated review deck covering the folder tree, per-file syntax summaries, and the end-to-end user flow.
+
+```bash
+./deploy.sh
+npm run review:video
+```
+
+Output:
+
+- `docs/review/crumb-and-co-review.webm`
+- `docs/review/crumb-and-co-review-poster.jpg`
+- `docs/review/chapters.json`
+
+The recording runs at 1920x1080 with a custom cursor, chapter panel, progress bar, and generated slides. It is a captioned visual review with no external voiceover dependency. Set `REVIEW_KEEP_TEMP=1` to inspect the generated cover, deck stills, and demo stills before the temporary directory is removed.
+
 ## Verification Evidence
 
 The sealed revision 4 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 22 evidence screenshots at 100/100, a 9/9 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
