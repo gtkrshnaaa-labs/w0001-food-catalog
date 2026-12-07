@@ -9,6 +9,15 @@ module.exports = defineConfig({
   reporter: [
     ['list'],
     ['html', { open: 'never', outputFolder: path.join(__dirname, 'playwright-report') }],
+    [
+      'json',
+      {
+        outputFile: path.join(
+          __dirname,
+          'verifications/tasks/task-001-joyful-food-catalog/playwright-results.json'
+        ),
+      },
+    ],
   ],
   use: {
     baseURL: 'http://127.0.0.1:4310',

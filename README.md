@@ -1,17 +1,21 @@
 # Crumb & Co. - Joyful Artisan Food Catalog
 
-A warm, tactile food catalog built with semantic HTML, modular CSS, and dependency-free classic JavaScript. The interface pairs a sunny kitchen palette with procedurally rendered 3D dish illustrations, live search, category filters, favorites, a dish detail modal, and a persistent tasting tray.
+A warm, tactile multi-page food site built with semantic HTML, modular CSS, and dependency-free classic JavaScript. The interface pairs a sunny kitchen palette with procedurally rendered 3D dish illustrations, a full menu, eight dish detail pages, a kitchen journal, story and visit pages, live search, favorites, and a persistent tasting tray.
 
-The app renders directly from `file://` without a build step, and ships with a hardened nginx container plus Playwright coverage for the full interaction surface.
+The site renders directly from `file://` without a build step, and ships with a hardened nginx container plus Playwright coverage for every route and interaction.
 
 ## Features
 
 - **Standalone delivery**: classic deferred scripts through the `window.CrumbApp` namespace, so opening `index.html` works without a server.
 - **Live search and category filters**: filter across breakfast, pastry, savory, desserts, and drinks with live result counts.
-- **Dish detail modal**: ingredients, prep time, calories, dietary tags, and taste profile meters.
+- **Short dish preview**: card clicks open a concise dialog with a direct link to the full dish page.
+- **Eight product pages**: composition, allergens, nutrition, taste profile, chef's note, sourcing, serving, pairing, and related dishes.
+- **Kitchen journal**: a journal index and four full articles with pull quotes and related dishes.
+- **Story and visit pages**: the kitchen point of view, hours, address, walk-in notes, and an inline neighborhood map.
 - **Tasting tray drawer**: increment, decrement, clear, and place a tasting order with `localStorage` persistence.
 - **Favorites**: save dishes locally across reloads.
 - **Editorial menu list**: two-column printed-menu layout with numbered entries, category-tinted render tiles, dotted price leaders, plain metadata, and unobstructed food imagery.
+- **Shared static shell**: one header, footer, preview modal, and tray rendered on every page from the same deferred script order.
 - **Accessibility**: skip link, visible focus rings, focus trap, Escape handling, focus restoration, live regions, and zero WCAG AA or best-practice violations in the automated axe checks.
 - **Performance**: eight 720px 8-bit PNG dish renders, one SVG fallback, intrinsic dimensions, and a total image payload around 200KB.
 
@@ -20,6 +24,12 @@ The app renders directly from `file://` without a build step, and ships with a h
 ```text
 w0001-food-catalog/
 ├── index.html
+├── pages/
+│   ├── menu.html
+│   ├── story.html
+│   ├── visit.html
+│   ├── products/              8 full dish pages
+│   └── blog/                  journal index + 4 articles
 ├── README.md
 ├── LICENSE
 ├── package.json
@@ -31,12 +41,14 @@ w0001-food-catalog/
 │   └── images/food/            8 dish PNGs + SVG fallback
 ├── src/
 │   ├── main.js
-│   ├── data/catalog.data.js
+│   ├── data/                  catalog, product, blog
+│   ├── pages/                 home, menu, product, blog
 │   ├── state/catalog.state.js
 │   ├── lib/focus-trap.js
-│   ├── components/            header, hero, category-bar,
-│   │                          food-card, food-modal, tray-drawer
-│   └── styles/                tokens, base, components
+│   ├── components/            header, footer, hero, cards, search,
+│   │                          modal, tray, product detail, article
+│   └── styles/                tokens, base, components, home,
+│                               menu, product, blog, info
 ├── scripts/
 │   ├── sh/                    deploy, redeploy, runtest,
 │   │                          teardown, host-budget
@@ -97,11 +109,11 @@ npx playwright test --config tests/playwright.config.js
 
 On a machine that already has a matching Chromium cache, the install command is a no-op.
 
-Coverage includes HTTP and `file://` rendering, the eight-render asset set, search and category filters, empty states, modal focus trapping and restoration, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, media centering and hit-testing audits at four viewports, and axe accessibility audits.
+Coverage includes HTTP and `file://` rendering, every routed page, the eight-render asset set, search and category filters, empty states, preview focus trapping and restoration, all eight product pages, all four journal articles, story and visit content, internal link resolution, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, media centering and hit-testing audits at four viewports, and axe accessibility audits across all sixteen routes plus the preview and tray.
 
 ## Video Review
 
-The repository includes a single-file review pipeline at `scripts/review/capture-review.js`. It drives the live catalog with Playwright, records the walkthrough to WebM, then appends a generated review deck covering the folder tree, per-file syntax summaries, and the end-to-end user flow.
+The repository includes a single-file review pipeline at `scripts/review/capture-review.js`. It drives the live site with Playwright, records the walkthrough to WebM, then appends a generated review deck covering the folder tree, per-file syntax summaries, and the end-to-end user flow from landing page to dish pages, journal, story, visit, and tray.
 
 ```bash
 ./scripts/sh/deploy.sh
@@ -118,13 +130,13 @@ The recording runs at 1920x1080 with a custom cursor, chapter panel, progress ba
 
 ## Verification Evidence
 
-The sealed revision 5 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 22 evidence screenshots at 100/100, a 9/9 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
+The sealed revision 6 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 45 evidence screenshots at 100/100 covering every route and key state, a 14/14 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
 
 The [global verification report](tests/verifications/GLOBAL_VERIFICATION.md) lists only sealed 100/100 packages.
 
 ## Design Notes
 
-The visual direction is a sunlit neighborhood bakery with an editorial backbone: warm cream canvases, butter highlights, tomato CTAs, berry and pistachio accents, Fraunces headlines, hairline rules, and a full-width kitchen-notes band instead of a generic three-card feature grid. The catalog reads like a printed menu: numbered entries, category-tinted dish tiles, dotted price leaders, plain metadata, hairline separators, and text actions. Nothing overlays the food render, and each image is centered inside its tile at every breakpoint.
+The visual direction is a sunlit neighborhood bakery with an editorial backbone: warm cream canvases, butter highlights, tomato CTAs, berry and pistachio accents, Fraunces headlines, hairline rules, and a full-width kitchen-notes band instead of a generic three-card feature grid. The menu reads like a printed ledger, while detail and journal pages switch to a calmer reading measure. Nothing overlays the food render, and each image is centered inside its tile at every breakpoint.
 
 The dish media is authored in code. `scripts/tools/food-renderer` builds each dish from Three.js primitives, renders it with warm studio lighting and contact shadows, and snapshots the WebGL canvas to a transparent PNG. The PNGs are quantized to a 256-color palette at 720px for crisp rendering without excess weight while keeping the whole set around 200KB. A single hand-authored `dish-placeholder.svg` is used only when a render fails to load.
 
