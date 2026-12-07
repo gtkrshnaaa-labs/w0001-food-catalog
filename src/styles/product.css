@@ -350,6 +350,12 @@
   }
 }
 
+@media (max-width: 760px) {
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 620px) {
   .product-hero {
     padding-top: 24px;
