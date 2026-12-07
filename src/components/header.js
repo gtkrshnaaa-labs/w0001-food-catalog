@@ -11,20 +11,6 @@
     </svg>
   `;
 
-  const SEARCH_ICON = `
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="11" cy="11" r="8"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-    </svg>
-  `;
-
-  const CLEAR_ICON = `
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <line x1="18" y1="6" x2="6" y2="18"></line>
-      <line x1="6" y1="6" x2="18" y2="18"></line>
-    </svg>
-  `;
-
   const TRAY_ICON = `
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -33,34 +19,53 @@
     </svg>
   `;
 
-  function createHeader(root, store) {
+  const NAV_ITEMS = [
+    { id: 'menu', label: 'Menu', href: 'pages/menu.html' },
+    { id: 'journal', label: 'Journal', href: 'pages/blog/index.html' },
+    { id: 'story', label: 'Story', href: 'pages/story.html' },
+    { id: 'visit', label: 'Visit', href: 'pages/visit.html' },
+  ];
+
+  function navIdForPage(page) {
+    if (page === 'product') return 'menu';
+    if (page === 'blog-index' || page === 'blog-post') return 'journal';
+    return page;
+  }
+
+  function createHeader(root, store, { page }) {
+    const activeId = navIdForPage(page);
+
     root.innerHTML = `
       <div class="site-header__inner">
-        <a href="#top" class="brand">
+        <a href="index.html" class="brand">
           <span class="brand__mark" aria-hidden="true">${COOKIE_ICON}</span>
           <span class="brand__text">
             <span class="brand__name">Crumb &amp; Co.</span>
-            <span class="brand__tag">Bakery &amp; happy plates</span>
+            <span class="brand__tag">Bakery &amp; kitchen journal</span>
           </span>
           <span class="sr-only">back to home</span>
         </a>
 
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          ${NAV_ITEMS.map(
+            (item) => `
+            <a href="${item.href}" class="site-nav__link ${activeId === item.id ? 'is-active' : ''}" ${activeId === item.id ? 'aria-current="page"' : ''}>
+              ${item.label}
+            </a>`
+          ).join('')}
+        </nav>
+
         <div class="header-actions">
-          <form class="search-field" role="search" data-search-form>
-            <label class="sr-only" for="dish-search">Search dishes</label>
-            <span class="search-field__icon">${SEARCH_ICON}</span>
-            <input
-              id="dish-search"
-              type="search"
-              class="search-field__input"
-              placeholder="Search dishes..."
-              data-search-input
-              autocomplete="off"
-            />
-            <button type="button" class="search-field__clear" data-search-clear aria-label="Clear search" hidden>
-              ${CLEAR_ICON}
-            </button>
-          </form>
+          <button
+            type="button"
+            class="nav-toggle"
+            data-nav-toggle
+            aria-controls="site-nav"
+            aria-expanded="false"
+            aria-label="Open navigation"
+          >
+            <span></span><span></span><span></span>
+          </button>
 
           <button
             type="button"
@@ -79,30 +84,35 @@
       </div>
     `;
 
-    const searchForm = root.querySelector('[data-search-form]');
-    const searchInput = root.querySelector('[data-search-input]');
-    const searchClear = root.querySelector('[data-search-clear]');
+    const navToggle = root.querySelector('[data-nav-toggle]');
     const trayButton = root.querySelector('[data-open-tray]');
     const trayCount = root.querySelector('[data-tray-count]');
 
-    searchForm.addEventListener('submit', (event) => event.preventDefault());
+    function setNavigation(open) {
+      root.classList.toggle('is-nav-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    }
 
-    searchInput.addEventListener('input', (event) => {
-      store.setSearchQuery(event.target.value);
+    navToggle.addEventListener('click', () => {
+      setNavigation(!root.classList.contains('is-nav-open'));
     });
 
-    searchInput.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && searchInput.value) {
-        event.stopPropagation();
-        searchInput.value = '';
-        store.setSearchQuery('');
+    root.querySelectorAll('.site-nav__link').forEach((link) => {
+      link.addEventListener('click', () => setNavigation(false));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!root.classList.contains('is-nav-open')) return;
+      if (root.contains(event.target)) return;
+      setNavigation(false);
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && root.classList.contains('is-nav-open')) {
+        setNavigation(false);
+        navToggle.focus();
       }
-    });
-
-    searchClear.addEventListener('click', () => {
-      searchInput.value = '';
-      store.setSearchQuery('');
-      searchInput.focus();
     });
 
     trayButton.addEventListener('click', () => {
@@ -125,7 +135,6 @@
         'aria-label',
         `Open tasting tray, ${count} ${count === 1 ? 'item' : 'items'}`
       );
-      searchClear.hidden = state.searchQuery.length === 0;
     };
   }
 

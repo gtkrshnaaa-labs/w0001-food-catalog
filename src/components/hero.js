@@ -13,7 +13,9 @@
     </svg>
   `;
 
-  function renderHero(root, featuredItem, totalCount, onExplore, onOpenFeatured) {
+  function renderHero(root, featuredItem, totalCount) {
+    const productPath = `pages/products/${featuredItem.id}.html`;
+
     root.innerHTML = `
       <div class="hero__content">
         <p class="hero__eyebrow">
@@ -25,17 +27,11 @@
           <span class="hero__highlight">Sunny mood.</span>
         </h1>
         <p class="hero__subtitle">
-          Pancakes with too much maple, croissants with ceremonial matcha, and a ramen bowl worth staying for. Build a tray and we will plate it at the counter.
+          Pancakes with too much maple, croissants with ceremonial matcha, and a ramen bowl worth staying for. Read the notes, pick a plate, and build a tray for the counter.
         </p>
         <div class="hero__actions">
-          <button type="button" class="btn btn--primary" data-hero-explore>
-            Browse the menu
-          </button>
-          ${
-            featuredItem
-              ? `<button type="button" class="btn btn--ghost" data-hero-featured>Inspect ${featuredItem.name}</button>`
-              : ''
-          }
+          <a class="btn btn--primary" href="pages/menu.html">Browse the menu</a>
+          <a class="btn btn--ghost" href="${productPath}">Inspect ${featuredItem.name}</a>
         </div>
 
         <ul class="hero__facts">
@@ -54,50 +50,39 @@
         </ul>
       </div>
 
-      ${
-        featuredItem
-          ? `
-        <div class="hero__stage">
-          <span class="hero__sun" aria-hidden="true"></span>
-          <span class="hero__spark hero__spark--one" aria-hidden="true">${SPARK_ICON}</span>
-          <span class="hero__spark hero__spark--two" aria-hidden="true">${SPARK_ICON}</span>
+      <div class="hero__stage">
+        <span class="hero__sun" aria-hidden="true"></span>
+        <span class="hero__spark hero__spark--one" aria-hidden="true">${SPARK_ICON}</span>
+        <span class="hero__spark hero__spark--two" aria-hidden="true">${SPARK_ICON}</span>
 
-          <div class="hero__showcase" data-hero-featured-card>
-            <span class="hero__showcase-badge">${featuredItem.badge}</span>
-            <img
-              src="${featuredItem.image}"
-              alt="${featuredItem.name}"
-              class="hero__showcase-img"
-              width="720"
-              height="720"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              data-dish-image
-            />
-            <div class="hero__showcase-meta">
-              <div>
-                <p class="hero__showcase-name">${featuredItem.name}</p>
-                <p class="hero__showcase-sub">${featuredItem.prepTime} &middot; ${featuredItem.calories} kcal</p>
-              </div>
-              <span class="hero__showcase-price">$${featuredItem.price.toFixed(2)}</span>
-            </div>
-          </div>
-
-          <span class="hero__note">
-            <span class="hero__note-icon" aria-hidden="true">${HEART_ICON}</span>
-            Baked with cultured butter
+        <a class="hero__showcase" href="${productPath}" aria-label="Read the full details for ${featuredItem.name}">
+          <span class="hero__showcase-badge">${featuredItem.badge}</span>
+          <img
+            src="${featuredItem.image}"
+            alt="${featuredItem.name}"
+            class="hero__showcase-img"
+            width="720"
+            height="720"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            data-dish-image
+          />
+          <span class="hero__showcase-meta">
+            <span>
+              <span class="hero__showcase-name">${featuredItem.name}</span>
+              <span class="hero__showcase-sub">${featuredItem.prepTime} &middot; ${featuredItem.calories} kcal</span>
+            </span>
+            <span class="hero__showcase-price">$${featuredItem.price.toFixed(2)}</span>
           </span>
-        </div>
-      `
-          : ''
-      }
-    `;
+        </a>
 
-    root.querySelector('[data-hero-explore]')?.addEventListener('click', onExplore);
-    root.querySelector('[data-hero-featured]')?.addEventListener('click', () => {
-      if (featuredItem) onOpenFeatured(featuredItem.id);
-    });
+        <span class="hero__note">
+          <span class="hero__note-icon" aria-hidden="true">${HEART_ICON}</span>
+          Baked with cultured butter
+        </span>
+      </div>
+    `;
   }
 
   App.renderHero = renderHero;
