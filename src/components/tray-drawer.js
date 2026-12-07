@@ -40,7 +40,10 @@
     function browseMenu() {
       store.setTrayOpen(false);
       const target = document.getElementById('catalog-title');
-      if (!target) return;
+      if (!target) {
+        window.location.href = 'pages/menu.html';
+        return;
+      }
       target.setAttribute('tabindex', '-1');
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       target.focus({ preventScroll: true });

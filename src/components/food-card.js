@@ -15,6 +15,7 @@
   `;
 
   function createFoodCard(item, { isFavorite, trayQty, position }, store, onNotify) {
+    const productPath = `pages/products/${item.id}.html`;
     const card = document.createElement('article');
     card.className = 'food-card';
     card.dataset.itemId = item.id;
@@ -62,15 +63,9 @@
         <p class="food-card__meta-line">${item.prepTime} &middot; ${item.dietary.join(' &middot; ')}</p>
 
         <div class="food-card__footer">
-          <button
-            type="button"
-            class="food-card__details"
-            data-open-detail
-            data-details
-            aria-label="View details for ${item.name}"
-          >
-            Details
-          </button>
+          <a class="food-card__details" href="${productPath}">
+            Full details
+          </a>
           <button
             type="button"
             class="btn btn--line btn--sm ${trayQty > 0 ? 'is-in-tray' : ''}"
