@@ -1,5 +1,7 @@
 # Crumb & Co. - Joyful Artisan Food Catalog
 
+Built and maintained by [gtkrshnaaa](https://github.com/gtkrshnaaa).
+
 A warm, tactile multi-page food site built with semantic HTML, modular CSS, and dependency-free classic JavaScript. The interface pairs a sunny kitchen palette with procedurally rendered 3D dish illustrations, a full menu, eight dish detail pages, a kitchen journal, story and visit pages, live search, favorites, and a persistent tasting tray.
 
 The site renders directly from `file://` without a build step, and ships with a hardened nginx container plus Playwright coverage for every route and interaction.
@@ -16,6 +18,7 @@ The site renders directly from `file://` without a build step, and ships with a 
 - **Favorites**: save dishes locally across reloads.
 - **Editorial menu list**: two-column printed-menu layout with numbered entries, category-tinted render tiles, dotted price leaders, plain metadata, and unobstructed food imagery.
 - **Shared static shell**: one header, footer, preview modal, and tray rendered on every page from the same deferred script order.
+- **Creator attribution**: every footer credits gtkrshnaaa, and every page exposes author, creator, and publisher metadata.
 - **Accessibility**: skip link, visible focus rings, focus trap, Escape handling, focus restoration, live regions, and zero WCAG AA or best-practice violations in the automated axe checks.
 - **Performance**: eight 720px 8-bit PNG dish renders, one SVG fallback, intrinsic dimensions, and a total image payload around 200KB.
 
@@ -121,11 +124,11 @@ npx playwright test --config tests/playwright.config.js
 
 On a machine that already has a matching Chromium cache, the install command is a no-op.
 
-Coverage includes HTTP and `file://` rendering, every routed page, the eight-render asset set, search and category filters, empty states, preview focus trapping and restoration, all eight product pages, all four journal articles, story and visit content, internal link resolution, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, media centering and hit-testing audits at four viewports, and axe accessibility audits across all sixteen routes plus the preview and tray.
+Coverage includes HTTP and `file://` rendering, every routed page, the eight-render asset set, search and category filters, empty states, preview focus trapping and restoration, all eight product pages, all four journal articles, story and visit content, internal link resolution, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, media centering and hit-testing audits at four viewports, and axe accessibility audits across all seventeen routes plus the preview and tray.
 
 ## Video Review
 
-The repository includes a single-file review pipeline at `scripts/review/capture-review.js`. It drives the live site with Playwright, records the walkthrough to WebM, then appends a generated review deck covering the folder tree, per-file syntax summaries, and the end-to-end user flow from landing page to dish pages, journal, story, visit, and tray.
+The repository includes a single-file review pipeline at `scripts/review/capture-review.js`. It drives every route with Playwright, records a constant-speed cursor tour, synthesizes click and navigation sound effects, then appends a generated review deck covering the folder tree, per-file syntax summaries, and the end-to-end user flow. The final WebM carries a gtkrshnaaa watermark and is compressed below the GitHub file limit.
 
 ```bash
 ./scripts/sh/deploy.sh
@@ -142,7 +145,7 @@ The recording runs at 1920x1080 with a custom cursor, chapter panel, progress ba
 
 ## Verification Evidence
 
-The sealed revision 6 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 45 evidence screenshots at 100/100 covering every route and key state, a 14/14 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
+The sealed revision 7 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 46 evidence screenshots at 100/100 covering every route and key state, a 15/15 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
 
 The [global verification report](tests/verifications/GLOBAL_VERIFICATION.md) lists only sealed 100/100 packages.
 

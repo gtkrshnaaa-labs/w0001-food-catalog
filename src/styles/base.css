@@ -587,6 +587,25 @@ p {
   color: var(--bg-butter);
 }
 
+.site-footer__credit {
+  margin-top: 12px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 236, 0.5);
+}
+
+.site-footer__credit a {
+  color: rgba(255, 248, 236, 0.72);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer__credit a:hover {
+  color: var(--bg-butter);
+}
+
 .site-footer__label {
   margin-bottom: 6px;
   font-size: 0.72rem;

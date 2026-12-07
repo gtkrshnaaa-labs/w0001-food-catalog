@@ -13,6 +13,9 @@
             <a href="pages/story.html">Story</a>
             <a href="pages/visit.html">Visit</a>
           </nav>
+          <p class="site-footer__credit">
+            Site by <a href="https://github.com/gtkrshnaaa" target="_blank" rel="noopener noreferrer">gtkrshnaaa</a>
+          </p>
         </div>
         <div class="site-footer__hours">
           <p class="site-footer__label">Kitchen hours</p>
