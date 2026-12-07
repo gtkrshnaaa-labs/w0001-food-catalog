@@ -1,134 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <base href="./" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Crumb &amp; Co. | Joyful Artisan Food Catalog</title>
-    <meta
-      name="description"
-      content="Explore Crumb & Co.'s joyful artisan food catalog. Filter by category, inspect ingredients, and build your tasting tray."
-    />
+    <title>Crumb & Co. | Bakery, kitchen, and journal</title>
+    <meta name="description" content="A joyful bakery catalog with code-rendered plates, kitchen notes, product details, and a journal." />
     <meta name="theme-color" content="#fff8ec" />
-    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./src/styles/tokens.css" />
-    <link rel="stylesheet" href="./src/styles/base.css" />
-    <link rel="stylesheet" href="./src/styles/components.css" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/components.css" />
+    <link rel="stylesheet" href="src/styles/home.css" />
+    <link rel="stylesheet" href="src/styles/blog.css" />
   </head>
-  <body id="top">
-    <a href="#main-content" class="skip-link">Skip to menu</a>
+    <body data-page="home">
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <header id="site-header" class="site-header"></header>
 
-    <main id="main-content" class="page-main" tabindex="-1">
+    <main id="main-content" class="page-main page-main--home" tabindex="-1">
       <section id="hero-section" class="hero" aria-label="Featured dish"></section>
 
-      <div class="joy-strip" aria-hidden="true">
-        <div class="joy-strip__track">
-          <div class="joy-strip__group">
-            <span>Butter from the block</span><span class="joy-strip__dot"></span>
-            <span>Stock on the stove</span><span class="joy-strip__dot"></span>
-            <span>Uji matcha</span><span class="joy-strip__dot"></span>
-            <span>Caramel burnt to order</span><span class="joy-strip__dot"></span>
-            <span>Bread at 6:30</span><span class="joy-strip__dot"></span>
-          </div>
-          <div class="joy-strip__group">
-            <span>Butter from the block</span><span class="joy-strip__dot"></span>
-            <span>Stock on the stove</span><span class="joy-strip__dot"></span>
-            <span>Uji matcha</span><span class="joy-strip__dot"></span>
-            <span>Caramel burnt to order</span><span class="joy-strip__dot"></span>
-            <span>Bread at 6:30</span><span class="joy-strip__dot"></span>
-          </div>
-        </div>
-      </div>
-
-      <section class="catalog-section" aria-labelledby="catalog-title">
-        <div class="catalog-intro">
+      <section class="home-section home-menu" aria-labelledby="home-menu-title">
+        <div class="section-heading section-heading--row">
           <div>
             <p class="section-eyebrow">From the counter</p>
-            <h2 id="catalog-title" class="catalog-title">Today's menu</h2>
+            <h2 id="home-menu-title">Start with three plates.</h2>
+            <p class="section-heading__copy">The short version of today's menu. Every plate has a full page with composition, allergens, nutrition, and the notes from the pass.</p>
           </div>
-          <p class="catalog-sub">
-            Eight things we are proud of today. Bread, broth, and caramel are made here.
-          </p>
+          <a class="text-link" href="pages/menu.html">See the full menu</a>
         </div>
-
-        <div id="category-bar" class="category-bar"></div>
-        <div id="catalog-grid" class="catalog-grid"></div>
+        <div id="home-menu-grid" class="featured-grid"></div>
       </section>
 
+      <section class="kitchen-notes kitchen-notes--home" aria-labelledby="home-kitchen-title">
+        <div class="kitchen-notes__inner">
+          <div class="kitchen-notes__statement">
+            <p class="kitchen-notes__eyebrow">Kitchen notes</p>
+            <h2 id="home-kitchen-title" class="kitchen-notes__title">A short menu, a long proof, and butter from the block.</h2>
+            <p class="kitchen-notes__lede">The ovens are on at 6:30. The first tray lands at 7. We bake in small batches, stop when the dough runs out, and finish every plate at the pass.</p>
+            <a class="text-link text-link--dark" href="pages/story.html">Read the kitchen story</a>
+          </div>
+          <div class="kitchen-notes__aside">
+            <span class="kitchen-notes__stamp" aria-hidden="true"><span>Open daily</span><strong>7am</strong></span>
+            <dl class="kitchen-notes__facts">
+              <div><dt>Bake</dt><dd>06:30 daily</dd></div>
+              <div><dt>Serve</dt><dd>07:00 - 21:00</dd></div>
+              <div><dt>Make</dt><dd>Bread, broth, caramel</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section home-journal" aria-labelledby="home-journal-title">
+        <div class="section-heading section-heading--row">
+          <div>
+            <p class="section-eyebrow">The journal</p>
+            <h2 id="home-journal-title">Notes from the pass.</h2>
+          </div>
+          <a class="text-link" href="pages/blog/index.html">Read all notes</a>
+        </div>
+        <div class="journal-preview">
+          <div id="journal-feature" class="journal-preview__feature"></div>
+          <div id="journal-list" class="journal-preview__list"></div>
+        </div>
+      </section>
+
+      <section class="home-visit" aria-labelledby="home-visit-title">
+        <div>
+          <p class="section-eyebrow">Come by</p>
+          <h2 id="home-visit-title">A counter, a coffee, and a plate.</h2>
+          <p>Walk-ins welcome from 7 in the morning. The kitchen closes at 9, but the coffee keeps going.</p>
+        </div>
+        <div class="home-visit__meta">
+          <span>Open daily</span>
+          <strong>07:00 - 21:00</strong>
+          <a class="btn btn--primary btn--sm" href="pages/visit.html">Plan your visit</a>
+        </div>
+      </section>
     </main>
 
-    <section class="kitchen-notes" aria-labelledby="kitchen-notes-title">
-      <div class="kitchen-notes__inner">
-        <div class="kitchen-notes__statement">
-          <p class="kitchen-notes__eyebrow">Kitchen notes</p>
-          <h2 id="kitchen-notes-title" class="kitchen-notes__title">
-            A short menu, a long proof, and butter from the block.
-          </h2>
-          <p class="kitchen-notes__lede">
-            The ovens are on at 6:30. The first tray lands at 7. We bake in small batches, stop when the dough runs out, and finish every plate at the pass.
-          </p>
-        </div>
-
-        <div class="kitchen-notes__aside">
-          <span class="kitchen-notes__stamp" aria-hidden="true">
-            <span>Open daily</span>
-            <strong>7am</strong>
-          </span>
-          <dl class="kitchen-notes__facts">
-            <div>
-              <dt>Bake</dt>
-              <dd>06:30 daily</dd>
-            </div>
-            <div>
-              <dt>Serve</dt>
-              <dd>07:00 - 21:00</dd>
-            </div>
-            <div>
-              <dt>Make</dt>
-              <dd>Bread, broth, caramel</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div class="site-footer__inner">
-        <div class="site-footer__brand-block">
-          <a href="#top" class="site-footer__brand">Crumb &amp; Co. Kitchen</a>
-          <p class="site-footer__tagline">A small kitchen for slow mornings, warm plates, and second coffees.</p>
-        </div>
-        <div class="site-footer__hours">
-          <p class="site-footer__label">Kitchen hours</p>
-          <p>Monday to Sunday<br />07:00 - 21:00</p>
-        </div>
-        <a href="#top" class="site-footer__top">Back to top</a>
-      </div>
-      <div class="site-footer__base">
-        <p>&copy; 2026 Crumb &amp; Co. Kitchen</p>
-        <p>Small kitchen, short menu, no shortcuts.</p>
-      </div>
-    </footer>
+    <footer id="site-footer" class="site-footer"></footer>
 
     <div id="food-modal"></div>
     <div id="tray-drawer"></div>
     <div id="live-toast" class="live-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <script src="./src/data/catalog.data.js" defer></script>
-    <script src="./src/state/catalog.state.js" defer></script>
-    <script src="./src/lib/focus-trap.js" defer></script>
-    <script src="./src/components/header.js" defer></script>
-    <script src="./src/components/hero.js" defer></script>
-    <script src="./src/components/category-bar.js" defer></script>
-    <script src="./src/components/food-card.js" defer></script>
-    <script src="./src/components/food-modal.js" defer></script>
-    <script src="./src/components/tray-drawer.js" defer></script>
-    <script src="./src/main.js" defer></script>
+    <script src="src/data/catalog.data.js" defer></script>
+    <script src="src/data/product.data.js" defer></script>
+    <script src="src/data/blog.data.js" defer></script>
+    <script src="src/state/catalog.state.js" defer></script>
+    <script src="src/lib/focus-trap.js" defer></script>
+    <script src="src/components/header.js" defer></script>
+    <script src="src/components/footer.js" defer></script>
+    <script src="src/components/hero.js" defer></script>
+    <script src="src/components/featured-card.js" defer></script>
+    <script src="src/components/blog-card.js" defer></script>
+    <script src="src/components/category-bar.js" defer></script>
+    <script src="src/components/menu-search.js" defer></script>
+    <script src="src/components/food-card.js" defer></script>
+    <script src="src/components/food-modal.js" defer></script>
+    <script src="src/components/tray-drawer.js" defer></script>
+    <script src="src/components/product-detail.js" defer></script>
+    <script src="src/components/blog-post.js" defer></script>
+    <script src="src/pages/home.js" defer></script>
+    <script src="src/pages/menu.js" defer></script>
+    <script src="src/pages/product.js" defer></script>
+    <script src="src/pages/blog.js" defer></script>
+    <script src="src/main.js" defer></script>
   </body>
 </html>

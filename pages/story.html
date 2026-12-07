@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base href="../" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Story | Crumb & Co.</title>
+    <meta name="description" content="The small kitchen, its short menu, and the people who bake before sunrise." />
+    <meta name="theme-color" content="#fff8ec" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/components.css" />
+    <link rel="stylesheet" href="src/styles/info.css" />
+  </head>
+    <body data-page="story">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header id="site-header" class="site-header"></header>
+
+    <main id="main-content" class="page-main page-main--inner" tabindex="-1">
+      <header class="page-hero page-hero--story">
+        <p class="section-eyebrow">Our story</p>
+        <h1 class="page-hero__title">A small kitchen with strong opinions.</h1>
+        <p class="page-hero__lede">One oven, two benches, and a stubborn idea: keep the menu short enough to care about every plate.</p>
+      </header>
+
+      <article class="story-body">
+        <figure class="story-hero">
+          <img src="assets/images/food/brioche-berry-pancakes.png" alt="Brioche berry pancakes on a plate" width="720" height="720" data-dish-image />
+          <figcaption>The first stack of the morning. Photograph is a code-rendered plate, not a stock image.</figcaption>
+        </figure>
+
+        <section class="story-section story-section--opening">
+          <p class="section-eyebrow">Before the doors</p>
+          <h2>We bake before the street wakes up.</h2>
+          <p>The lights come on at 4:40. The first thing we check is the dough, not the clock. If the overnight proof moved too fast, the morning moves with it. Baking is a sequence of small decisions made early: butter temperature, bench warmth, the feel of a laminated block under the palm.</p>
+          <p>The first tray lands at seven. By eight, the room smells like browned butter. By nine, the first batch is usually gone. We would rather run out than serve a pastry that has spent an hour under a lamp.</p>
+        </section>
+
+        <blockquote class="pull-quote">A short menu is not a limitation. It is the only way we can make every plate the way we want to eat it.</blockquote>
+
+        <section class="story-section">
+          <p class="section-eyebrow">What we believe</p>
+          <h2>Depth over range.</h2>
+          <div class="values-list">
+            <article><span>01</span><h3>Make it here</h3><p>Bread, broth, caramel, cream, pickles. If it can be made in-house, it usually is. The shortcuts we keep are the ones we can defend.</p></article>
+            <article><span>02</span><h3>Keep the batch small</h3><p>Eight dishes. Small trays. A menu that changes when the fruit changes. The guest sees variety; the kitchen sees a hundred small compromises. We choose the other trade.</p></article>
+            <article><span>03</span><h3>Finish at the pass</h3><p>The last thing that happens to a plate is a person looking at it. Salt, lemon, a spoon of cream, a wipe of the rim. The plate does not leave until it looks like something we would serve a friend.</p></article>
+          </div>
+        </section>
+
+        <section class="story-section story-split">
+          <div>
+            <p class="section-eyebrow">The room</p>
+            <h2>Twelve seats and a window.</h2>
+            <p>The room is small on purpose. You can hear the pass, see the plates being finished, and ask the person who made your lunch what is in it. We like that. It keeps the food honest.</p>
+          </div>
+          <aside class="story-aside">
+            <p>Open daily</p>
+            <strong>07:00 - 21:00</strong>
+            <a class="text-link" href="pages/visit.html">Find the counter -></a>
+          </aside>
+        </section>
+      </article>
+
+      <section class="page-cta">
+        <div><p class="section-eyebrow">Taste the story</p><h2>Read the menu. We will save you a plate.</h2></div>
+        <a class="btn btn--primary" href="pages/menu.html">Browse the menu</a>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+
+    <div id="food-modal"></div>
+    <div id="tray-drawer"></div>
+    <div id="live-toast" class="live-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="src/data/catalog.data.js" defer></script>
+    <script src="src/data/product.data.js" defer></script>
+    <script src="src/data/blog.data.js" defer></script>
+    <script src="src/state/catalog.state.js" defer></script>
+    <script src="src/lib/focus-trap.js" defer></script>
+    <script src="src/components/header.js" defer></script>
+    <script src="src/components/footer.js" defer></script>
+    <script src="src/components/hero.js" defer></script>
+    <script src="src/components/featured-card.js" defer></script>
+    <script src="src/components/blog-card.js" defer></script>
+    <script src="src/components/category-bar.js" defer></script>
+    <script src="src/components/menu-search.js" defer></script>
+    <script src="src/components/food-card.js" defer></script>
+    <script src="src/components/food-modal.js" defer></script>
+    <script src="src/components/tray-drawer.js" defer></script>
+    <script src="src/components/product-detail.js" defer></script>
+    <script src="src/components/blog-post.js" defer></script>
+    <script src="src/pages/home.js" defer></script>
+    <script src="src/pages/menu.js" defer></script>
+    <script src="src/pages/product.js" defer></script>
+    <script src="src/pages/blog.js" defer></script>
+    <script src="src/main.js" defer></script>
+  </body>
+</html>
