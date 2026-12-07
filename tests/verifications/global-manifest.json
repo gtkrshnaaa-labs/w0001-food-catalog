@@ -1,14 +1,14 @@
 {
   "schema": "verification-global-manifest/v1",
-  "updated_at": "2026-12-06T17:12:55.109Z",
+  "updated_at": "2026-12-06T23:56:06.668Z",
   "packages": [
     {
       "id": "task-001-joyful-food-catalog",
       "path": "tasks/task-001-joyful-food-catalog",
-      "revision": 1,
+      "revision": 2,
       "score": 100,
       "evidence": "20/20",
-      "seal": "103d570572e1c15a39be4b4b3d1fb30ee1e30703fbad4a55943a86ff305696d5"
+      "seal": "ce5f4d9025c8d12fc8362638b808b3e947c2cacee13ba8d5a1a4847263a786f6"
     }
   ],
   "totals": {
@@ -21,7 +21,7 @@
   },
   "seal": {
     "algorithm": "sha256",
-    "digest": "1ab9ea876ca63445c170d2c2ceea2745b884e4de6b29546b29fc5b7845ffa88e",
+    "digest": "9af1e343bbf2cecca6cfe6361f0956f34baaada0e9d0f8b66b7ff8ff2efdb675",
     "covers": "global-manifest.json without the seal field",
     "canonicalization": "JSON.stringify(global manifest without seal)"
   }

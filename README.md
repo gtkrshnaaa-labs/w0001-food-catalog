@@ -128,7 +128,7 @@ Coverage includes HTTP and `file://` rendering, the eight-render asset set, sear
 
 ## Verification Evidence
 
-The sealed task package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 20 evidence screenshots at 100/100, a 9/9 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
+The sealed revision 2 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 20 evidence screenshots at 100/100, a 9/9 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
 
 The [global verification report](tests/verifications/GLOBAL_VERIFICATION.md) lists only sealed 100/100 packages.
 

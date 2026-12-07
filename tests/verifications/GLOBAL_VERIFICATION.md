@@ -4,7 +4,7 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
 
 | Package | Scope | Revision | Score | Evidence | Seal |
 | --- | --- | ---: | ---: | ---: | --- |
-| [Joyful food catalog redesign and static delivery](tasks/task-001-joyful-food-catalog/VERIFICATION.md) | Task 001 | 1 | 100/100 | 20/20 | `103d570572e1c15a...` |
+| [Joyful food catalog redesign and static delivery](tasks/task-001-joyful-food-catalog/VERIFICATION.md) | Task 001 | 2 | 100/100 | 20/20 | `ce5f4d9025c8d12f...` |
 
 ## Current Totals
 
@@ -19,6 +19,6 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
 
 ## Package Detail
 
-- **Joyful food catalog redesign and static delivery**: Rebuilt the food catalog into a joyful sunlit kitchen experience, restored standalone file:// rendering, optimized food photography, hardened overlays, and added Docker delivery plus automated browser checks.
-- Commit: `2995b22ccbc5b5934dfa42388f416cb0289a545a` on `devv`
-- Sealed: 2026-12-06T17:12:55.109Z
+- **Joyful food catalog redesign and static delivery**: Replaced every dish photograph with eight deterministic Three.js renders, kept one program-authored SVG fallback, and rebuilt the generic three-card feature grid as an editorial kitchen notes band.
+- Commit: `1352463c503841f38853843c9c0923f74ab56a48` on `devv`
+- Sealed: 2026-12-06T23:56:06.668Z

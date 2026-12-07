@@ -2,7 +2,7 @@
 id: "001"
 title: "Fix static delivery and elevate joyful food catalog UI"
 type: "feature"
-status: "in-progress"
+status: "done"
 created_at: "2026-12-06"
 updated_at: "2026-12-07"
 ---
@@ -28,14 +28,14 @@ existing search, filter, favorites, modal, and tray flows.
 - [x] README, deploy scripts, Docker config, and local preview instructions updated
 
 ## Revision 2 Criteria
-- [ ] Remove every dish photograph and the old latte illustration from the repository
-- [ ] Program eight procedural Three.js dish models with no external image assets
-- [ ] Snapshot the models headlessly to transparent PNG assets at catalog resolution
-- [ ] Keep one custom SVG dish placeholder as a graceful load fallback
-- [ ] Wire the snapshots into hero, cards, modal, and tray with palette-matched framing
-- [ ] Keep every render readable at 56px tray size and full hero size
-- [ ] Update copy, README, tests, and metadata to reflect program-authored 3D media
-- [ ] Recapture, rescore, reseal, and regenerate the verification package as revision 2
+- [x] Remove every dish photograph and the old latte illustration from the repository
+- [x] Program eight procedural Three.js dish models with no external image assets
+- [x] Snapshot the models headlessly to transparent PNG assets at catalog resolution
+- [x] Keep one custom SVG dish placeholder as a graceful load fallback
+- [x] Wire the snapshots into hero, cards, modal, and tray with palette-matched framing
+- [x] Keep every render readable at 56px tray size and full hero size
+- [x] Update copy, README, tests, and metadata to reflect program-authored 3D media
+- [x] Recapture, rescore, reseal, and regenerate the verification package as revision 2
 
 ## Context / Notes
 - Root cause: `type="module"` scripts are blocked by CORS on `file://`

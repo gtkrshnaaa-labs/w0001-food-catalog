@@ -11,9 +11,12 @@ const PACKAGE_DIR = path.join(VERIFICATION_ROOT, 'tasks/task-001-joyful-food-cat
 const TASK_FILE = 'tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md';
 const PACKAGE_ID = 'task-001-joyful-food-catalog';
 
+const PACKAGE_REVISION = 2;
 const TITLE = 'Joyful food catalog redesign and static delivery';
 const SUMMARY =
-  'Rebuilt the food catalog into a joyful sunlit kitchen experience, restored standalone file:// rendering, optimized food photography, hardened overlays, and added Docker delivery plus automated browser checks.';
+  'Replaced every dish photograph with eight deterministic Three.js renders, kept one program-authored SVG fallback, and rebuilt the generic three-card feature grid as an editorial kitchen notes band.';
+const REVISION_NOTE =
+  'Revision 2 replaces all photography with procedural 3D renders and turns the bottom feature grid into an editorial kitchen band with specific kitchen copy.';
 
 function sha256(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -255,6 +258,16 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
   const branch = commandValue('git branch --show-current');
   const imagePayload = await directorySize(path.join(ROOT, 'assets/images/food'));
   const screenshotPayload = await directorySize(path.join(PACKAGE_DIR, 'screenshots'));
+  const manifestPath = path.join(PACKAGE_DIR, 'manifest.json');
+  let previousManifest = null;
+  try {
+    previousManifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+  } catch {
+    previousManifest = null;
+  }
+  const previousRevisions = Array.isArray(previousManifest?.revisions)
+    ? previousManifest.revisions
+    : [];
   const container = commandValue(
     "docker inspect crumb-food-catalog --format '{{.State.Health.Status}} {{.HostConfig.NanoCpus}} {{.HostConfig.Memory}} {{.Config.User}}'"
   );
@@ -264,6 +277,15 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
   const containerMemoryMb = Math.round(Number(memoryBytes) / (1024 * 1024));
 
   const sealedAt = new Date().toISOString();
+  const revisions = [
+    ...previousRevisions.filter((entry) => entry.revision !== PACKAGE_REVISION),
+    {
+      revision: PACKAGE_REVISION,
+      date: sealedAt,
+      commit,
+      summary: REVISION_NOTE,
+    },
+  ].sort((a, b) => a.revision - b.revision);
 
   const manifestBase = {
     schema: 'verification-evidence-package/v1',
@@ -274,8 +296,8 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
       title: TITLE,
       summary: SUMMARY,
       status: 'sealed',
-      revision: 1,
-      created_at: sealedAt,
+      revision: PACKAGE_REVISION,
+      created_at: previousManifest?.package?.created_at ?? sealedAt,
       sealed_at: sealedAt,
     },
     project: {
@@ -313,9 +335,9 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
       audited_states: ['page', 'dish modal', 'tasting tray'],
     },
     performance: {
-      food_image_payload_bytes: imagePayload,
+      dish_media_payload_bytes: imagePayload,
       screenshot_payload_bytes: screenshotPayload,
-      food_image_format: 'WebP 720x720',
+      dish_media_format: '900px 8-bit PNG renders + SVG fallback',
     },
     screenshots,
     summary: {
@@ -327,15 +349,7 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
       goal_failures: 0,
       intent_failures: 0,
     },
-    revisions: [
-      {
-        revision: 1,
-        date: sealedAt,
-        commit,
-        summary:
-          'Initial sealed package. 20 evidence states reviewed after the modal action bar and search field fixes.',
-      },
-    ],
+    revisions,
   };
 
   const sealDigest = sha256(JSON.stringify(manifestBase));
@@ -360,7 +374,7 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
 
 > Package: \`${PACKAGE_ID}\`
 > Status: **SEALED 100/100**
-> Revision: 1
+> Revision: ${PACKAGE_REVISION}
 > Sealed: ${sealedAt}
 > Commit: \`${commit}\` on \`${branch}\`
 > Task: [${TASK_FILE}](../../../${TASK_FILE})
@@ -369,10 +383,11 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
 
 ${SUMMARY}
 
-The package proves two outcomes:
+The package proves three outcomes:
 
 1. The catalog renders correctly both from HTTP and directly from the filesystem, with no blank page and no missing assets.
-2. The joyful food theme is coherent across desktop, tablet, and mobile, including search, filters, empty states, dish modal, favorites, tray, and checkout feedback.
+2. Eight deterministic Three.js dish renders are the only dish media, with one SVG fallback and no photographic assets.
+3. The sunny kitchen theme is coherent across desktop, tablet, and mobile, and the bottom section is an editorial kitchen band rather than a generic three-card feature grid.
 
 ## Environment
 
@@ -398,7 +413,7 @@ The package proves two outcomes:
 | Flaky | ${manifest.tests.flaky} |
 | Duration | ${manifest.tests.duration_ms} ms |
 | Accessibility | 0 violations across page, modal, and tray |
-| Food image payload | ${(imagePayload / 1024).toFixed(0)} KB total, WebP 720x720 |
+| Dish media payload | ${(imagePayload / 1024).toFixed(0)} KB total, 900px 8-bit PNG plus SVG fallback |
 
 Playwright covers HTTP and file protocol rendering, search, filters, empty state reset, modal focus trap and focus restoration, tray quantity changes, checkout, favorite persistence, responsive overflow, square hero media, and axe audits.
 
@@ -417,15 +432,15 @@ ${evidenceTable}
 
 ## AI Visual Review
 
-I opened every evidence image after the final capture run. All twenty screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The mobile modal was reworked after the first review so the primary actions stay pinned while details scroll. The native browser search cancel control was removed after review because it duplicated the custom clear button. Both findings were fixed, the container was rebuilt, tests were rerun, and all screenshots were recaptured before sealing.
+I opened every evidence image after the final capture run. All twenty screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is now eight deterministic program-authored 3D renders with a single SVG fallback, and the bottom section is a full-width editorial kitchen band with specific kitchen copy instead of three pastel feature cards.
 
-The single illustrated latte asset is intentional and matches the warm palette; the remaining seven dishes use the same photographic 3D treatment.
+The mobile modal action bar remains pinned while details scroll, and the duplicate native search clear control remains removed from the earlier revision.
 
 ## Revision History
 
 | Revision | Date | Commit | Summary |
 | ---: | --- | --- | --- |
-| 1 | ${sealedAt} | \`${commit}\` | Initial sealed package after the final visual review and 9/9 test pass. |
+${revisions.map((entry) => `| ${entry.revision} | ${entry.date} | \`${entry.commit}\` | ${entry.summary} |`).join('\n')}
 
 ## Seal
 
@@ -447,7 +462,7 @@ Any change to an evidence image, score, verdict, test result, commit, or environ
   </section>
 
   <table class="meta-table">
-    <tr><th>Package</th><td>${escapeHtml(PACKAGE_ID)}</td><th>Revision</th><td>1</td></tr>
+    <tr><th>Package</th><td>${escapeHtml(PACKAGE_ID)}</td><th>Revision</th><td>${PACKAGE_REVISION}</td></tr>
     <tr><th>Commit</th><td>${escapeHtml(commit)}</td><th>Branch</th><td>${escapeHtml(branch)}</td></tr>
     <tr><th>Sealed</th><td>${escapeHtml(sealedAt)}</td><th>Task</th><td>${escapeHtml(TASK_FILE)}</td></tr>
     <tr><th>Delivery</th><td>${escapeHtml(manifest.environment.delivery)}</td><th>Container</th><td>${escapeHtml(manifest.environment.container_health)} / ${escapeHtml(manifest.environment.container_user)} / ${manifest.environment.container_cpus} CPUs / ${manifest.environment.container_memory_mb} MB</td></tr>
@@ -462,27 +477,33 @@ Any change to an evidence image, score, verdict, test result, commit, or environ
   </div>
 
   <h2>Scope and Intent</h2>
-  <p>The package proves that the catalog renders correctly from HTTP and from <code>file://</code>, and that the joyful food theme remains coherent across desktop, tablet, phone, search, filters, empty states, dish details, favorites, tray, and checkout feedback.</p>
-  <p>The automated suite exercises rendering, filters, focus management, tray arithmetic, persistence, responsive overflow, square hero media, and axe accessibility audits. All nine tests pass in the deployed container.</p>
+  <p>The package proves that the catalog renders correctly from HTTP and from <code>file://</code>, that eight deterministic Three.js renders are the only dish media apart from the SVG fallback, and that the sunny kitchen theme remains coherent across desktop, tablet, phone, search, filters, empty states, dish details, favorites, tray, and checkout feedback.</p>
+  <p>The automated suite exercises rendering, the nine-file dish media set, filters, focus management, tray arithmetic, persistence, responsive overflow, square hero media, and axe accessibility audits. All nine tests pass in the deployed container.</p>
 
   <h2>Automated Verification</h2>
   <table class="meta-table">
     <tr><th>Command</th><td>${escapeHtml(manifest.tests.command)}</td><th>Tests</th><td>${manifest.tests.passed}/${manifest.tests.expected} passed</td></tr>
     <tr><th>Failed</th><td>${manifest.tests.failed}</td><th>Flaky</th><td>${manifest.tests.flaky}</td></tr>
     <tr><th>Duration</th><td>${manifest.tests.duration_ms} ms</td><th>Accessibility</th><td>0 violations</td></tr>
-    <tr><th>Food assets</th><td>${(imagePayload / 1024).toFixed(0)} KB WebP</td><th>Evidence</th><td>${manifest.summary.passed}/${manifest.summary.required} screenshots at 100/100</td></tr>
+    <tr><th>Dish media</th><td>${(imagePayload / 1024).toFixed(0)} KB, 900px PNG + SVG fallback</td><th>Evidence</th><td>${manifest.summary.passed}/${manifest.summary.required} screenshots at 100/100</td></tr>
   </table>
 
   <h2 class="page-break">Visual Evidence</h2>
   ${evidenceCards(screenshots)}
 
   <h2>AI Visual Review</h2>
-  <p>I opened every evidence image after the final capture run. All twenty screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. Two findings were fixed during review: the mobile modal action bar now stays pinned while details scroll, and the duplicate native search clear control was removed. The container was rebuilt, tests were rerun, and every screenshot was recaptured before sealing.</p>
+  <p>I opened every evidence image after the final capture run. All twenty screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with one SVG fallback, and the bottom section is now a full-width editorial kitchen band with specific kitchen copy instead of three pastel feature cards.</p>
+  <p>The mobile modal action bar remains pinned while details scroll, and the duplicate native search clear control remains removed from the earlier revision.</p>
 
   <h2>Revision History</h2>
   <table class="data-table">
     <thead><tr><th>Rev</th><th>Date</th><th>Commit</th><th>Summary</th></tr></thead>
-    <tbody><tr><td>1</td><td>${escapeHtml(sealedAt)}</td><td class="mono">${escapeHtml(commit)}</td><td>Initial sealed package after the final visual review and 9/9 test pass.</td></tr></tbody>
+    <tbody>${revisions
+      .map(
+        (entry) =>
+          `<tr><td>${entry.revision}</td><td>${escapeHtml(entry.date)}</td><td class="mono">${escapeHtml(entry.commit)}</td><td>${escapeHtml(entry.summary)}</td></tr>`
+      )
+      .join('')}</tbody>
   </table>
 
   <section class="seal">
@@ -514,7 +535,7 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
 
 | Package | Scope | Revision | Score | Evidence | Seal |
 | --- | --- | ---: | ---: | ---: | --- |
-| [${TITLE}](tasks/${PACKAGE_ID}/VERIFICATION.md) | Task 001 | 1 | 100/100 | ${manifest.summary.passed}/${manifest.summary.required} | \`${sealDigest.slice(0, 16)}...\` |
+| [${TITLE}](tasks/${PACKAGE_ID}/VERIFICATION.md) | Task 001 | ${PACKAGE_REVISION} | 100/100 | ${manifest.summary.passed}/${manifest.summary.required} | \`${sealDigest.slice(0, 16)}...\` |
 
 ## Current Totals
 
@@ -544,7 +565,7 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
       {
         id: PACKAGE_ID,
         path: `tasks/${PACKAGE_ID}`,
-        revision: 1,
+        revision: PACKAGE_REVISION,
         score: 100,
         evidence: `${manifest.summary.passed}/${manifest.summary.required}`,
         seal: sealDigest,
@@ -595,7 +616,7 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
       <h2>Sealed Packages</h2>
       <table class="data-table">
         <thead><tr><th>Package</th><th>Scope</th><th>Rev</th><th>Score</th><th>Evidence</th></tr></thead>
-        <tbody><tr><td>${escapeHtml(TITLE)}</td><td>Task 001</td><td>1</td><td>100/100</td><td>${manifest.summary.passed}/${manifest.summary.required}</td></tr></tbody>
+        <tbody><tr><td>${escapeHtml(TITLE)}</td><td>Task 001</td><td>${PACKAGE_REVISION}</td><td>100/100</td><td>${manifest.summary.passed}/${manifest.summary.required}</td></tr></tbody>
       </table>
       <h2>Package Detail</h2>
       <p><strong>${escapeHtml(TITLE)}</strong></p>

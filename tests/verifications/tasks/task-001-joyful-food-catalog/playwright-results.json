@@ -125,12 +125,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1542,
+                  "duration": 1688,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T17:05:00.294Z",
+                  "startTime": "2026-12-06T23:52:51.385Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -140,7 +140,7 @@
           ],
           "id": "d4514cd69630520b3123-123ae8eedf686a2ecab6",
           "file": "catalog.spec.js",
-          "line": 25,
+          "line": 26,
           "column": 1
         },
         {
@@ -159,12 +159,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1114,
+                  "duration": 1108,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T17:05:01.934Z",
+                  "startTime": "2026-12-06T23:52:53.199Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -174,7 +174,7 @@
           ],
           "id": "d4514cd69630520b3123-5e660439178a2fa98352",
           "file": "catalog.spec.js",
-          "line": 37,
+          "line": 62,
           "column": 1
         },
         {
@@ -193,12 +193,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1732,
+                  "duration": 1342,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T17:05:03.066Z",
+                  "startTime": "2026-12-06T23:52:54.326Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -208,7 +208,7 @@
           ],
           "id": "d4514cd69630520b3123-630e1e9e6e36fe743b92",
           "file": "catalog.spec.js",
-          "line": 50,
+          "line": 75,
           "column": 1
         },
         {
@@ -227,12 +227,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1492,
+                  "duration": 1375,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T17:05:04.826Z",
+                  "startTime": "2026-12-06T23:52:55.690Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -242,7 +242,7 @@
           ],
           "id": "d4514cd69630520b3123-20c4a1ae6709e0c0caed",
           "file": "catalog.spec.js",
-          "line": 76,
+          "line": 101,
           "column": 1
         },
         {
@@ -261,12 +261,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1682,
+                  "duration": 1455,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T17:05:06.336Z",
+                  "startTime": "2026-12-06T23:52:57.087Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -276,7 +276,7 @@
           ],
           "id": "d4514cd69630520b3123-faee5b4facfe561d10b5",
           "file": "catalog.spec.js",
-          "line": 90,
+          "line": 115,
           "column": 1
         },
         {
@@ -295,12 +295,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5353,
+                  "duration": 5532,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T17:05:08.039Z",
+                  "startTime": "2026-12-06T23:52:58.561Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -310,7 +310,7 @@
           ],
           "id": "d4514cd69630520b3123-d351efe65a4926dce706",
           "file": "catalog.spec.js",
-          "line": 118,
+          "line": 143,
           "column": 1
         },
         {
@@ -329,12 +329,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1740,
+                  "duration": 1847,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T17:05:13.407Z",
+                  "startTime": "2026-12-06T23:53:04.103Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -344,7 +344,7 @@
           ],
           "id": "d4514cd69630520b3123-7eb3e6f81084835c72bb",
           "file": "catalog.spec.js",
-          "line": 153,
+          "line": 178,
           "column": 1
         },
         {
@@ -363,12 +363,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1987,
+                  "duration": 1751,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T17:05:15.162Z",
+                  "startTime": "2026-12-06T23:53:05.970Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -378,7 +378,7 @@
           ],
           "id": "d4514cd69630520b3123-e9e6357d1e2c413d08cc",
           "file": "catalog.spec.js",
-          "line": 175,
+          "line": 200,
           "column": 1
         },
         {
@@ -397,12 +397,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 7180,
+                  "duration": 7330,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T17:05:17.166Z",
+                  "startTime": "2026-12-06T23:53:07.743Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -412,7 +412,7 @@
           ],
           "id": "d4514cd69630520b3123-8c4a85b837081f169b63",
           "file": "catalog.spec.js",
-          "line": 202,
+          "line": 227,
           "column": 1
         }
       ]
@@ -420,8 +420,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-06T17:04:59.716Z",
-    "duration": 24735.240999999998,
+    "startTime": "2026-12-06T23:52:50.688Z",
+    "duration": 24503.695,
     "expected": 9,
     "skipped": 0,
     "unexpected": 0,

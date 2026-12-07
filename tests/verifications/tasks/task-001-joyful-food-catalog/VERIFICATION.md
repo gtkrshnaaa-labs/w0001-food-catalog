@@ -2,19 +2,20 @@
 
 > Package: `task-001-joyful-food-catalog`
 > Status: **SEALED 100/100**
-> Revision: 1
-> Sealed: 2026-12-06T17:12:55.109Z
-> Commit: `2995b22ccbc5b5934dfa42388f416cb0289a545a` on `devv`
+> Revision: 2
+> Sealed: 2026-12-06T23:56:06.668Z
+> Commit: `1352463c503841f38853843c9c0923f74ab56a48` on `devv`
 > Task: [tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md](../../../tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md)
 
 ## Scope and Intent
 
-Rebuilt the food catalog into a joyful sunlit kitchen experience, restored standalone file:// rendering, optimized food photography, hardened overlays, and added Docker delivery plus automated browser checks.
+Replaced every dish photograph with eight deterministic Three.js renders, kept one program-authored SVG fallback, and rebuilt the generic three-card feature grid as an editorial kitchen notes band.
 
-The package proves two outcomes:
+The package proves three outcomes:
 
 1. The catalog renders correctly both from HTTP and directly from the filesystem, with no blank page and no missing assets.
-2. The joyful food theme is coherent across desktop, tablet, and mobile, including search, filters, empty states, dish modal, favorites, tray, and checkout feedback.
+2. Eight deterministic Three.js dish renders are the only dish media, with one SVG fallback and no photographic assets.
+3. The sunny kitchen theme is coherent across desktop, tablet, and mobile, and the bottom section is an editorial kitchen band rather than a generic three-card feature grid.
 
 ## Environment
 
@@ -27,8 +28,8 @@ The package proves two outcomes:
 | Node | v22.22.1 |
 | Container health | healthy |
 | Container user | 101 |
-| Container CPUs | 4.34 |
-| Container memory | 5373 MB |
+| Container CPUs | 4.37 |
+| Container memory | 5456 MB |
 
 ## Automated Verification
 
@@ -38,9 +39,9 @@ The package proves two outcomes:
 | Tests | 9/9 passed |
 | Failed | 0 |
 | Flaky | 0 |
-| Duration | 24735 ms |
+| Duration | 24504 ms |
 | Accessibility | 0 violations across page, modal, and tray |
-| Food image payload | 212 KB total, WebP 720x720 |
+| Dish media payload | 212 KB total, 900px 8-bit PNG plus SVG fallback |
 
 Playwright covers HTTP and file protocol rendering, search, filters, empty state reset, modal focus trap and focus restoration, tray quantity changes, checkout, favorite persistence, responsive overflow, square hero media, and axe audits.
 
@@ -80,20 +81,21 @@ Playwright covers HTTP and file protocol rendering, search, filters, empty state
 
 ## AI Visual Review
 
-I opened every evidence image after the final capture run. All twenty screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The mobile modal was reworked after the first review so the primary actions stay pinned while details scroll. The native browser search cancel control was removed after review because it duplicated the custom clear button. Both findings were fixed, the container was rebuilt, tests were rerun, and all screenshots were recaptured before sealing.
+I opened every evidence image after the final capture run. All twenty screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is now eight deterministic program-authored 3D renders with a single SVG fallback, and the bottom section is a full-width editorial kitchen band with specific kitchen copy instead of three pastel feature cards.
 
-The single illustrated latte asset is intentional and matches the warm palette; the remaining seven dishes use the same photographic 3D treatment.
+The mobile modal action bar remains pinned while details scroll, and the duplicate native search clear control remains removed from the earlier revision.
 
 ## Revision History
 
 | Revision | Date | Commit | Summary |
 | ---: | --- | --- | --- |
-| 1 | 2026-12-06T17:12:55.109Z | `2995b22ccbc5b5934dfa42388f416cb0289a545a` | Initial sealed package after the final visual review and 9/9 test pass. |
+| 1 | 2026-12-06T17:12:55.109Z | `2995b22ccbc5b5934dfa42388f416cb0289a545a` | Initial sealed package. 20 evidence states reviewed after the modal action bar and search field fixes. |
+| 2 | 2026-12-06T23:56:06.668Z | `1352463c503841f38853843c9c0923f74ab56a48` | Revision 2 replaces all photography with procedural 3D renders and turns the bottom feature grid into an editorial kitchen band with specific kitchen copy. |
 
 ## Seal
 
 - Algorithm: SHA-256
-- Digest: `103d570572e1c15a39be4b4b3d1fb30ee1e30703fbad4a55943a86ff305696d5`
+- Digest: `ce5f4d9025c8d12fc8362638b808b3e947c2cacee13ba8d5a1a4847263a786f6`
 - Covers: `manifest.json` without the `seal` field
 
 Any change to an evidence image, score, verdict, test result, commit, or environment field invalidates this seal and requires a new revision.

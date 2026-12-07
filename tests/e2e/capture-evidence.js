@@ -14,12 +14,12 @@ const SHOTS_DIR = path.join(PACKAGE_DIR, 'screenshots');
 const SCREENSHOTS = [
   {
     name: '01-landing-desktop.jpg',
-    goal: 'Full landing page renders header, hero, filters, eight cards, kitchen promises, and footer without clipping.',
+    goal: 'Full landing page renders header, hero, filters, eight cards, the kitchen notes band, and footer without clipping.',
     intent: 'Communicate a joyful bakery identity and make the menu immediately scannable.',
   },
   {
     name: '02-landing-mobile.jpg',
-    goal: 'Single-column mobile layout renders every section without horizontal overflow.',
+    goal: 'Single-column mobile layout renders every section, including the kitchen notes band, without horizontal overflow.',
     intent: 'Keep the same warm identity and comfortable tap targets on phones.',
   },
   {
@@ -109,7 +109,7 @@ const SCREENSHOTS = [
   },
   {
     name: '20-kitchen-footer.jpg',
-    goal: 'Kitchen promise cards and the dark footer render completely.',
+    goal: 'The editorial kitchen notes band, opening stamp, facts, and dark footer render completely.',
     intent: 'Close the page with warmth and clear kitchen hours.',
   },
 ];
