@@ -51,141 +51,146 @@ function fileInfo(relativePath, role, syntax, meta = null) {
 
 const FILE_GROUPS = [
   {
-    title: 'Application shell and state',
-    lede: 'The document shell, bootstrap loop, menu data, reactive store, focus helper, and package surface.',
+    title: 'Document shell and routes',
+    lede: 'One root landing page and a clean pages tree share the same deferred script order, header, footer, modal, and tray roots.',
     files: [
-      fileInfo('index.html', 'Semantic document shell', 'Skip link, hero, catalog, kitchen band, modal and tray roots, nine deferred scripts'),
-      fileInfo('src/main.js', 'Application bootstrap and render loop', 'Store subscription, grid signature, focus preservation, image fallback'),
-      fileInfo('src/data/catalog.data.js', 'Menu data contract', '8 dish DTOs, categories, prices, prep time, dietary tags, taste profiles'),
-      fileInfo('src/state/catalog.state.js', 'Reactive local store', 'Filters, search, favorites and tray persistence, category counts'),
+      fileInfo('index.html', 'Root home document', 'Hero, featured dishes, kitchen band, journal preview, visit CTA, shared overlay roots'),
+      fileInfo('pages/menu.html', 'Full menu route', 'Search toolbar, category bar, catalog grid, page hero'),
+      fileInfo('pages/story.html', 'Kitchen story route', 'Editorial opening, image, pull quote, values, room section'),
+      fileInfo('pages/visit.html', 'Visit route', 'Hours, address, walk-in notes, inline SVG neighborhood map'),
+      fileInfo('src/main.js', 'Application bootstrap', 'Page switch, store subscription, image fallback, overlay updates'),
+    ],
+  },
+  {
+    title: 'Data, state, and focus',
+    lede: 'Menu, product depth, and journal content are separate data contracts. A single local store drives filters, favorites, and the tray.',
+    files: [
+      fileInfo('src/data/catalog.data.js', 'Menu data contract', '8 dishes, categories, prices, prep time, dietary tags, taste profiles'),
+      fileInfo('src/data/product.data.js', 'Product detail contract', 'Composition, allergens, nutrition, chef note, sourcing, serving, pairing'),
+      fileInfo('src/data/blog.data.js', 'Journal contract', '4 posts, sections, pull quotes, read time, related dish ids'),
+      fileInfo('src/state/catalog.state.js', 'Reactive local store', 'Filters, search, favorites, tray persistence, category counts'),
       fileInfo('src/lib/focus-trap.js', 'Shared focus trap', 'Tab cycling over visible focusable elements'),
-      fileInfo('package.json', 'Runtime scripts and pinned dev deps', 'serve, render:food, test, review:video; exact versions'),
     ],
   },
   {
-    title: 'UI components',
-    lede: 'Each component owns one interface surface and talks to the store through a small action surface.',
+    title: 'Page controllers and shared chrome',
+    lede: 'Each route has a small controller. Header and footer render the same navigation and tray state on every page.',
     files: [
-      fileInfo('src/components/header.js', 'Sticky header and search', 'Form submit guard, clear control, tray state, scroll shadow'),
-      fileInfo('src/components/hero.js', 'Editorial hero', 'Featured dish card, facts, CTAs, keyboard activation'),
-      fileInfo('src/components/category-bar.js', 'Category filters', 'aria-pressed pills, live counts, category state updates'),
-      fileInfo('src/components/food-card.js', 'Menu entry card', 'Unobstructed render, dotted price leader, favorite and tray actions'),
-      fileInfo('src/components/food-modal.js', 'Dish detail dialog', 'Focus trap, focus restore, pinned actions, ingredients, taste meters'),
+      fileInfo('src/pages/home.js', 'Home controller', 'Hero, three featured dishes, journal feature, two journal links'),
+      fileInfo('src/pages/menu.js', 'Menu controller', 'Search query, grid signature, focus preservation, empty state'),
+      fileInfo('src/pages/product.js', 'Product controller', 'Slug lookup, related dish ranking, missing plate fallback'),
+      fileInfo('src/pages/blog.js', 'Journal controller', 'Index cards, article lookup, related dish rendering'),
+      fileInfo('src/components/header.js', 'Sticky header and navigation', 'Primary routes, active page state, mobile toggle, tray count'),
+      fileInfo('src/components/footer.js', 'Shared footer', 'Brand note, hours, footer navigation, back to top'),
+    ],
+  },
+  {
+    title: 'Cards, search, and preview',
+    lede: 'The menu card opens a short preview. Full composition routes to a dedicated dish page instead of overloading the dialog.',
+    files: [
+      fileInfo('src/components/hero.js', 'Editorial hero', 'Featured dish link, kitchen facts, two CTAs'),
+      fileInfo('src/components/featured-card.js', 'Home featured card', 'Large render, category kicker, short copy, dish-page link'),
+      fileInfo('src/components/blog-card.js', 'Journal card', 'Feature and grid variants, date formatting, read-time footer'),
+      fileInfo('src/components/menu-search.js', 'Menu search field', 'Input, clear control, Escape handling, store updates'),
+      fileInfo('src/components/category-bar.js', 'Category filters', 'aria-pressed pills, live counts, result count'),
+      fileInfo('src/components/food-card.js', 'Menu entry card', 'Centered render, price leader, favorite, tray, full-details link'),
+    ],
+  },
+  {
+    title: 'Overlays and detail surfaces',
+    lede: 'The preview dialog stays short. Product and article components own the long-form reading surfaces.',
+    files: [
+      fileInfo('src/components/food-modal.js', 'Short dish preview', 'Focus trap, background lock, dish-page link, tray action'),
       fileInfo('src/components/tray-drawer.js', 'Tasting tray drawer', 'Quantity controls, totals, empty state, checkout, focus return'),
+      fileInfo('src/components/product-detail.js', 'Product detail surface', 'Composition table, allergens, nutrition, taste meters, related dishes'),
+      fileInfo('src/components/blog-post.js', 'Journal article surface', 'Article header, sections, pull quote, related dishes, back link'),
     ],
   },
   {
-    title: 'Styles and brand media',
-    lede: 'The visual system is token driven. The dish renders are generated assets with a hand-authored SVG fallback.',
+    title: 'Visual system and page styles',
+    lede: 'The same token layer drives the home, menu, product, journal, story, and visit pages.',
     files: [
-      fileInfo('src/styles/tokens.css', 'Palette and geometry tokens', 'Custom properties for cream, butter, tomato, radii, shadows, type'),
-      fileInfo('src/styles/base.css', 'Page shell and editorial sections', 'Menu ledger grid, kitchen band, footer, responsive rules, a11y states'),
-      fileInfo('src/styles/components.css', 'Component system', 'Header, hero, cards, modal, tray, media surfaces, breakpoints'),
-      fileInfo('assets/favicon.svg', 'Brand favicon', 'Inline cookie mark in the UI palette'),
-      {
-        path: 'assets/images/food/',
-        role: 'Dish media set',
-        syntax: '8 alpha-centered 720px PNGs, 256-color palette, one SVG load fallback',
-        meta: '9 assets',
-      },
+      fileInfo('src/styles/tokens.css', 'Palette and geometry tokens', 'Cream, butter, tomato, radii, shadows, display and UI type'),
+      fileInfo('src/styles/base.css', 'Shared page language', 'Page heroes, breadcrumbs, headings, pull quotes, footer, breakpoints'),
+      fileInfo('src/styles/components.css', 'Component system', 'Header, buttons, cards, modal, tray, media surfaces'),
+      fileInfo('src/styles/home.css', 'Home sections', 'Featured grid, journal preview, dark visit band'),
+      fileInfo('src/styles/menu.css', 'Menu page', 'Search field, toolbar, filter spacing, mobile stacking'),
+      fileInfo('src/styles/product.css', 'Product detail', 'Hero split, composition rows, nutrition grid, taste meters, related cards'),
+      fileInfo('src/styles/blog.css', 'Journal pages', 'Feature card, article measure, pull quote rhythm, related grid'),
+      fileInfo('src/styles/info.css', 'Story and visit pages', 'Editorial float image, values list, hours cards, SVG map layout'),
     ],
   },
   {
-    title: '3D pipeline',
-    lede: 'Three.js lives in development tooling only. The runtime receives finished PNG files.',
+    title: '3D render pipeline',
+    lede: 'Three.js stays in development tooling. The browser receives finished, alpha-centered PNG plates.',
     files: [
       fileInfo('scripts/tools/food-renderer/index.html', 'WebGL renderer page', 'Import map to local three.js, transparent canvas host'),
-      fileInfo('scripts/tools/food-renderer/materials.js', 'Shared Three.js materials and parts', 'Standard and glass materials, plates, coasters, rounded primitives'),
-      fileInfo('scripts/tools/food-renderer/renderer.js', 'Scene, lights, camera, render API', 'Alpha WebGL, shadows, frame fit, toDataURL'),
+      fileInfo('scripts/tools/food-renderer/materials.js', 'Shared materials and parts', 'Standard and glass materials, plates, coasters, primitives'),
+      fileInfo('scripts/tools/food-renderer/renderer.js', 'Scene and camera API', 'Alpha WebGL, shadows, frame fit, toDataURL'),
       fileInfo('scripts/tools/render-food.js', 'Headless render runner', 'Static server, Chromium WebGL, PNG capture for eight dishes'),
       fileInfo('scripts/tools/optimize-food.py', 'Alpha crop and palette step', 'Pillow crop, 600px content box, 720 canvas, 256 colors'),
+      fileInfo('scripts/tools/food-renderer/models/', 'Dish model modules', 'Breakfast, pastry, savory, and drinks built from primitives and curves'),
     ],
   },
   {
-    title: '3D dish models',
-    lede: 'Four model modules describe the eight dishes using only primitives, curves, and procedural materials.',
-    files: [
-      fileInfo('scripts/tools/food-renderer/models/breakfast.js', 'Pancake and toast models', 'Cylinder stack, syrup torus, egg, avocado slices, primitives'),
-      fileInfo('scripts/tools/food-renderer/models/pastry.js', 'Croissant and mochi donut models', 'Torus arc, baked ridges, icing ring, sprinkles'),
-      fileInfo('scripts/tools/food-renderer/models/savory.js', 'Sando and ramen models', 'Layered boxes, lathe bowl, tube noodles, nori, mushrooms'),
-      fileInfo('scripts/tools/food-renderer/models/drinks.js', 'Latte and lemonade models', 'Physical glass, liquid, ice, straws, citrus wheel, mint'),
-    ],
-  },
-  {
-    title: 'Tests and evidence',
-    lede: 'The browser suite proves rendering, interaction, media placement, accessibility, and sealed visual proof.',
+    title: 'Tests and sealed evidence',
+    lede: 'Fourteen browser checks cover routes, file delivery, search, preview, detail pages, journal, story, visit, tray, and axe.',
     files: [
       fileInfo('tests/playwright.config.js', 'Playwright runner configuration', 'baseURL, webServer, Chromium project, traces on failure'),
-      fileInfo('tests/e2e/catalog.spec.js', 'Browser and accessibility suite', '9 specs: render, filters, focus, tray, media alpha audit, axe'),
-      fileInfo('tests/e2e/capture-evidence.js', 'Evidence capture', '22 states, decode guards, JPEG Q80, SHA-256'),
+      fileInfo('tests/e2e/catalog.spec.js', 'Browser and accessibility suite', '14 specs across 16 routes, file://, preview, tray, media, axe'),
+      fileInfo('tests/e2e/capture-evidence.js', 'Evidence capture', '45 page and state screenshots, decode guards, JPEG Q80, SHA-256'),
       fileInfo('tests/e2e/finalize-evidence.js', 'Evidence sealer', 'Hash checks, manifest, seal, PDF, global report'),
-      {
-        path: 'tests/verifications/',
-        role: 'Sealed proof package',
-        syntax: 'Revision 5, 22 screenshots at 100/100, manifest, seal, PDF',
-        meta: 'sealed',
-      },
+      fileInfo('tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md', 'Sealed proof package', 'Revision 6, 45 screenshots at 100/100, manifest, seal, PDF'),
     ],
   },
   {
     title: 'Delivery and orchestration',
-    lede: 'The runtime is a static nginx container with explicit host budgeting and health checks.',
+    lede: 'The site is an unprivileged nginx container built with explicit host budgeting, security headers, and health checks.',
     files: [
-      fileInfo('docker/Dockerfile', 'Unprivileged nginx image', 'Static copy, USER 101, image healthcheck'),
+      fileInfo('docker/Dockerfile', 'Unprivileged nginx image', 'Copies index, pages, assets, and src; USER 101; healthcheck'),
       fileInfo('docker/docker-compose.yml', 'Capped runtime container', 'CPU and memory limits, no-new-privileges, PID cap'),
-      fileInfo('docker/nginx.conf', 'Static delivery and security headers', 'CSP, gzip, cache policy, /healthz'),
+      fileInfo('docker/nginx.conf', 'Static delivery and security headers', 'CSP, gzip, cache policy, /healthz, SPA fallback'),
       fileInfo('scripts/sh/deploy.sh', 'Budgeted deploy workflow', 'Host budget, compose build and up, health polling'),
       fileInfo('scripts/sh/redeploy.sh', 'Safe update workflow', 'Dirty-tree guard, ff-only pull, exec deploy'),
       fileInfo('scripts/sh/runtest.sh', 'Frozen test entry', 'npm ci --ignore-scripts, health check, Playwright'),
     ],
   },
   {
-    title: 'Runtime hygiene and tooling',
-    lede: 'Local cleanup, dynamic resource caps, and the review pipeline stay close to the code they operate on.',
+    title: 'Review pipeline and workspace',
+    lede: 'This recording, the task history, and the project guide complete the auditable surface around the site.',
     files: [
-      fileInfo('scripts/sh/teardown.sh', 'Local container cleanup', 'Remove the catalog container and project network'),
-      fileInfo('scripts/sh/host-budget.sh', 'Dynamic host budget', 'Samples /proc/stat and MemAvailable, exports 50% caps'),
       fileInfo('scripts/review/capture-review.js', 'This review pipeline', 'Playwright recording, cursor overlay, generated deck, WebM export'),
-      fileInfo('.gitignore', 'Generated artifact excludes', 'node_modules, reports, test results'),
-      fileInfo('.dockerignore', 'Slim build context', 'Excludes tests, tasks, node_modules, docs'),
-      fileInfo('LICENSE', 'MIT license', 'Permissive reuse terms'),
-    ],
-  },
-  {
-    title: 'Workspace and proof',
-    lede: 'Documentation, frozen dependencies, task state, and the generated review artifacts complete the repository.',
-    files: [
-      fileInfo('README.md', 'Project guide', 'Setup, architecture, media pipeline, tests, evidence, review command'),
-      fileInfo('package-lock.json', 'Frozen dependency graph', 'Locked Playwright, axe, and Three.js versions', 'lockfile'),
-      fileInfo('tasks/CURRENT.md', 'Active task pointer', 'task, status, started_at'),
-      fileInfo('tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md', 'Catalog redesign task', 'Revision criteria from static delivery to centered media'),
-      fileInfo('tasks/002-add-automated-playwright-review-video.md', 'Video review task', 'Recording, deck, and export acceptance criteria'),
-      fileInfo('tasks/003-reorganize-repository-tree.md', 'Repository tree refactor task', 'Folder mapping, path updates, test and evidence acceptance criteria'),
-      {
-        path: 'docs/review/',
-        role: 'Generated review artifacts',
-        syntax: 'WebM review, poster, chapter manifest',
-        meta: 'generated',
-      },
+      fileInfo('scripts/sh/host-budget.sh', 'Dynamic host budget', 'Samples /proc/stat and MemAvailable, exports 50% caps'),
+      fileInfo('scripts/sh/teardown.sh', 'Local container cleanup', 'Removes the catalog container and project network'),
+      fileInfo('README.md', 'Project guide', 'Setup, page map, media pipeline, tests, evidence, review command'),
+      fileInfo('package.json', 'Runtime scripts and pinned dev deps', 'serve, render:food, test, review:video; exact versions'),
+      fileInfo('tasks/004-expand-catalog-into-multi-page-site-with-product-d.md', 'Multi-page expansion task', 'Route map, page acceptance criteria, evidence and video refresh'),
+      fileInfo('docs/review/', 'Generated review artifacts', 'WebM review, poster, chapter manifest', 'generated'),
     ],
   },
 ];
 
 const APP_TREE = `w0001-food-catalog/
 ├── index.html
-├── assets/
-│   ├── favicon.svg
-│   └── images/food/            8 PNG renders + SVG fallback
+├── pages/
+│   ├── menu.html
+│   ├── story.html
+│   ├── visit.html
+│   ├── products/             8 full dish pages
+│   └── blog/                 index + 4 articles
 ├── src/
 │   ├── main.js
-│   ├── data/catalog.data.js
+│   ├── data/                 catalog, product, blog
+│   ├── pages/                home, menu, product, blog
 │   ├── state/catalog.state.js
 │   ├── lib/focus-trap.js
-│   ├── components/            header, hero, category-bar,
-│   │                          food-card, food-modal, tray-drawer
-│   └── styles/                tokens, base, components
-├── tasks/                     3 task files + CURRENT.md
-└── tests/verifications/       22 screenshots + manifest + PDFs`;
+│   ├── components/           header, footer, hero, cards,
+│   │                          search, modal, tray, detail, post
+│   └── styles/               tokens, base, components,
+│                              home, menu, product, blog, info
+├── assets/images/food/       8 PNG renders + SVG fallback
+├── tasks/                    4 task files + CURRENT.md
+└── tests/verifications/      45 screenshots + manifest + PDFs`;
 
 const TOOLING_TREE = `├── scripts/
 │   ├── sh/                    deploy, redeploy, runtest,
@@ -200,19 +205,19 @@ const TOOLING_TREE = `├── scripts/
 ├── tests/
 │   ├── playwright.config.js
 │   ├── e2e/                   catalog, capture, finalize
-│   └── verifications/         22 screenshots + manifest + PDFs
+│   └── verifications/         45 screenshots + manifest + PDFs
 ├── package.json / package-lock.json
 ├── README.md / LICENSE
 ├── .gitignore / .dockerignore
 └── docs/review/               WebM + poster + chapters`;
 
 const FLOW_STEPS = [
-  ['01', 'Land', 'Hero, hours, featured render'],
+  ['01', 'Land', 'Hero, sections, journal preview'],
   ['02', 'Browse', 'Menu ledger and category state'],
-  ['03', 'Search', 'Live query, clear, result count'],
-  ['04', 'Inspect', 'Dish modal, ingredients, taste'],
-  ['05', 'Save', 'Favorites and tray actions'],
-  ['06', 'Review', 'Quantities, total, clear'],
+  ['03', 'Preview', 'Short card dialog with dish link'],
+  ['04', 'Read', 'Full composition and sourcing'],
+  ['05', 'Journal', 'Article, pull quote, related dish'],
+  ['06', 'Save', 'Favorite and tray actions'],
   ['07', 'Checkout', 'Toast, reset, return to menu'],
 ];
 
@@ -254,34 +259,35 @@ const DECK_SLIDES = [
   slide({
     kicker: 'After the tour',
     title: 'Code and structure review.',
-    lede: 'A static food catalog with a reactive store, eight procedural 3D dishes, and a delivery pipeline that stays small.',
+    lede: 'A static multi-page food site with eight full dish pages, a journal, a reactive store, and a delivery pipeline that stays small.',
     className: 'title-slide',
     content: `
       <div class="agenda-grid">
-        <article><span>01</span><strong>Folder tree</strong><p>How the app, media tools, tests, and delivery fit together.</p></article>
+        <article><span>01</span><strong>Folder tree</strong><p>How routes, source, media tools, tests, and delivery fit together.</p></article>
         <article><span>02</span><strong>File syntax</strong><p>The responsibility and key constructs inside every source and config file.</p></article>
-        <article><span>03</span><strong>User flow</strong><p>What happens from the first scroll to checkout, and why it stays accessible.</p></article>
+        <article><span>03</span><strong>User flow</strong><p>From landing to preview, full plate, journal, tray, and checkout.</p></article>
       </div>
       <div class="quiet-note">The live tour is the behavior. This section is the reasoning behind it.</div>`,
   }),
   slide({
     kicker: 'Folder tree / 01',
     title: 'The application, in one scan.',
-    lede: 'The document shell, UI components, state, styles, tasks, and sealed proof each have a clear home.',
+    lede: 'The root shell, routed pages, controllers, components, styles, tasks, and sealed proof each have a clear home.',
     className: 'tree-slide',
     content: `
       <div class="tree-grid">
         <pre class="tree-code">${escapeHtml(APP_TREE)}</pre>
         <div class="tree-notes">
           <p class="side-label">Reading the tree</p>
-          <h3>One runtime, four domains.</h3>
+          <h3>One runtime, five domains.</h3>
           <ul>
+            <li><strong>Routes</strong> are static HTML files in one pages tree.</li>
             <li><strong>Source</strong> stays dependency-free vanilla JavaScript.</li>
             <li><strong>Media</strong> is generated before delivery, never at runtime.</li>
             <li><strong>Tasks</strong> keep the work chronological and auditable.</li>
             <li><strong>Evidence</strong> has its own folder and its own seal.</li>
           </ul>
-          <div class="tree-callout">index.html loads classic deferred scripts through <code>window.CrumbApp</code>. The catalog works from <code>file://</code> and from nginx.</div>
+          <div class="tree-callout">Every page loads the same deferred scripts through <code>window.CrumbApp</code>. The site works from <code>file://</code> and from nginx.</div>
         </div>
       </div>`,
   }),
@@ -298,11 +304,11 @@ const DECK_SLIDES = [
           <h3>Tooling is not shipped.</h3>
           <ul>
             <li><strong>scripts/tools/food-renderer</strong> turns procedural models into static PNGs.</li>
-            <li><strong>tests/e2e</strong> proves behavior, media placement, and accessibility.</li>
+            <li><strong>tests/e2e</strong> proves sixteen routes, media placement, and accessibility.</li>
             <li><strong>scripts</strong> owns the host budget and this review recording.</li>
-            <li><strong>Delivery</strong> is an unprivileged nginx container with hard caps.</li>
+            <li><strong>Delivery</strong> ships index, pages, assets, and src in one capped container.</li>
           </ul>
-          <div class="tree-callout">The browser never downloads Three.js. It only downloads eight small dish renders and the app source.</div>
+          <div class="tree-callout">The browser never downloads Three.js. It only downloads eight small dish renders, the pages, and the app source.</div>
         </div>
       </div>`,
   }),
@@ -318,7 +324,7 @@ const DECK_SLIDES = [
   slide({
     kicker: 'User flow / 01',
     title: 'From landing page to tasting tray.',
-    lede: 'The catalog is a browse-first flow: the menu stays visible, and every action has a recovery path.',
+    lede: 'The site is a browse-first flow: cards preview, dish pages carry depth, and every action has a recovery path.',
     className: 'flow-slide',
     content: `
       <div class="flow-grid">
@@ -332,9 +338,9 @@ const DECK_SLIDES = [
         ).join('')}
       </div>
       <div class="flow-caption">
-        <span>Search and category filters share one store.</span>
-        <span>A single result collapses to one full-width menu row.</span>
-        <span>Checkout closes the tray and confirms with a toast.</span>
+        <span>Card clicks stop at a short preview.</span>
+        <span>Full composition lives on eight static dish pages.</span>
+        <span>Journal and visit pages close the editorial loop.</span>
       </div>`,
   }),
   slide({
@@ -348,10 +354,10 @@ const DECK_SLIDES = [
           <p class="side-label">01 / State</p>
           <h3>One source of truth.</h3>
           <ul>
-            <li><code>activeCategory</code> and <code>searchQuery</code> drive filtering.</li>
+            <li><code>activeCategory</code> and <code>searchQuery</code> drive the menu grid.</li>
             <li><code>favorites</code> and <code>tray</code> persist in localStorage.</li>
             <li>The grid keeps a signature and skips needless rebuilds.</li>
-            <li>Single-result searches switch to one wide row.</li>
+            <li>Each route reads its page and slug from body data.</li>
           </ul>
         </article>
         <article class="under-card">
@@ -360,15 +366,15 @@ const DECK_SLIDES = [
           <ul>
             <li>Focus is trapped inside the modal and tray.</li>
             <li>Escape closes, backdrop clicks close, body scroll locks.</li>
-            <li>Closing returns focus to the trigger.</li>
-            <li>The 3D media audit checks center and hit target.</li>
+            <li>Closing returns focus to the card's full-details link.</li>
+            <li>The 3D audit checks center, alpha bounds, and hit target.</li>
           </ul>
         </article>
         <article class="under-card">
           <p class="side-label">03 / Delivery</p>
           <h3>Static by default.</h3>
           <ul>
-            <li>No framework runtime and no build step for the page.</li>
+            <li>No framework runtime and no build step for any page.</li>
             <li>720px renders, 600px content box, about 200KB total media.</li>
             <li>A single SVG placeholder covers failed image loads.</li>
             <li>nginx adds CSP, gzip, cache rules, and a health endpoint.</li>
@@ -391,8 +397,8 @@ npm run render:food
 npm run review:video</code></pre>
         </div>
         <div class="outro-stats">
-          <article><strong>9/9</strong><span>Playwright specs</span></article>
-          <article><strong>22/22</strong><span>Evidence screenshots</span></article>
+          <article><strong>14/14</strong><span>Playwright specs</span></article>
+          <article><strong>45/45</strong><span>Evidence screenshots</span></article>
           <article><strong>0</strong><span>axe violations</span></article>
         </div>
       </div>
@@ -552,10 +558,10 @@ function buildCoverHtml(heroDataUri) {
         <div class="cover__copy">
           <p class="cover__topline">Product and code review</p>
           <h1>Crumb<br>&amp; Co.</h1>
-          <p class="cover__sub">A joyful food catalog, reviewed from the first scroll to the code that renders every plate.</p>
+          <p class="cover__sub">A joyful multi-page food site, reviewed from the first scroll through every dish page, journal note, and tray action.</p>
           <div class="cover__chips">
             <span>8 procedural 3D dishes</span>
-            <span>Vanilla JS runtime</span>
+            <span>16 static routes</span>
             <span>Playwright verified</span>
           </div>
         </div>
@@ -568,7 +574,7 @@ function buildCoverHtml(heroDataUri) {
               <div><strong>Brioche Berry Pancakes</strong><span>12 min / 520 kcal</span></div>
               <span class="cover__price">$14.50</span>
             </div>
-            <span class="cover__note">One of eight code-rendered dishes</span>
+            <span class="cover__note">One of eight full dish pages</span>
           </div>
         </div>
         <div class="cover__agenda">
@@ -777,68 +783,111 @@ async function recordCover(page, chapters) {
   await wait(page, 2100);
 }
 
-async function recordDemo(page, chapters) {
-  await page.goto(BASE_URL, { waitUntil: 'load' });
+async function openDemoPage(page, pathName) {
+  await page.goto(`${BASE_URL}${pathName}`, { waitUntil: 'load' });
   await waitForPageReady(page);
   await injectDemoOverlay(page);
   await page.mouse.move(960, 520, { steps: 2 });
-  await setChapter(page, '00', 'Product tour', 'A menu built from code, rendered in 3D.', 6, chapters);
-  await page.screenshot({ path: path.join(STILLS_DIR, '01-demo-hero.jpg'), type: 'jpeg', quality: 85 });
+}
+
+async function recordDemo(page, chapters) {
+  await openDemoPage(page, '/');
+  await setChapter(page, '00', 'Product tour', 'A multi-page menu built from code and rendered in 3D.', 4, chapters);
+  await page.screenshot({ path: path.join(STILLS_DIR, '01-demo-home.jpg'), type: 'jpeg', quality: 85 });
   await wait(page, 1700);
 
-  await setChapter(page, '01', 'Browse the menu', 'A printed-menu ledger with centered dish renders.', 20, chapters);
+  await setChapter(page, '01', 'A joyful landing page', 'Hero, featured plates, kitchen notes, journal, and visit band.', 13, chapters);
+  await smoothScrollTo(page, '.home-menu', 80);
+  await wait(page, 1200);
+  await page.screenshot({ path: path.join(STILLS_DIR, '02-demo-home-sections.jpg'), type: 'jpeg', quality: 85 });
+
+  await setChapter(page, '02', 'Browse the full menu', 'A printed-menu ledger with centered dish renders.', 24, chapters);
+  await openDemoPage(page, '/pages/menu.html');
   await smoothScrollTo(page, '#catalog-title', 110);
   await moveTo(page, page.locator('[data-item-id="brioche-berry-pancakes"] .food-card__media'));
-  await wait(page, 700);
-  await page.mouse.move(720, 540, { steps: 14 });
-  await wait(page, 700);
+  await wait(page, 650);
+  await page.mouse.move(760, 560, { steps: 14 });
+  await wait(page, 550);
 
-  await setChapter(page, '02', 'Search the menu', 'One query updates the list and result count.', 33, chapters);
-  const search = page.locator('[data-search-input]');
+  await setChapter(page, '03', 'Search and filter', 'One query updates the list, the count, and the empty state.', 34, chapters);
+  const search = page.locator('[data-menu-search-input]');
   await clickAt(page, search);
   await typeText(page, 'matcha');
   await smoothScrollTo(page, '#catalog-title', 110);
-  await wait(page, 650);
-  await page.screenshot({ path: path.join(STILLS_DIR, '02-demo-search.jpg'), type: 'jpeg', quality: 85 });
-  await clickAt(page, page.locator('[data-search-clear]'));
-  await wait(page, 550);
-  await smoothScrollTo(page, '#catalog-title', 110);
-
-  await setChapter(page, '03', 'Filter by category', 'aria-pressed pills keep the menu legible.', 44, chapters);
+  await wait(page, 500);
+  await page.screenshot({ path: path.join(STILLS_DIR, '03-demo-search.jpg'), type: 'jpeg', quality: 85 });
+  await clickAt(page, page.locator('[data-menu-search-clear]'));
+  await wait(page, 400);
   await clickAt(page, page.locator('[data-category-id="drinks"]'));
   await smoothScrollTo(page, '#catalog-title', 110);
-  await wait(page, 950);
-  await page.screenshot({ path: path.join(STILLS_DIR, '03-demo-filter.jpg'), type: 'jpeg', quality: 85 });
-  await smoothScrollTo(page, '#catalog-title', 110);
+  await wait(page, 750);
+  await page.screenshot({ path: path.join(STILLS_DIR, '04-demo-filter.jpg'), type: 'jpeg', quality: 85 });
   await clickAt(page, page.locator('[data-category-id="all"]'));
-  await wait(page, 500);
 
-  await setChapter(page, '04', 'Inspect a dish', 'A real dialog with ingredients, metrics, and pinned actions.', 57, chapters);
-  const details = page.locator('[data-item-id="truffle-mushroom-ramen"] [data-details]');
-  await clickAt(page, details);
+  await setChapter(page, '04', 'A short preview', 'The card dialog previews the plate and links to the full page.', 46, chapters);
+  await clickAt(page, page.locator('[data-item-id="truffle-mushroom-ramen"] .food-card__media'));
+  await wait(page, 850);
+  await page.screenshot({ path: path.join(STILLS_DIR, '05-demo-preview.jpg'), type: 'jpeg', quality: 85 });
+  await moveTo(page, page.locator('.modal-dialog a.btn--primary'));
+  await wait(page, 650);
+
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'load' }),
+    clickAt(page, page.locator('.modal-dialog a.btn--primary')),
+  ]);
+  await waitForPageReady(page);
+  await injectDemoOverlay(page);
+  await page.mouse.move(960, 520, { steps: 2 });
+  await setChapter(page, '05', 'The full plate page', 'Composition, allergens, nutrition, taste, sourcing, and related dishes.', 58, chapters);
+  await page.screenshot({ path: path.join(STILLS_DIR, '06-demo-product.jpg'), type: 'jpeg', quality: 85 });
+  await smoothScrollTo(page, '.composition-grid', 140);
+  await wait(page, 1100);
+  await page.screenshot({ path: path.join(STILLS_DIR, '07-demo-composition.jpg'), type: 'jpeg', quality: 85 });
+  await smoothScrollTo(page, '.nutrition-card', 160);
   await wait(page, 900);
-  await page.screenshot({ path: path.join(STILLS_DIR, '04-demo-modal.jpg'), type: 'jpeg', quality: 85 });
-  await clickAt(page, page.locator('[data-modal-add]'));
-  await wait(page, 500);
-  await clickAt(page, page.locator('[data-close-modal]'));
 
-  await setChapter(page, '05', 'Save a favorite', 'Favorites persist across reloads.', 68, chapters);
-  await clickAt(page, page.locator('[data-item-id="strawberry-mochi-donut"] [data-toggle-fav]'));
-  await wait(page, 900);
-
-  await setChapter(page, '06', 'Build the tray', 'Quantities, totals, and a clear checkout path.', 80, chapters);
-  await clickAt(page, page.locator('[data-open-tray]'));
+  await setChapter(page, '06', 'Notes from the kitchen', 'A journal index, four full articles, and related dishes.', 69, chapters);
+  await openDemoPage(page, '/pages/blog/index.html');
   await wait(page, 800);
+  await page.screenshot({ path: path.join(STILLS_DIR, '08-demo-journal.jpg'), type: 'jpeg', quality: 85 });
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'load' }),
+    clickAt(page, page.locator('.journal-feature .blog-card__title a')),
+  ]);
+  await waitForPageReady(page);
+  await injectDemoOverlay(page);
+  await page.mouse.move(960, 520, { steps: 2 });
+  await smoothScrollTo(page, '.journal-body', 130);
+  await wait(page, 1200);
+  await page.screenshot({ path: path.join(STILLS_DIR, '09-demo-article.jpg'), type: 'jpeg', quality: 85 });
+
+  await setChapter(page, '07', 'The story and the counter', 'The kitchen point of view and practical visit details.', 80, chapters);
+  await openDemoPage(page, '/pages/story.html');
+  await smoothScrollTo(page, '.values-list', 120);
+  await wait(page, 900);
+  await page.screenshot({ path: path.join(STILLS_DIR, '10-demo-story.jpg'), type: 'jpeg', quality: 85 });
+  await openDemoPage(page, '/pages/visit.html');
+  await smoothScrollTo(page, '.visit-map', 120);
+  await wait(page, 900);
+  await page.screenshot({ path: path.join(STILLS_DIR, '11-demo-visit.jpg'), type: 'jpeg', quality: 85 });
+
+  await setChapter(page, '08', 'Build the tray', 'Quantities, totals, clear, and checkout from the menu.', 92, chapters);
+  await openDemoPage(page, '/pages/menu.html');
+  await page.locator('[data-item-id="truffle-mushroom-ramen"] [data-add-tray]').click();
+  await page.locator('[data-item-id="brioche-berry-pancakes"] [data-add-tray]').click();
+  await clickAt(page, page.locator('[data-open-tray]'));
+  await wait(page, 750);
   await clickAt(page, page.locator('[data-tray-inc="truffle-mushroom-ramen"]'));
-  await wait(page, 500);
-  await page.screenshot({ path: path.join(STILLS_DIR, '05-demo-tray.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 550);
+  await page.screenshot({ path: path.join(STILLS_DIR, '12-demo-tray.jpg'), type: 'jpeg', quality: 85 });
   await clickAt(page, page.locator('[data-checkout-tray]'));
   await wait(page, 1200);
 
-  await setChapter(page, '07', 'Close the loop', 'Kitchen notes, hours, and a no-shortcuts footer.', 94, chapters);
-  await smoothScrollTo(page, '.kitchen-notes', 80);
-  await wait(page, 1800);
-  await page.screenshot({ path: path.join(STILLS_DIR, '06-demo-footer.jpg'), type: 'jpeg', quality: 85 });
+  await setChapter(page, '09', 'Close the loop', 'Kitchen hours, visit call to action, and the dark footer.', 99, chapters);
+  await openDemoPage(page, '/');
+  await smoothScrollTo(page, '.home-visit', 80);
+  await wait(page, 1000);
+  await page.screenshot({ path: path.join(STILLS_DIR, '13-demo-close.jpg'), type: 'jpeg', quality: 85 });
   await fadeOut(page);
 }
 
