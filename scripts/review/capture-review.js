@@ -20,8 +20,37 @@ const CHAPTERS_PATH = path.join(OUTPUT_DIR, 'chapters.json');
 const BASE_URL = process.env.REVIEW_URL || 'http://127.0.0.1:4310';
 const VIEWPORT = { width: 1920, height: 1080 };
 const KEEP_TEMP = process.env.REVIEW_KEEP_TEMP === '1';
+const FFMPEG_IMAGE = process.env.REVIEW_FFMPEG_IMAGE || 'jrottenberg/ffmpeg:8-alpine';
+const SOUND_EVENTS = [];
+let RECORDING_STARTED_AT = 0;
+
+const PRODUCT_TOUR = [
+  { id: 'brioche-berry-pancakes', name: 'Brioche Berry Pancakes' },
+  { id: 'matcha-cream-croissant', name: 'Matcha Cream Croissant' },
+  { id: 'chicken-katsu-sando', name: 'Crispy Chicken Katsu Sando' },
+  { id: 'truffle-mushroom-ramen', name: 'Truffle Mushroom Ramen' },
+  { id: 'strawberry-mochi-donut', name: 'Strawberry Mochi Donut' },
+  { id: 'iced-caramel-latte', name: 'Iced Caramel Oat Latte' },
+  { id: 'avocado-egg-toast', name: 'Avocado Egg Brioche Toast' },
+  { id: 'yuzu-sparkling-lemonade', name: 'Yuzu Sparkling Lemonade' },
+];
+
+const ARTICLE_TOUR = [
+  { slug: 'why-we-bake-before-sunrise', name: 'Why we bake before sunrise' },
+  { slug: 'a-note-on-matcha', name: 'A note on matcha' },
+  { slug: 'the-case-for-a-short-menu', name: 'The case for a short menu' },
+  { slug: 'rendering-the-menu-in-3d', name: 'Rendering the menu in 3D' },
+];
 
 const wait = (page, milliseconds) => page.waitForTimeout(milliseconds);
+
+function markSound(kind) {
+  if (!RECORDING_STARTED_AT) return;
+  SOUND_EVENTS.push({
+    time: Number(((Date.now() - RECORDING_STARTED_AT) / 1000).toFixed(3)),
+    kind,
+  });
+}
 
 function escapeHtml(value) {
   return String(value)
@@ -134,13 +163,13 @@ const FILE_GROUPS = [
   },
   {
     title: 'Tests and sealed evidence',
-    lede: 'Fourteen browser checks cover routes, file delivery, search, preview, detail pages, journal, story, visit, tray, and axe.',
+    lede: 'Fifteen browser checks cover routes, file delivery, creator credit, search, preview, detail pages, journal, story, visit, tray, and axe.',
     files: [
       fileInfo('tests/playwright.config.js', 'Playwright runner configuration', 'baseURL, webServer, Chromium project, traces on failure'),
-      fileInfo('tests/e2e/catalog.spec.js', 'Browser and accessibility suite', '14 specs across 16 routes, file://, preview, tray, media, axe'),
-      fileInfo('tests/e2e/capture-evidence.js', 'Evidence capture', '45 page and state screenshots, decode guards, JPEG Q80, SHA-256'),
+      fileInfo('tests/e2e/catalog.spec.js', 'Browser and accessibility suite', '15 specs across 17 routes, file://, creator credit, preview, tray, media, axe'),
+      fileInfo('tests/e2e/capture-evidence.js', 'Evidence capture', '46 page and state screenshots, decode guards, JPEG Q80, SHA-256'),
       fileInfo('tests/e2e/finalize-evidence.js', 'Evidence sealer', 'Hash checks, manifest, seal, PDF, global report'),
-      fileInfo('tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md', 'Sealed proof package', 'Revision 6, 45 screenshots at 100/100, manifest, seal, PDF'),
+      fileInfo('tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md', 'Sealed proof package', 'Revision 7, 46 screenshots at 100/100, manifest, seal, PDF'),
     ],
   },
   {
@@ -159,7 +188,8 @@ const FILE_GROUPS = [
     title: 'Review pipeline and workspace',
     lede: 'This recording, the task history, and the project guide complete the auditable surface around the site.',
     files: [
-      fileInfo('scripts/review/capture-review.js', 'This review pipeline', 'Playwright recording, cursor overlay, generated deck, WebM export'),
+      fileInfo('scripts/review/capture-review.js', 'This review pipeline', '17-route tour, constant-speed cursor, overlay, deck, soundtrack mux'),
+      fileInfo('scripts/review/build-soundtrack.py', 'Synthesized sound effects', 'Click, page, pop, success, and slide cues mixed to WAV'),
       fileInfo('scripts/sh/host-budget.sh', 'Dynamic host budget', 'Samples /proc/stat and MemAvailable, exports 50% caps'),
       fileInfo('scripts/sh/teardown.sh', 'Local container cleanup', 'Removes the catalog container and project network'),
       fileInfo('README.md', 'Project guide', 'Setup, page map, media pipeline, tests, evidence, review command'),
@@ -190,7 +220,7 @@ const APP_TREE = `w0001-food-catalog/
 │                              home, menu, product, blog, info
 ├── assets/images/food/       8 PNG renders + SVG fallback
 ├── tasks/                    4 task files + CURRENT.md
-└── tests/verifications/      45 screenshots + manifest + PDFs`;
+└── tests/verifications/      46 screenshots + manifest + PDFs`;
 
 const TOOLING_TREE = `├── scripts/
 │   ├── sh/                    deploy, redeploy, runtest,
@@ -205,7 +235,7 @@ const TOOLING_TREE = `├── scripts/
 ├── tests/
 │   ├── playwright.config.js
 │   ├── e2e/                   catalog, capture, finalize
-│   └── verifications/         45 screenshots + manifest + PDFs
+│   └── verifications/         46 screenshots + manifest + PDFs
 ├── package.json / package-lock.json
 ├── README.md / LICENSE
 ├── .gitignore / .dockerignore
@@ -304,7 +334,7 @@ const DECK_SLIDES = [
           <h3>Tooling is not shipped.</h3>
           <ul>
             <li><strong>scripts/tools/food-renderer</strong> turns procedural models into static PNGs.</li>
-            <li><strong>tests/e2e</strong> proves sixteen routes, media placement, and accessibility.</li>
+            <li><strong>tests/e2e</strong> proves seventeen routes, creator credit, media placement, and accessibility.</li>
             <li><strong>scripts</strong> owns the host budget and this review recording.</li>
             <li><strong>Delivery</strong> ships index, pages, assets, and src in one capped container.</li>
           </ul>
@@ -397,8 +427,8 @@ npm run render:food
 npm run review:video</code></pre>
         </div>
         <div class="outro-stats">
-          <article><strong>14/14</strong><span>Playwright specs</span></article>
-          <article><strong>45/45</strong><span>Evidence screenshots</span></article>
+          <article><strong>15/15</strong><span>Playwright specs</span></article>
+          <article><strong>46/46</strong><span>Evidence screenshots</span></article>
           <article><strong>0</strong><span>axe violations</span></article>
         </div>
       </div>
@@ -407,15 +437,16 @@ npm run review:video</code></pre>
         <p><code>docs/review/crumb-and-co-review.webm</code></p>
         <p class="muted">Sealed proof: tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md</p>
       </div>
-      <p class="outro-mark">Crumb &amp; Co. Kitchen / a menu built in code.</p>`,
+      <p class="outro-mark">Built by gtkrshnaaa / a menu built in code.</p>`,
   }),
 ];
 
 const DECK_DURATIONS = DECK_SLIDES.map((_, index) => {
-  if (index === 0) return 4200;
-  if (index === 1 || index === 2) return 7600;
-  if (index >= DECK_SLIDES.length - 2) return 6500;
-  return 5200;
+  if (index === 0) return 7000;
+  if (index === 1 || index === 2) return 10500;
+  if (index === DECK_SLIDES.length - 1) return 14000;
+  if (index >= DECK_SLIDES.length - 3) return 12000;
+  return 17000;
 });
 
 function shell({ title, body, inlineScript = '', className = '' }) {
@@ -539,10 +570,30 @@ function shell({ title, body, inlineScript = '', className = '' }) {
     .outro-path p { margin-top: 8px; font-size: 18px; }
     .outro-path .muted { color: var(--muted); font-size: 15px; }
     .outro-mark { position: absolute; right: 88px; bottom: 76px; font-family: var(--display); font-size: 16px; color: var(--muted); }
+    .video-watermark {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2147483647;
+      padding: 5px 11px;
+      border: 1px solid rgba(44, 27, 18, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 248, 236, 0.82);
+      color: #74604f;
+      font-family: var(--ui);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
     @media (prefers-reduced-motion: reduce) { .deck-slide, .progress__fill { transition: none; } }
   </style>
 </head>
 <body class="${className}">
+  <div class="video-watermark" aria-hidden="true">gtkrshnaaa</div>
   ${body}
   <script>${inlineScript}</script>
 </body>
@@ -561,7 +612,7 @@ function buildCoverHtml(heroDataUri) {
           <p class="cover__sub">A joyful multi-page food site, reviewed from the first scroll through every dish page, journal note, and tray action.</p>
           <div class="cover__chips">
             <span>8 procedural 3D dishes</span>
-            <span>16 static routes</span>
+            <span>17 static routes</span>
             <span>Playwright verified</span>
           </div>
         </div>
@@ -629,8 +680,9 @@ async function injectDemoOverlay(page) {
   await page.evaluate(() => {
     const style = document.createElement('style');
     style.textContent = `
-      #review-cursor { position: fixed; top: 540px; left: 960px; width: 28px; height: 32px; z-index: 2147483647; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(44,27,18,0.3)); transition: transform 60ms linear; }
+      #review-cursor { position: fixed; top: 540px; left: 960px; width: 28px; height: 32px; z-index: 2147483647; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(44,27,18,0.3)); transition: transform 60ms linear; will-change: left, top; }
       #review-cursor.is-clicking { transform: scale(0.82) translate(2px, 2px); }
+      #video-watermark { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 2147483647; padding: 5px 11px; border: 1px solid rgba(44,27,18,0.16); border-radius: 999px; background: rgba(255,248,236,0.82); color: #74604f; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; line-height: 1; text-transform: uppercase; pointer-events: none; }
       #review-panel { position: fixed; top: 112px; left: 32px; width: 300px; z-index: 2147483646; padding: 18px 19px 20px; border-radius: 16px; background: #2c1b12; color: #fff8ec; box-shadow: 0 24px 50px -26px rgba(44,27,18,0.55); pointer-events: none; }
       #review-panel__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,248,236,0.18); }
       #review-panel__kicker { font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #ffd66b; }
@@ -649,13 +701,45 @@ async function injectDemoOverlay(page) {
 
     const cursor = document.createElement('div');
     cursor.id = 'review-cursor';
+    cursor.style.left = '960px';
+    cursor.style.top = '540px';
     cursor.innerHTML = '<svg width="28" height="32" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 2.5L3 26L9.1 20.3L14.3 30L19.4 27.5L14.1 18L23 18L3 2.5Z" fill="#fff8ec" stroke="#2c1b12" stroke-width="2" stroke-linejoin="round"/></svg>';
     document.body.appendChild(cursor);
+
+    const watermark = document.createElement('div');
+    watermark.id = 'video-watermark';
+    watermark.setAttribute('aria-hidden', 'true');
+    watermark.textContent = 'gtkrshnaaa';
+    document.body.appendChild(watermark);
 
     const panel = document.createElement('aside');
     panel.id = 'review-panel';
     panel.innerHTML = '<div id="review-panel__top"><span id="review-panel__kicker">Live product review</span><span id="review-panel__step">00</span></div><h2 id="review-panel__title">Product tour</h2><p id="review-panel__subtitle">A menu built from code, rendered in 3D.</p>';
     document.body.appendChild(panel);
+
+    window.__reviewCursor = { x: 960, y: 540 };
+    window.__reviewMoveTo = ({ x, y, speed = 1000 }) => {
+      const node = document.getElementById('review-cursor');
+      if (!node) return Promise.resolve();
+      const startX = window.__reviewCursor.x;
+      const startY = window.__reviewCursor.y;
+      const distance = Math.hypot(x - startX, y - startY);
+      const duration = Math.max(1, distance / speed * 1000);
+      const started = performance.now();
+      return new Promise((resolve) => {
+        function frame(now) {
+          const progress = Math.min(1, (now - started) / duration);
+          const currentX = startX + (x - startX) * progress;
+          const currentY = startY + (y - startY) * progress;
+          node.style.left = currentX + 'px';
+          node.style.top = currentY + 'px';
+          window.__reviewCursor = { x: currentX, y: currentY };
+          if (progress < 1) requestAnimationFrame(frame);
+          else resolve({ x, y, distance, duration });
+        }
+        requestAnimationFrame(frame);
+      });
+    };
 
     window.__reviewChapter = ({ step, title, subtitle, progress }) => {
       const stepNode = document.getElementById('review-panel__step');
@@ -716,23 +800,30 @@ async function smoothScrollTo(page, selector, offset = 120) {
   await wait(page, 950);
 }
 
-async function moveTo(page, locator) {
+async function moveTo(page, locator, speed = 1000) {
   await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
   if (!box) throw new Error('Target has no bounding box');
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
-  await page.mouse.move(x, y, { steps: 22 });
-  await wait(page, 280);
+  await page.evaluate(
+    ({ targetX, targetY, cursorSpeed }) =>
+      window.__reviewMoveTo?.({ x: targetX, y: targetY, speed: cursorSpeed }),
+    { targetX: x, targetY: y, cursorSpeed: speed }
+  );
+  await wait(page, 120);
   return { x, y };
 }
 
 async function clickAt(page, locator) {
-  await moveTo(page, locator);
+  const point = await moveTo(page, locator);
+  await page.mouse.move(point.x, point.y);
+  await wait(page, 90);
+  markSound('click');
   await page.mouse.down();
-  await wait(page, 100);
+  await wait(page, 90);
   await page.mouse.up();
-  await wait(page, 520);
+  await wait(page, 500);
 }
 
 async function typeText(page, text, delay = 105) {
@@ -784,6 +875,7 @@ async function recordCover(page, chapters) {
 }
 
 async function openDemoPage(page, pathName) {
+  markSound('page');
   await page.goto(`${BASE_URL}${pathName}`, { waitUntil: 'load' });
   await waitForPageReady(page);
   await injectDemoOverlay(page);
@@ -792,45 +884,64 @@ async function openDemoPage(page, pathName) {
 
 async function recordDemo(page, chapters) {
   await openDemoPage(page, '/');
-  await setChapter(page, '00', 'Product tour', 'A multi-page menu built from code and rendered in 3D.', 4, chapters);
+  await setChapter(page, '00', 'A full site tour', 'Every page, every plate, and every journal note.', 4, chapters);
   await page.screenshot({ path: path.join(STILLS_DIR, '01-demo-home.jpg'), type: 'jpeg', quality: 85 });
-  await wait(page, 1700);
-
-  await setChapter(page, '01', 'A joyful landing page', 'Hero, featured plates, kitchen notes, journal, and visit band.', 13, chapters);
+  await wait(page, 3600);
   await smoothScrollTo(page, '.home-menu', 80);
-  await wait(page, 1200);
+  await wait(page, 2400);
   await page.screenshot({ path: path.join(STILLS_DIR, '02-demo-home-sections.jpg'), type: 'jpeg', quality: 85 });
+  await smoothScrollTo(page, '.kitchen-notes', 80);
+  await wait(page, 2400);
+  await smoothScrollTo(page, '.home-journal', 80);
+  await wait(page, 2400);
+  await smoothScrollTo(page, '.home-visit', 80);
+  await wait(page, 2400);
+  await smoothScrollTo(page, '.site-footer', 120);
+  await wait(page, 1800);
 
-  await openDemoPage(page, '/pages/menu.html');
-  await setChapter(page, '02', 'Browse the full menu', 'A printed-menu ledger with centered dish renders.', 22, chapters);
-  await smoothScrollTo(page, '#catalog-title', 110);
+  markSound('page');
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'load' }),
+    clickAt(page, page.locator('.footer-nav a[href="pages/menu.html"]')),
+  ]);
+  await waitForPageReady(page);
+  await injectDemoOverlay(page);
+  await page.mouse.move(960, 520, { steps: 2 });
+
+  await setChapter(page, '01', 'The full menu', 'Seventeen routes begin with one short, searchable menu.', 12, chapters);
+  await page.screenshot({ path: path.join(STILLS_DIR, '03-demo-menu.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 2600);
+  await smoothScrollTo(page, '#catalog-grid', 120);
+  await wait(page, 2600);
   await moveTo(page, page.locator('[data-item-id="brioche-berry-pancakes"] .food-card__media'));
-  await wait(page, 650);
-  await page.mouse.move(760, 560, { steps: 14 });
-  await wait(page, 550);
+  await wait(page, 900);
+  await page.screenshot({ path: path.join(STILLS_DIR, '04-demo-menu-grid.jpg'), type: 'jpeg', quality: 85 });
 
-  await setChapter(page, '03', 'Search and filter', 'One query updates the list, the count, and the empty state.', 31, chapters);
+  await setChapter(page, '02', 'Search and filter', 'One query updates the list, the count, and the empty state.', 19, chapters);
   const search = page.locator('[data-menu-search-input]');
   await clickAt(page, search);
   await typeText(page, 'matcha');
   await smoothScrollTo(page, '#catalog-title', 110);
   await wait(page, 500);
-  await page.screenshot({ path: path.join(STILLS_DIR, '03-demo-search.jpg'), type: 'jpeg', quality: 85 });
+  await page.screenshot({ path: path.join(STILLS_DIR, '05-demo-search.jpg'), type: 'jpeg', quality: 85 });
   await clickAt(page, page.locator('[data-menu-search-clear]'));
-  await wait(page, 400);
+  await wait(page, 500);
   await clickAt(page, page.locator('[data-category-id="drinks"]'));
   await smoothScrollTo(page, '#catalog-title', 110);
-  await wait(page, 750);
-  await page.screenshot({ path: path.join(STILLS_DIR, '04-demo-filter.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 1000);
+  await page.screenshot({ path: path.join(STILLS_DIR, '06-demo-filter.jpg'), type: 'jpeg', quality: 85 });
   await clickAt(page, page.locator('[data-category-id="all"]'));
+  await wait(page, 500);
 
-  await setChapter(page, '04', 'A short preview', 'The card dialog previews the plate and links to the full page.', 41, chapters);
+  await setChapter(page, '03', 'A short preview', 'The card dialog previews the plate and links to the full page.', 25, chapters);
   await clickAt(page, page.locator('[data-item-id="truffle-mushroom-ramen"] .food-card__media'));
-  await wait(page, 850);
-  await page.screenshot({ path: path.join(STILLS_DIR, '05-demo-preview.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 900);
+  markSound('pop');
+  await page.screenshot({ path: path.join(STILLS_DIR, '07-demo-preview.jpg'), type: 'jpeg', quality: 85 });
   await moveTo(page, page.locator('.modal-dialog a.btn--primary'));
-  await wait(page, 650);
+  await wait(page, 800);
 
+  markSound('page');
   await Promise.all([
     page.waitForNavigation({ waitUntil: 'load' }),
     clickAt(page, page.locator('.modal-dialog a.btn--primary')),
@@ -838,18 +949,45 @@ async function recordDemo(page, chapters) {
   await waitForPageReady(page);
   await injectDemoOverlay(page);
   await page.mouse.move(960, 520, { steps: 2 });
-  await setChapter(page, '05', 'The full plate page', 'Composition, allergens, nutrition, taste, sourcing, and related dishes.', 52, chapters);
-  await page.screenshot({ path: path.join(STILLS_DIR, '06-demo-product.jpg'), type: 'jpeg', quality: 85 });
+  await setChapter(page, '04', 'The full plate page', 'Composition, allergens, nutrition, taste, sourcing, and related dishes.', 31, chapters);
+  await page.screenshot({ path: path.join(STILLS_DIR, '08-demo-product.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 2800);
   await smoothScrollTo(page, '.composition-grid', 140);
-  await wait(page, 1100);
-  await page.screenshot({ path: path.join(STILLS_DIR, '07-demo-composition.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 3500);
   await smoothScrollTo(page, '.nutrition-card', 160);
-  await wait(page, 900);
+  await wait(page, 3200);
+
+  for (const [index, product] of PRODUCT_TOUR.entries()) {
+    await openDemoPage(page, `/pages/products/${product.id}.html`);
+    const step = String(5 + index).padStart(2, '0');
+    const progress = 35 + Math.round((index / PRODUCT_TOUR.length) * 38);
+    await setChapter(
+      page,
+      step,
+      `${index + 1} of 8: ${product.name}`,
+      'Full composition, allergens, nutrition, taste, sourcing, and related dishes.',
+      progress,
+      chapters
+    );
+    await wait(page, 3000);
+    await smoothScrollTo(page, '.composition-grid', 140);
+    await wait(page, 4500);
+    await smoothScrollTo(page, '.nutrition-card', 160);
+    await wait(page, 4500);
+    await smoothScrollTo(page, '.chef-note', 150);
+    await wait(page, 3500);
+    await smoothScrollTo(page, '.product-related', 140);
+    await wait(page, 2500);
+  }
 
   await openDemoPage(page, '/pages/blog/index.html');
-  await setChapter(page, '06', 'Notes from the kitchen', 'A journal index, four full articles, and related dishes.', 62, chapters);
-  await wait(page, 800);
-  await page.screenshot({ path: path.join(STILLS_DIR, '08-demo-journal.jpg'), type: 'jpeg', quality: 85 });
+  await setChapter(page, '13', 'The journal index', 'One feature and three more notes from the kitchen.', 76, chapters);
+  await page.screenshot({ path: path.join(STILLS_DIR, '09-demo-journal.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 3200);
+  await smoothScrollTo(page, '.blog-grid', 120);
+  await wait(page, 3200);
+
+  markSound('page');
   await Promise.all([
     page.waitForNavigation({ waitUntil: 'load' }),
     clickAt(page, page.locator('.journal-feature .blog-card__title a')),
@@ -857,40 +995,78 @@ async function recordDemo(page, chapters) {
   await waitForPageReady(page);
   await injectDemoOverlay(page);
   await page.mouse.move(960, 520, { steps: 2 });
-  await setChapter(page, '07', 'Inside a journal article', 'Three sections, a pull quote, and related dishes.', 71, chapters);
+  await setChapter(page, '14', `1 of 4: ${ARTICLE_TOUR[0].name}`, 'Full essay, pull quote, and related dishes.', 80, chapters);
+  await wait(page, 3200);
   await smoothScrollTo(page, '.journal-body', 130);
-  await wait(page, 1200);
-  await page.screenshot({ path: path.join(STILLS_DIR, '09-demo-article.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 5000);
+  await page.screenshot({ path: path.join(STILLS_DIR, '10-demo-article.jpg'), type: 'jpeg', quality: 85 });
+  await smoothScrollTo(page, '.journal-related', 140);
+  await wait(page, 3500);
+
+  for (const [index, article] of ARTICLE_TOUR.slice(1).entries()) {
+    await openDemoPage(page, `/pages/blog/${article.slug}.html`);
+    await setChapter(
+      page,
+      String(15 + index).padStart(2, '0'),
+      `${index + 2} of 4: ${article.name}`,
+      'Full essay, pull quote, and related dishes.',
+      83 + index * 3,
+      chapters
+    );
+    await wait(page, 3200);
+    await smoothScrollTo(page, '.journal-body', 130);
+    await wait(page, 5000);
+    await smoothScrollTo(page, '.journal-related', 140);
+    await wait(page, 3500);
+  }
 
   await openDemoPage(page, '/pages/story.html');
-  await setChapter(page, '08', 'The kitchen story', 'A point of view, three values, and the room.', 80, chapters);
+  await setChapter(page, '18', 'The kitchen story', 'A point of view, three values, and the room.', 94, chapters);
+  await wait(page, 3200);
   await smoothScrollTo(page, '.values-list', 120);
-  await wait(page, 900);
-  await page.screenshot({ path: path.join(STILLS_DIR, '10-demo-story.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 3600);
+  await smoothScrollTo(page, '.story-split', 120);
+  await wait(page, 3000);
+  await page.screenshot({ path: path.join(STILLS_DIR, '11-demo-story.jpg'), type: 'jpeg', quality: 85 });
+  await smoothScrollTo(page, '.page-cta', 120);
+  await wait(page, 2000);
 
   await openDemoPage(page, '/pages/visit.html');
-  await setChapter(page, '09', 'Plan a visit', 'Hours, address, walk-in notes, and the neighborhood map.', 88, chapters);
+  await setChapter(page, '19', 'Plan a visit', 'Hours, address, walk-in notes, and the neighborhood map.', 96, chapters);
+  await wait(page, 3200);
+  await smoothScrollTo(page, '.visit-grid', 120);
+  await wait(page, 3200);
   await smoothScrollTo(page, '.visit-map', 120);
-  await wait(page, 900);
-  await page.screenshot({ path: path.join(STILLS_DIR, '11-demo-visit.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 4200);
+  await page.screenshot({ path: path.join(STILLS_DIR, '12-demo-visit.jpg'), type: 'jpeg', quality: 85 });
+  await smoothScrollTo(page, '.site-footer', 120);
+  await wait(page, 1800);
 
   await openDemoPage(page, '/pages/menu.html');
-  await setChapter(page, '10', 'Build the tray', 'Quantities, totals, clear, and checkout from the menu.', 95, chapters);
-  await page.locator('[data-item-id="truffle-mushroom-ramen"] [data-add-tray]').click();
-  await page.locator('[data-item-id="brioche-berry-pancakes"] [data-add-tray]').click();
+  await setChapter(page, '20', 'Build the tray', 'Quantities, totals, clear, and checkout from the menu.', 98, chapters);
+  await wait(page, 1600);
+  await smoothScrollTo(page, '#catalog-grid', 120);
+  await clickAt(page, page.locator('[data-item-id="truffle-mushroom-ramen"] [data-add-tray]'));
+  await clickAt(page, page.locator('[data-item-id="brioche-berry-pancakes"] [data-add-tray]'));
   await clickAt(page, page.locator('[data-open-tray]'));
-  await wait(page, 750);
+  await wait(page, 900);
+  markSound('pop');
   await clickAt(page, page.locator('[data-tray-inc="truffle-mushroom-ramen"]'));
-  await wait(page, 550);
-  await page.screenshot({ path: path.join(STILLS_DIR, '12-demo-tray.jpg'), type: 'jpeg', quality: 85 });
+  await wait(page, 800);
+  await page.screenshot({ path: path.join(STILLS_DIR, '13-demo-tray.jpg'), type: 'jpeg', quality: 85 });
   await clickAt(page, page.locator('[data-checkout-tray]'));
-  await wait(page, 1200);
+  await wait(page, 900);
+  markSound('success');
+  await wait(page, 2200);
 
   await openDemoPage(page, '/');
-  await setChapter(page, '11', 'Close the loop', 'Kitchen hours, visit call to action, and the dark footer.', 99, chapters);
-  await smoothScrollTo(page, '.home-visit', 80);
-  await wait(page, 1000);
-  await page.screenshot({ path: path.join(STILLS_DIR, '13-demo-close.jpg'), type: 'jpeg', quality: 85 });
+  await setChapter(page, '21', 'Close the loop', 'Kitchen hours, creator credit, and the dark footer.', 100, chapters);
+  await wait(page, 2600);
+  await smoothScrollTo(page, '.kitchen-notes', 80);
+  await wait(page, 3000);
+  await smoothScrollTo(page, '.site-footer', 120);
+  await wait(page, 3600);
+  await page.screenshot({ path: path.join(STILLS_DIR, '14-demo-close.jpg'), type: 'jpeg', quality: 85 });
   await fadeOut(page);
 }
 
@@ -900,6 +1076,7 @@ async function recordDeck(page, chapters) {
   const count = await page.evaluate(() => window.deckLength);
   for (let index = 0; index < count; index += 1) {
     await page.evaluate((slideIndex) => window.showSlide(slideIndex), index);
+    markSound('slide');
     await wait(page, 750);
     await page.screenshot({
       path: path.join(SLIDES_DIR, `${String(index + 1).padStart(2, '0')}.jpg`),
@@ -917,6 +1094,109 @@ async function recordDeck(page, chapters) {
     });
     await wait(page, DECK_DURATIONS[index] - 750);
   }
+}
+
+function hostBudget() {
+  const result = spawnSync(
+    'bash',
+    ['-lc', 'source scripts/sh/host-budget.sh >/dev/null; echo "$CONTAINER_CPUS $CONTAINER_MEM_MB"'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  if (result.status !== 0) throw new Error(result.stderr || 'Unable to compute host budget');
+  const [cpus, memoryMb] = result.stdout.trim().split(/\s+/).map(Number);
+  if (!cpus || !memoryMb) throw new Error('Host budget returned invalid values');
+  return { cpus, memoryMb };
+}
+
+function buildSoundtrack(duration, audioPath) {
+  const eventsPath = path.join(TMP_DIR, 'sound-events.json');
+  fs.writeFileSync(
+    eventsPath,
+    `${JSON.stringify({ events: SOUND_EVENTS, offset: 0.35 }, null, 2)}\n`
+  );
+  const result = spawnSync(
+    'python3',
+    [path.join(ROOT, 'scripts/review/build-soundtrack.py'), eventsPath, String(duration), audioPath],
+    { cwd: ROOT, stdio: 'inherit' }
+  );
+  if (result.status !== 0) throw new Error('Soundtrack synthesis failed');
+}
+
+function renderFinalVideo(rawPath, duration, audioPath, finalPath) {
+  const budget = hostBudget();
+  const targetDuration = Math.max(duration, 610);
+  const padSeconds = Math.max(0, targetDuration - duration);
+  const audioBudgetKbps = 64;
+  const sizeBudgetKbps = (88 * 1024 * 8);
+  const videoKbps = Math.max(
+    600,
+    Math.min(1200, Math.floor(sizeBudgetKbps / targetDuration - audioBudgetKbps))
+  );
+  const relative = (value) => path.relative(ROOT, value);
+  const filter =
+    padSeconds > 0
+      ? ['-vf', `tpad=stop_mode=clone:stop_duration=${padSeconds.toFixed(2)}`]
+      : [];
+
+  const args = [
+    'run',
+    '--rm',
+    '--cpus',
+    String(budget.cpus),
+    '--memory',
+    `${budget.memoryMb}m`,
+    '--memory-swap',
+    `${budget.memoryMb}m`,
+    '--security-opt',
+    'no-new-privileges',
+    '-v',
+    `${ROOT}:/work`,
+    '-w',
+    '/work',
+    FFMPEG_IMAGE,
+    '-y',
+    '-i',
+    relative(rawPath),
+    '-i',
+    relative(audioPath),
+    '-map',
+    '0:v:0',
+    '-map',
+    '1:a:0',
+    ...filter,
+    '-c:v',
+    'libvpx-vp9',
+    '-b:v',
+    `${videoKbps}k`,
+    '-minrate',
+    `${videoKbps}k`,
+    '-maxrate',
+    `${videoKbps}k`,
+    '-bufsize',
+    `${videoKbps * 2}k`,
+    '-deadline',
+    'realtime',
+    '-cpu-used',
+    '5',
+    '-row-mt',
+    '1',
+    '-g',
+    '240',
+    '-c:a',
+    'libopus',
+    '-b:a',
+    '64k',
+    '-ac',
+    '1',
+    '-t',
+    targetDuration.toFixed(2),
+    '-shortest',
+    relative(finalPath),
+  ];
+
+  console.log(`[video] Encoding ${targetDuration.toFixed(1)}s at ${videoKbps}kbps with ${budget.cpus} CPUs / ${budget.memoryMb}MB`);
+  const result = spawnSync('docker', args, { cwd: ROOT, stdio: 'inherit' });
+  if (result.status !== 0) throw new Error('FFmpeg render failed');
 }
 
 async function main() {
@@ -959,9 +1239,16 @@ async function main() {
   }
 
   const rawVideoPath = await video.path();
-  await fsp.copyFile(rawVideoPath, VIDEO_PATH);
+  const rawCopyPath = path.join(TMP_DIR, 'raw-review.webm');
+  await fsp.copyFile(rawVideoPath, rawCopyPath);
 
-  const duration = probeDuration(VIDEO_PATH);
+  const duration = probeDuration(rawCopyPath);
+  if (!duration) throw new Error('Unable to determine the recorded video duration');
+  const audioPath = path.join(TMP_DIR, 'review-audio.wav');
+  const finalPath = path.join(TMP_DIR, 'final-review.webm');
+  buildSoundtrack(Math.max(duration, 610), audioPath);
+  renderFinalVideo(rawCopyPath, duration, audioPath, finalPath);
+  await fsp.copyFile(finalPath, VIDEO_PATH);
   const chapterPayload = {
     title: 'Crumb & Co. product and code review',
     video: 'docs/review/crumb-and-co-review.webm',
