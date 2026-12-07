@@ -1127,7 +1127,7 @@ function renderFinalVideo(rawPath, duration, audioPath, finalPath) {
   const targetDuration = Math.max(duration, 610);
   const padSeconds = Math.max(0, targetDuration - duration);
   const audioBudgetKbps = 64;
-  const sizeBudgetKbps = (88 * 1024 * 8);
+  const sizeBudgetKbps = (80 * 1024 * 8);
   const videoKbps = Math.max(
     600,
     Math.min(1200, Math.floor(sizeBudgetKbps / targetDuration - audioBudgetKbps))
@@ -1228,6 +1228,7 @@ async function main() {
   const video = page.video();
   const chapters = [];
   chapters.startedAt = Date.now();
+  RECORDING_STARTED_AT = chapters.startedAt;
 
   try {
     await recordCover(page, chapters);
