@@ -38,7 +38,7 @@
     });
 
     function restoreFocus() {
-      if (lastFocusedEl && lastFocusedEl.isConnected) {
+      if (lastFocusedEl && lastFocusedEl !== document.body && lastFocusedEl.isConnected) {
         lastFocusedEl.focus();
       } else if (lastFocusedItemId) {
         const fallback = document.querySelector(

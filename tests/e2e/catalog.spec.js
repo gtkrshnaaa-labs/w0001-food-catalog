@@ -4,7 +4,36 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { AxeBuilder } = require('@axe-core/playwright');
 
-const fileUrl = pathToFileURL(path.resolve(__dirname, '../../index.html')).href;
+const ROOT = path.resolve(__dirname, '../..');
+const fileUrl = (relative) => pathToFileURL(path.resolve(ROOT, relative)).href;
+
+const PRODUCT_IDS = [
+  'brioche-berry-pancakes',
+  'matcha-cream-croissant',
+  'chicken-katsu-sando',
+  'truffle-mushroom-ramen',
+  'strawberry-mochi-donut',
+  'iced-caramel-latte',
+  'avocado-egg-toast',
+  'yuzu-sparkling-lemonade',
+];
+
+const BLOG_SLUGS = [
+  'why-we-bake-before-sunrise',
+  'a-note-on-matcha',
+  'the-case-for-a-short-menu',
+  'rendering-the-menu-in-3d',
+];
+
+const PAGES = [
+  '/',
+  '/pages/menu.html',
+  '/pages/story.html',
+  '/pages/visit.html',
+  '/pages/blog/index.html',
+  ...BLOG_SLUGS.map((slug) => `/pages/blog/${slug}.html`),
+  ...PRODUCT_IDS.map((id) => `/pages/products/${id}.html`),
+];
 
 function collectErrors(page) {
   const errors = [];
@@ -38,19 +67,42 @@ async function expectAllImagesLoaded(page) {
     .toBe(true);
 }
 
-test('renders the full catalog over HTTP without console errors', async ({ page }) => {
+async function expectNoOverflow(page) {
+  const metrics = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+    headerHeight: document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0,
+  }));
+  expect(metrics.scrollWidth).toBe(metrics.clientWidth);
+  return metrics;
+}
+
+test('home page renders the expanded sections over HTTP', async ({ page }) => {
   const errors = collectErrors(page);
   const response = await page.goto('/');
 
   expect(response?.ok()).toBe(true);
-  await expect(page.locator('.food-card')).toHaveCount(8);
   await expect(page.locator('.hero__title')).toContainText('Good food');
+  await expect(page.locator('.featured-card')).toHaveCount(3);
+  await expect(page.locator('.journal-preview .blog-card')).toHaveCount(1);
+  await expect(page.locator('.journal-link')).toHaveCount(2);
+  await expect(page.locator('.kitchen-notes')).toBeVisible();
+  await expect(page.locator('.home-visit')).toBeVisible();
   await expect(page.locator('.brand__name')).toHaveText('Crumb & Co.');
   await expectAllImagesLoaded(page);
+  expect(errors).toEqual([]);
+});
 
-  const foodAssets = fs
-    .readdirSync(path.resolve(__dirname, '../../assets/images/food'))
-    .sort();
+test('menu page renders all eight dishes with assets', async ({ page }) => {
+  const errors = collectErrors(page);
+  const response = await page.goto('/pages/menu.html');
+
+  expect(response?.ok()).toBe(true);
+  await expect(page.locator('.food-card')).toHaveCount(8);
+  await expect(page.locator('#catalog-title')).toHaveText("Today's menu.");
+  await expectAllImagesLoaded(page);
+
+  const foodAssets = fs.readdirSync(path.resolve(ROOT, 'assets/images/food')).sort();
   expect(foodAssets).toEqual(
     [
       'avocado-egg-toast.png',
@@ -70,27 +122,37 @@ test('renders the full catalog over HTTP without console errors', async ({ page 
   );
   expect(cardSources).toHaveLength(8);
   expect(cardSources.every((source) => source.endsWith('.png'))).toBe(true);
-
   expect(errors).toEqual([]);
 });
 
-test('renders the full catalog from the file protocol', async ({ page }) => {
+test('every routed page renders from the file protocol', async ({ page }) => {
   const errors = collectErrors(page);
-  await page.goto(fileUrl);
 
-  await expect(page.locator('.food-card')).toHaveCount(8);
-  await expect(page.locator('#catalog-title')).toBeVisible();
+  await page.goto(fileUrl('index.html'));
+  await expect(page.locator('.featured-card')).toHaveCount(3);
   await expectAllImagesLoaded(page);
 
-  await page.locator('[data-search-input]').fill('mochi');
+  await page.goto(fileUrl('pages/menu.html'));
+  await expect(page.locator('.food-card')).toHaveCount(8);
+  await page.locator('[data-menu-search-input]').fill('mochi');
   await expect(page.locator('.food-card')).toHaveCount(1);
+  await expectAllImagesLoaded(page);
+
+  await page.goto(fileUrl('pages/products/brioche-berry-pancakes.html'));
+  await expect(page.locator('.product-hero__title')).toHaveText('Brioche Berry Pancakes');
+  await expect(page.locator('.composition-row')).toHaveCount(6);
+
+  await page.goto(fileUrl('pages/blog/why-we-bake-before-sunrise.html'));
+  await expect(page.locator('.journal-section')).toHaveCount(3);
+  await expectAllImagesLoaded(page);
+
   expect(errors).toEqual([]);
 });
 
-test('search, clear, and category filters update the grid', async ({ page }) => {
-  await page.goto('/');
-  const search = page.locator('[data-search-input]');
-  const clear = page.locator('[data-search-clear]');
+test('search, clear, and category filters update the menu', async ({ page }) => {
+  await page.goto('/pages/menu.html');
+  const search = page.locator('[data-menu-search-input]');
+  const clear = page.locator('[data-menu-search-clear]');
   const result = page.locator('[data-result-count]');
 
   await expect(clear).toBeHidden();
@@ -114,8 +176,8 @@ test('search, clear, and category filters update the grid', async ({ page }) => 
 });
 
 test('empty state resets search and category filters', async ({ page }) => {
-  await page.goto('/');
-  const search = page.locator('[data-search-input]');
+  await page.goto('/pages/menu.html');
+  const search = page.locator('[data-menu-search-input]');
 
   await page.locator('[data-category-id="drinks"]').click();
   await search.fill('pancake');
@@ -127,21 +189,26 @@ test('empty state resets search and category filters', async ({ page }) => {
   await expect(page.locator('[data-category-id="all"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('dish modal traps focus, adds to tray, and restores focus on close', async ({ page }) => {
-  await page.goto('/');
-  const details = page.locator('[data-item-id="truffle-mushroom-ramen"] [data-details]');
+test('card preview stays short, links to the dish page, and manages focus', async ({ page }) => {
+  await page.goto('/pages/menu.html');
+  const card = page.locator('[data-item-id="truffle-mushroom-ramen"]');
 
-  await details.click();
+  await card.locator('.food-card__media').click();
   const dialog = page.locator('.modal-dialog');
   await expect(dialog).toBeVisible();
   await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
   await expect(page.locator('[data-close-modal]')).toBeFocused();
+  await expect(dialog).toContainText('A quick look');
+  await expect(dialog).not.toContainText('Composition');
+  await expect(dialog.locator('a.btn--primary')).toHaveAttribute(
+    'href',
+    /pages\/products\/truffle-mushroom-ramen\.html$/
+  );
 
   await page.keyboard.press('Shift+Tab');
-  const lastFocusInside = await page.evaluate(
-    () => document.activeElement?.closest('.modal-dialog') !== null
+  expect(await page.evaluate(() => document.activeElement?.closest('.modal-dialog') !== null)).toBe(
+    true
   );
-  expect(lastFocusInside).toBe(true);
 
   await page.keyboard.press('Tab');
   await expect(page.locator('[data-close-modal]')).toBeFocused();
@@ -151,12 +218,82 @@ test('dish modal traps focus, adds to tray, and restores focus on close', async 
 
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  await expect(details).toBeFocused();
+  await expect(card.locator('.food-card__details')).toBeFocused();
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 });
 
-test('tray supports browse, quantity changes, clear, and checkout', async ({ page }) => {
-  await page.goto('/');
+test('all eight product pages render complete detail content', async ({ page }) => {
+  for (const id of PRODUCT_IDS) {
+    await page.goto(`/pages/products/${id}.html`);
+    await expect(page.locator('.product-hero__title')).not.toBeEmpty();
+    await expect(page.locator('.breadcrumb')).toContainText('Menu');
+    await expect(page.locator('.composition-row')).toHaveCount(6);
+    await expect(page.locator('.allergen-list span').first()).toBeVisible();
+    await expect(page.locator('.nutrition-grid dd')).toHaveCount(6);
+    await expect(page.locator('.meter-row')).toHaveCount(3);
+    await expect(page.locator('.chef-note h2')).not.toBeEmpty();
+    await expect(page.locator('.detail-list > div')).toHaveCount(3);
+    await expect(page.locator('.related-card')).toHaveCount(3);
+    await expectAllImagesLoaded(page);
+  }
+});
+
+test('journal index and every article render complete content', async ({ page }) => {
+  await page.goto('/pages/blog/index.html');
+  await expect(page.locator('.journal-feature .blog-card')).toHaveCount(1);
+  await expect(page.locator('.blog-grid .blog-card')).toHaveCount(3);
+
+  for (const slug of BLOG_SLUGS) {
+    await page.goto(`/pages/blog/${slug}.html`);
+    await expect(page.locator('.journal-article__title')).not.toBeEmpty();
+    await expect(page.locator('.journal-section')).toHaveCount(3);
+    await expect(page.locator('.journal-section h2')).toHaveCount(3);
+    await expect(page.locator('.pull-quote')).toBeVisible();
+    await expect(page.locator('.journal-related .related-card')).toHaveCount(2);
+    await expect(page.locator('.journal-article__footer')).toContainText('Back to the journal');
+    await expectAllImagesLoaded(page);
+  }
+});
+
+test('story and visit pages render the editorial sections', async ({ page }) => {
+  await page.goto('/pages/story.html');
+  await expect(page.locator('.story-section')).toHaveCount(3);
+  await expect(page.locator('.values-list article')).toHaveCount(3);
+  await expect(page.locator('.story-aside')).toContainText('07:00 - 21:00');
+  await expectAllImagesLoaded(page);
+
+  await page.goto('/pages/visit.html');
+  await expect(page.locator('.visit-card')).toHaveCount(2);
+  await expect(page.locator('.visit-hours > div')).toHaveCount(3);
+  await expect(page.locator('.visit-map__drawing')).toBeVisible();
+  await expect(page.locator('.visit-map__drawing')).toHaveAttribute(
+    'aria-label',
+    /Crumb and Co\. at 18 Orchard Lane/
+  );
+});
+
+test('every internal page link resolves', async ({ page, request }) => {
+  const visited = new Set();
+  for (const route of PAGES) {
+    await page.goto(route);
+    const links = await page.$$eval('a[href]', (anchors) =>
+      anchors
+        .map((anchor) => anchor.href)
+        .filter((href) => href.startsWith('http://127.0.0.1:4310/'))
+    );
+    for (const href of links) {
+      const url = new URL(href);
+      if (visited.has(url.pathname)) continue;
+      visited.add(url.pathname);
+      const response = await request.get(url.href);
+      expect(response.ok(), `${route} -> ${url.pathname}`).toBe(true);
+    }
+  }
+  expect(visited.size).toBeGreaterThanOrEqual(PAGES.length);
+});
+
+test('tray supports browse, quantities, clear, and checkout on the menu page', async ({ page }) => {
+  await page.goto('/pages/menu.html');
   await page.locator('[data-open-tray]').click();
 
   await expect(page.locator('.tray-empty')).toBeVisible();
@@ -190,8 +327,8 @@ test('tray supports browse, quantity changes, clear, and checkout', async ({ pag
   await expect(page.locator('[data-tray-count]')).toHaveText('0');
 });
 
-test('favorites persist across reloads', async ({ page }) => {
-  await page.goto('/');
+test('favorites persist across menu reloads', async ({ page }) => {
+  await page.goto('/pages/menu.html');
   const favorite = page.locator('[data-item-id="strawberry-mochi-donut"] [data-toggle-fav]');
 
   await expect(favorite).toHaveAttribute('aria-pressed', 'false');
@@ -199,20 +336,18 @@ test('favorites persist across reloads', async ({ page }) => {
   await expect(favorite).toHaveAttribute('aria-pressed', 'true');
 
   await page.reload();
-  await expect(page.locator('[data-item-id="strawberry-mochi-donut"] [data-toggle-fav]')).toHaveAttribute(
-    'aria-pressed',
-    'true'
-  );
+  await expect(
+    page.locator('[data-item-id="strawberry-mochi-donut"] [data-toggle-fav]')
+  ).toHaveAttribute('aria-pressed', 'true');
 
   await page.locator('[data-item-id="strawberry-mochi-donut"] [data-toggle-fav]').click();
   await page.reload();
-  await expect(page.locator('[data-item-id="strawberry-mochi-donut"] [data-toggle-fav]')).toHaveAttribute(
-    'aria-pressed',
-    'false'
-  );
+  await expect(
+    page.locator('[data-item-id="strawberry-mochi-donut"] [data-toggle-fav]')
+  ).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('responsive layouts avoid overflow and keep the hero image square', async ({ page }) => {
+test('responsive layouts avoid overflow and keep dish media centered', async ({ page }) => {
   for (const viewport of [
     { width: 1440, height: 1000 },
     { width: 1024, height: 900 },
@@ -220,23 +355,19 @@ test('responsive layouts avoid overflow and keep the hero image square', async (
     { width: 390, height: 844 },
   ]) {
     await page.setViewportSize(viewport);
-    await page.goto('/');
-    await expect(page.locator('.food-card')).toHaveCount(8);
-
-    const metrics = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-      headerHeight: document.querySelector('.site-header').getBoundingClientRect().height,
-    }));
-
-    expect(metrics.scrollWidth).toBe(metrics.clientWidth);
-    if (viewport.width <= 620) {
-      expect(metrics.headerHeight).toBeLessThan(90);
+    for (const route of ['/', '/pages/menu.html', '/pages/products/brioche-berry-pancakes.html']) {
+      await page.goto(route);
+      const metrics = await expectNoOverflow(page);
+      if (viewport.width <= 620) {
+        expect(metrics.headerHeight).toBeLessThan(90);
+      }
     }
 
+    await page.goto('/');
     const imageBox = await page.locator('.hero__showcase-img').boundingBox();
     expect(Math.abs(imageBox.width - imageBox.height)).toBeLessThan(3);
 
+    await page.goto('/pages/menu.html');
     await page.locator('.food-card').first().scrollIntoViewIfNeeded();
     const mediaAudit = await page.evaluate(() => {
       const card = document.querySelector('.food-card');
@@ -298,18 +429,21 @@ test('responsive layouts avoid overflow and keep the hero image square', async (
   }
 });
 
-test('page, modal, and tray pass WCAG AA and best-practice checks', async ({ browser }) => {
+test('every page, the preview modal, and the tray pass axe checks', async ({ browser }) => {
   const context = await browser.newContext({ bypassCSP: true });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4310/');
 
-  await settleVisualState(page);
-  const pageResults = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
-    .analyze();
-  expect(pageResults.violations).toEqual([]);
+  for (const route of PAGES) {
+    await page.goto(`http://127.0.0.1:4310${route}`);
+    await settleVisualState(page);
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+      .analyze();
+    expect(results.violations, route).toEqual([]);
+  }
 
-  await page.locator('[data-item-id="brioche-berry-pancakes"] [data-details]').click();
+  await page.goto('http://127.0.0.1:4310/pages/menu.html');
+  await page.locator('[data-item-id="brioche-berry-pancakes"] .food-card__media').click();
   await expect(page.locator('.modal-dialog')).toBeVisible();
   await settleVisualState(page);
   const modalResults = await new AxeBuilder({ page })
