@@ -45,6 +45,12 @@ existing search, filter, favorites, modal, and tray flows.
 - [x] Reduce dish renders to 720px and keep the full media payload under 180KB without visible blur
 - [x] Recapture, rescore, reseal, and regenerate the verification package as revision 3
 
+## Revision 4 Criteria
+- [x] Regenerate every dish render with its alpha content exactly centered and equal margins
+- [x] Guarantee no render content touches or clips at the source frame edge
+- [x] Verify the actual PNG alpha center within 3px at four viewports
+- [x] Recapture all 22 evidence screenshots and reseal the package as revision 4
+
 ## Context / Notes
 - Root cause: `type="module"` scripts are blocked by CORS on `file://`
 - Target files: `index.html`, `src/**`, `src/styles/**`, `assets/images/food/**`

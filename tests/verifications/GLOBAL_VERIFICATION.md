@@ -4,7 +4,7 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
 
 | Package | Scope | Revision | Score | Evidence | Seal |
 | --- | --- | ---: | ---: | ---: | --- |
-| [Joyful food catalog redesign and static delivery](tasks/task-001-joyful-food-catalog/VERIFICATION.md) | Task 001 | 3 | 100/100 | 22/22 | `0f15754e3e206aa3...` |
+| [Joyful food catalog redesign and static delivery](tasks/task-001-joyful-food-catalog/VERIFICATION.md) | Task 001 | 4 | 100/100 | 22/22 | `b8b347873ae8f63e...` |
 
 ## Current Totals
 
@@ -19,6 +19,6 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
 
 ## Package Detail
 
-- **Joyful food catalog redesign and static delivery**: Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and fully visible centered 3D renders, on top of the procedural media pipeline and kitchen-notes band.
-- Commit: `3c4710601122ef8e8b1fe2457aa6eef2a99016ba` on `devv`
-- Sealed: 2026-12-07T00:46:30.130Z
+- **Joyful food catalog redesign and static delivery**: Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and 3D renders whose alpha content is centered with equal margins in every tile.
+- Commit: `5ad4a310f541016b414c5df1618c1f28148a322b` on `devv`
+- Sealed: 2026-12-07T01:08:48.660Z

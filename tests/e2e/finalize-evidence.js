@@ -11,12 +11,12 @@ const PACKAGE_DIR = path.join(VERIFICATION_ROOT, 'tasks/task-001-joyful-food-cat
 const TASK_FILE = 'tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md';
 const PACKAGE_ID = 'task-001-joyful-food-catalog';
 
-const PACKAGE_REVISION = 3;
+const PACKAGE_REVISION = 4;
 const TITLE = 'Joyful food catalog redesign and static delivery';
 const SUMMARY =
-  'Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and fully visible centered 3D renders, on top of the procedural media pipeline and kitchen-notes band.';
+  'Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and 3D renders whose alpha content is centered with equal margins in every tile.';
 const REVISION_NOTE =
-  'Revision 3 replaces generic e-commerce cards with a printed-menu ledger, enlarges the render tiles, removes every image overlay, and adds geometry plus hit-testing audits at four viewports.';
+  'Revision 4 regenerates every dish render with centered alpha content and equal margins, rejects any source clipping, verifies the actual PNG content center within 3px at four viewports, and recaptures all 22 evidence screenshots.';
 
 function sha256(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -388,7 +388,7 @@ The package proves three outcomes:
 1. The catalog renders correctly both from HTTP and directly from the filesystem, with no blank page and no missing assets.
 2. Eight deterministic Three.js dish renders are the only dish media, with one SVG fallback and no photographic assets.
 3. The sunny kitchen theme is coherent across desktop, tablet, and mobile, and the bottom section is an editorial kitchen band rather than a generic three-card feature grid.
-4. Product entries keep every 3D render inside its tile, centered within 2px, and unobstructed by overlays at 1440, 1024, 768, and 390 widths.
+4. Product entries keep every 3D render inside its tile, with both the image element and its actual PNG alpha content centered, and unobstructed by overlays at 1440, 1024, 768, and 390 widths.
 
 ## Environment
 
@@ -433,7 +433,7 @@ ${evidenceTable}
 
 ## AI Visual Review
 
-I opened every evidence image after the final capture run. All twenty-two screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with a single SVG fallback. Product entries are now a printed-menu ledger with numbered entries, category-tinted tiles, dotted price leaders, and no overlays on the food. Geometry and hit-testing checks at 1440, 1024, 768, and 390 confirm each render is fully inside its tile, centered within 2px, and the topmost element at the tile center.
+I opened every evidence image after the final capture run. All twenty-two screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with a single SVG fallback. Product entries are now a printed-menu ledger with numbered entries, category-tinted tiles, dotted price leaders, and no overlays on the food. Geometry, alpha-canvas, and hit-testing checks at 1440, 1024, 768, and 390 confirm each render is fully inside its tile, the actual PNG content is centered within 3px, nothing clips at the frame edge, and the image is the topmost element at the tile center.
 
 The mobile modal action bar remains pinned while details scroll, and the duplicate native search clear control remains removed from the earlier revision.
 
@@ -493,7 +493,7 @@ Any change to an evidence image, score, verdict, test result, commit, or environ
   ${evidenceCards(screenshots)}
 
   <h2>AI Visual Review</h2>
-  <p>I opened every evidence image after the final capture run. All twenty-two screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with one SVG fallback. Product entries are now a printed-menu ledger with numbered entries, category-tinted tiles, dotted price leaders, and no overlays on the food. Geometry and hit-testing checks at 1440, 1024, 768, and 390 confirm each render is fully inside its tile, centered within 2px, and the topmost element at the tile center.</p>
+  <p>I opened every evidence image after the final capture run. All twenty-two screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with one SVG fallback. Product entries are now a printed-menu ledger with numbered entries, category-tinted tiles, dotted price leaders, and no overlays on the food. Geometry, alpha-canvas, and hit-testing checks at 1440, 1024, 768, and 390 confirm each render is fully inside its tile, the actual PNG content is centered within 3px, nothing clips at the frame edge, and the image is the topmost element at the tile center.</p>
   <p>The mobile modal action bar remains pinned while details scroll, and the duplicate native search clear control remains removed from the earlier revision.</p>
 
   <h2>Revision History</h2>

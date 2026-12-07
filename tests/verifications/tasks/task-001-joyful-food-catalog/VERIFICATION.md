@@ -2,21 +2,21 @@
 
 > Package: `task-001-joyful-food-catalog`
 > Status: **SEALED 100/100**
-> Revision: 3
-> Sealed: 2026-12-07T00:46:30.130Z
-> Commit: `3c4710601122ef8e8b1fe2457aa6eef2a99016ba` on `devv`
+> Revision: 4
+> Sealed: 2026-12-07T01:08:48.660Z
+> Commit: `5ad4a310f541016b414c5df1618c1f28148a322b` on `devv`
 > Task: [tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md](../../../tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md)
 
 ## Scope and Intent
 
-Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and fully visible centered 3D renders, on top of the procedural media pipeline and kitchen-notes band.
+Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and 3D renders whose alpha content is centered with equal margins in every tile.
 
 The package proves three outcomes:
 
 1. The catalog renders correctly both from HTTP and directly from the filesystem, with no blank page and no missing assets.
 2. Eight deterministic Three.js dish renders are the only dish media, with one SVG fallback and no photographic assets.
 3. The sunny kitchen theme is coherent across desktop, tablet, and mobile, and the bottom section is an editorial kitchen band rather than a generic three-card feature grid.
-4. Product entries keep every 3D render inside its tile, centered within 2px, and unobstructed by overlays at 1440, 1024, 768, and 390 widths.
+4. Product entries keep every 3D render inside its tile, with both the image element and its actual PNG alpha content centered, and unobstructed by overlays at 1440, 1024, 768, and 390 widths.
 
 ## Environment
 
@@ -29,8 +29,8 @@ The package proves three outcomes:
 | Node | v22.22.1 |
 | Container health | healthy |
 | Container user | 101 |
-| Container CPUs | 4.25 |
-| Container memory | 4568 MB |
+| Container CPUs | 4.22 |
+| Container memory | 4308 MB |
 
 ## Automated Verification
 
@@ -40,9 +40,9 @@ The package proves three outcomes:
 | Tests | 9/9 passed |
 | Failed | 0 |
 | Flaky | 0 |
-| Duration | 29091 ms |
+| Duration | 30265 ms |
 | Accessibility | 0 violations across page, modal, and tray |
-| Dish media payload | 160 KB total, 720px 8-bit PNG plus SVG fallback |
+| Dish media payload | 206 KB total, 720px 8-bit PNG plus SVG fallback |
 
 Playwright covers HTTP and file protocol rendering, search, filters, empty state reset, modal focus trap and focus restoration, tray quantity changes, checkout, favorite persistence, responsive overflow, square hero media, and axe audits.
 
@@ -84,7 +84,7 @@ Playwright covers HTTP and file protocol rendering, search, filters, empty state
 
 ## AI Visual Review
 
-I opened every evidence image after the final capture run. All twenty-two screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with a single SVG fallback. Product entries are now a printed-menu ledger with numbered entries, category-tinted tiles, dotted price leaders, and no overlays on the food. Geometry and hit-testing checks at 1440, 1024, 768, and 390 confirm each render is fully inside its tile, centered within 2px, and the topmost element at the tile center.
+I opened every evidence image after the final capture run. All twenty-two screenshots show the intended route, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. The dish media is eight deterministic program-authored 3D renders with a single SVG fallback. Product entries are now a printed-menu ledger with numbered entries, category-tinted tiles, dotted price leaders, and no overlays on the food. Geometry, alpha-canvas, and hit-testing checks at 1440, 1024, 768, and 390 confirm each render is fully inside its tile, the actual PNG content is centered within 3px, nothing clips at the frame edge, and the image is the topmost element at the tile center.
 
 The mobile modal action bar remains pinned while details scroll, and the duplicate native search clear control remains removed from the earlier revision.
 
@@ -95,11 +95,12 @@ The mobile modal action bar remains pinned while details scroll, and the duplica
 | 1 | 2026-12-06T17:12:55.109Z | `2995b22ccbc5b5934dfa42388f416cb0289a545a` | Initial sealed package. 20 evidence states reviewed after the modal action bar and search field fixes. |
 | 2 | 2026-12-06T23:56:06.668Z | `1352463c503841f38853843c9c0923f74ab56a48` | Revision 2 replaces all photography with procedural 3D renders and turns the bottom feature grid into an editorial kitchen band with specific kitchen copy. |
 | 3 | 2026-12-07T00:46:30.130Z | `3c4710601122ef8e8b1fe2457aa6eef2a99016ba` | Revision 3 replaces generic e-commerce cards with a printed-menu ledger, enlarges the render tiles, removes every image overlay, and adds geometry plus hit-testing audits at four viewports. |
+| 4 | 2026-12-07T01:08:48.660Z | `5ad4a310f541016b414c5df1618c1f28148a322b` | Revision 4 regenerates every dish render with centered alpha content and equal margins, rejects any source clipping, verifies the actual PNG content center within 3px at four viewports, and recaptures all 22 evidence screenshots. |
 
 ## Seal
 
 - Algorithm: SHA-256
-- Digest: `0f15754e3e206aa3fe567037da5f9f1d9d474d9132f98316a5bf63713d162094`
+- Digest: `b8b347873ae8f63ec11c3356aeed9e83f60dc3667798e0c9322dbea2751d99b1`
 - Covers: `manifest.json` without the `seal` field
 
 Any change to an evidence image, score, verdict, test result, commit, or environment field invalidates this seal and requires a new revision.
