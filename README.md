@@ -130,7 +130,7 @@ Coverage includes HTTP and `file://` rendering, every routed page, the eight-ren
 
 ## Video Review
 
-The repository includes a single-file review pipeline at `scripts/review/capture-review.js`. It drives every route with Playwright, records a constant-speed cursor tour, synthesizes click and navigation sound effects, then appends a generated review deck covering the folder tree, per-file syntax summaries, and the end-to-end user flow. The final WebM carries a gtkrshnaaa watermark on the left, renders at 1600x900 HD+, and is kept out of Git because of its size.
+The repository includes a single-file review pipeline at `scripts/review/capture-review.js`. It drives every route with Playwright, records a constant-speed cursor tour, synthesizes click and navigation sound effects, then appends a generated review deck covering the folder tree, per-file syntax summaries, and the end-to-end user flow. The final WebM carries a gtkrshnaaa watermark on the left, renders at 1600x900 HD+, and is committed to the repository.
 
 ```bash
 ./scripts/sh/deploy.sh
@@ -139,13 +139,13 @@ npm run review:video
 
 Output:
 
-- `docs/review/crumb-and-co-review.webm` (local render, ignored by Git)
+- `docs/review/crumb-and-co-review.webm`
 - `docs/review/crumb-and-co-review-poster.jpg`
 - `docs/review/chapters.json`
 
 The recording runs at 1920x1080 with a constant-speed custom cursor, chapter panel, progress bar, generated slides, and a gtkrshnaaa watermark. It opens every one of the seventeen routes, including all eight dish pages and all four journal articles. Synthesized click, page transition, dialog, and checkout cues are mixed into the final WebM.
 
-The final encode uses the `jrottenberg/ffmpeg:8-alpine` image inside a dynamically capped container. It renders at 1600x900 HD+ with VP9 CRF 25 and a 96 kbps Opus track, so the result can be large and is intentionally ignored by Git. Run `npm run review:video` whenever you need the file locally. Set `REVIEW_KEEP_TEMP=1` to inspect the generated cover, deck stills, demo stills, soundtrack, and raw recording before the temporary directory is removed.
+The final encode uses the `jrottenberg/ffmpeg:8-alpine` image inside a dynamically capped container. It renders at 1600x900 HD+ with VP9 CRF 25 and a 96 kbps Opus track. The rendered WebM is committed to the repository. Run `npm run review:video` whenever you need to regenerate it. Set `REVIEW_KEEP_TEMP=1` to inspect the generated cover, deck stills, demo stills, soundtrack, and raw recording before the temporary directory is removed.
 
 ## Thumbnail
 

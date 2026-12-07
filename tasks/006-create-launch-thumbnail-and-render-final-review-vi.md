@@ -22,11 +22,11 @@ on this laptop without being tracked by Git.
 - [x] Thumbnail copy and layout stay readable at YouTube card size
 - [x] README documents the thumbnail command and output paths
 - [x] Final HD+ review video is rendered locally and playable
-- [x] Video output remains ignored by Git
+- [x] Video output is committed and pushed to devv and main
 - [x] Working tree is clean and devv plus main are pushed
 
 ## Context / Notes
 - Thumbnail direction: warm cream canvas, Fraunces display type, real browser UI previews
 - Review video: 610.7 seconds, 1600x900 HD+, constant-speed cursor, 52 sound events
-- Local video: docs/review/crumb-and-co-review.webm (22.3MB, ignored by Git)
+- Committed video: docs/review/crumb-and-co-review.webm (22.3MB)
 - Thumbnail renderer: scripts/review/render-thumbnail.js

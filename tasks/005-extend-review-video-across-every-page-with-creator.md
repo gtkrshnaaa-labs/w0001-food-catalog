@@ -23,7 +23,7 @@ use a constant-speed cursor instead of time-based pointer travel.
 - [x] Video includes click, page transition, dialog, and checkout sound effects
 - [x] Video opens home, menu, eight product pages, journal index, four articles, story, and visit
 - [x] Final video duration is at least 10 minutes
-- [x] Final video renders above 720p at 1600x900 HD+ and is ignored by Git
+- [x] Final video renders above 720p at 1600x900 HD+ and is committed to Git
 - [x] Automated tests cover the creator footer and metadata
 - [x] Evidence is re-sealed for the creator credit changes
 - [x] README, chapters, poster, and review deck reflect the final tour
@@ -36,4 +36,4 @@ use a constant-speed cursor instead of time-based pointer travel.
 - Watermark: left side below the review panel, footer credit on the site
 - Audio: synthesized WAV effects mixed and encoded to Opus
 - Cursor: requestAnimationFrame travel at fixed 1000 px/s
-- Video output lives in docs/review and is excluded from Git
+- Video output lives in docs/review and is committed to Git
