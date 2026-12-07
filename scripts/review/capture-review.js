@@ -801,15 +801,15 @@ async function recordDemo(page, chapters) {
   await wait(page, 1200);
   await page.screenshot({ path: path.join(STILLS_DIR, '02-demo-home-sections.jpg'), type: 'jpeg', quality: 85 });
 
-  await setChapter(page, '02', 'Browse the full menu', 'A printed-menu ledger with centered dish renders.', 24, chapters);
   await openDemoPage(page, '/pages/menu.html');
+  await setChapter(page, '02', 'Browse the full menu', 'A printed-menu ledger with centered dish renders.', 22, chapters);
   await smoothScrollTo(page, '#catalog-title', 110);
   await moveTo(page, page.locator('[data-item-id="brioche-berry-pancakes"] .food-card__media'));
   await wait(page, 650);
   await page.mouse.move(760, 560, { steps: 14 });
   await wait(page, 550);
 
-  await setChapter(page, '03', 'Search and filter', 'One query updates the list, the count, and the empty state.', 34, chapters);
+  await setChapter(page, '03', 'Search and filter', 'One query updates the list, the count, and the empty state.', 31, chapters);
   const search = page.locator('[data-menu-search-input]');
   await clickAt(page, search);
   await typeText(page, 'matcha');
@@ -824,7 +824,7 @@ async function recordDemo(page, chapters) {
   await page.screenshot({ path: path.join(STILLS_DIR, '04-demo-filter.jpg'), type: 'jpeg', quality: 85 });
   await clickAt(page, page.locator('[data-category-id="all"]'));
 
-  await setChapter(page, '04', 'A short preview', 'The card dialog previews the plate and links to the full page.', 46, chapters);
+  await setChapter(page, '04', 'A short preview', 'The card dialog previews the plate and links to the full page.', 41, chapters);
   await clickAt(page, page.locator('[data-item-id="truffle-mushroom-ramen"] .food-card__media'));
   await wait(page, 850);
   await page.screenshot({ path: path.join(STILLS_DIR, '05-demo-preview.jpg'), type: 'jpeg', quality: 85 });
@@ -838,7 +838,7 @@ async function recordDemo(page, chapters) {
   await waitForPageReady(page);
   await injectDemoOverlay(page);
   await page.mouse.move(960, 520, { steps: 2 });
-  await setChapter(page, '05', 'The full plate page', 'Composition, allergens, nutrition, taste, sourcing, and related dishes.', 58, chapters);
+  await setChapter(page, '05', 'The full plate page', 'Composition, allergens, nutrition, taste, sourcing, and related dishes.', 52, chapters);
   await page.screenshot({ path: path.join(STILLS_DIR, '06-demo-product.jpg'), type: 'jpeg', quality: 85 });
   await smoothScrollTo(page, '.composition-grid', 140);
   await wait(page, 1100);
@@ -846,8 +846,8 @@ async function recordDemo(page, chapters) {
   await smoothScrollTo(page, '.nutrition-card', 160);
   await wait(page, 900);
 
-  await setChapter(page, '06', 'Notes from the kitchen', 'A journal index, four full articles, and related dishes.', 69, chapters);
   await openDemoPage(page, '/pages/blog/index.html');
+  await setChapter(page, '06', 'Notes from the kitchen', 'A journal index, four full articles, and related dishes.', 62, chapters);
   await wait(page, 800);
   await page.screenshot({ path: path.join(STILLS_DIR, '08-demo-journal.jpg'), type: 'jpeg', quality: 85 });
   await Promise.all([
@@ -857,22 +857,25 @@ async function recordDemo(page, chapters) {
   await waitForPageReady(page);
   await injectDemoOverlay(page);
   await page.mouse.move(960, 520, { steps: 2 });
+  await setChapter(page, '07', 'Inside a journal article', 'Three sections, a pull quote, and related dishes.', 71, chapters);
   await smoothScrollTo(page, '.journal-body', 130);
   await wait(page, 1200);
   await page.screenshot({ path: path.join(STILLS_DIR, '09-demo-article.jpg'), type: 'jpeg', quality: 85 });
 
-  await setChapter(page, '07', 'The story and the counter', 'The kitchen point of view and practical visit details.', 80, chapters);
   await openDemoPage(page, '/pages/story.html');
+  await setChapter(page, '08', 'The kitchen story', 'A point of view, three values, and the room.', 80, chapters);
   await smoothScrollTo(page, '.values-list', 120);
   await wait(page, 900);
   await page.screenshot({ path: path.join(STILLS_DIR, '10-demo-story.jpg'), type: 'jpeg', quality: 85 });
+
   await openDemoPage(page, '/pages/visit.html');
+  await setChapter(page, '09', 'Plan a visit', 'Hours, address, walk-in notes, and the neighborhood map.', 88, chapters);
   await smoothScrollTo(page, '.visit-map', 120);
   await wait(page, 900);
   await page.screenshot({ path: path.join(STILLS_DIR, '11-demo-visit.jpg'), type: 'jpeg', quality: 85 });
 
-  await setChapter(page, '08', 'Build the tray', 'Quantities, totals, clear, and checkout from the menu.', 92, chapters);
   await openDemoPage(page, '/pages/menu.html');
+  await setChapter(page, '10', 'Build the tray', 'Quantities, totals, clear, and checkout from the menu.', 95, chapters);
   await page.locator('[data-item-id="truffle-mushroom-ramen"] [data-add-tray]').click();
   await page.locator('[data-item-id="brioche-berry-pancakes"] [data-add-tray]').click();
   await clickAt(page, page.locator('[data-open-tray]'));
@@ -883,8 +886,8 @@ async function recordDemo(page, chapters) {
   await clickAt(page, page.locator('[data-checkout-tray]'));
   await wait(page, 1200);
 
-  await setChapter(page, '09', 'Close the loop', 'Kitchen hours, visit call to action, and the dark footer.', 99, chapters);
   await openDemoPage(page, '/');
+  await setChapter(page, '11', 'Close the loop', 'Kitchen hours, visit call to action, and the dark footer.', 99, chapters);
   await smoothScrollTo(page, '.home-visit', 80);
   await wait(page, 1000);
   await page.screenshot({ path: path.join(STILLS_DIR, '13-demo-close.jpg'), type: 'jpeg', quality: 85 });
