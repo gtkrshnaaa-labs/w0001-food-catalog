@@ -141,7 +141,9 @@ Output:
 - `docs/review/crumb-and-co-review-poster.jpg`
 - `docs/review/chapters.json`
 
-The recording runs at 1920x1080 with a custom cursor, chapter panel, progress bar, and generated slides. It is a captioned visual review with no external voiceover dependency. Set `REVIEW_KEEP_TEMP=1` to inspect the generated cover, deck stills, and demo stills before the temporary directory is removed.
+The recording runs at 1920x1080 with a constant-speed custom cursor, chapter panel, progress bar, generated slides, and a gtkrshnaaa watermark. It opens every one of the seventeen routes, including all eight dish pages and all four journal articles. Synthesized click, page transition, dialog, and checkout cues are mixed into the final WebM.
+
+The final encode uses the `jrottenberg/ffmpeg:8-alpine` image inside a dynamically capped container. It keeps the file under the GitHub size limit while preserving readable 1080p screencast quality. Set `REVIEW_KEEP_TEMP=1` to inspect the generated cover, deck stills, demo stills, soundtrack, and raw recording before the temporary directory is removed.
 
 ## Verification Evidence
 
