@@ -11,9 +11,9 @@ The app renders directly from `file://` without a build step, and ships with a h
 - **Dish detail modal**: ingredients, prep time, calories, dietary tags, and taste profile meters.
 - **Tasting tray drawer**: increment, decrement, clear, and place a tasting order with `localStorage` persistence.
 - **Favorites**: save dishes locally across reloads.
-- **Joyful design system**: Fraunces display type, DM Sans UI type, butter and tomato accents, category-tinted cards, an editorial kitchen-notes band, and a lively ingredient marquee.
+- **Editorial menu list**: two-column printed-menu layout with numbered entries, category-tinted render tiles, dotted price leaders, plain metadata, and unobstructed food imagery.
 - **Accessibility**: skip link, visible focus rings, focus trap, Escape handling, focus restoration, live regions, and zero WCAG AA or best-practice violations in the automated axe checks.
-- **Performance**: eight 900px 8-bit PNG dish renders, one SVG fallback, intrinsic dimensions, and a total image payload under 220KB.
+- **Performance**: eight 720px 8-bit PNG dish renders, one SVG fallback, intrinsic dimensions, and a total image payload under 180KB.
 
 ## Architecture
 
@@ -124,19 +124,19 @@ npx playwright test
 
 On a machine that already has a matching Chromium cache, the install command is a no-op.
 
-Coverage includes HTTP and `file://` rendering, the eight-render asset set, search and category filters, empty states, modal focus trapping and restoration, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, and axe accessibility audits.
+Coverage includes HTTP and `file://` rendering, the eight-render asset set, search and category filters, empty states, modal focus trapping and restoration, tray quantity changes, checkout, favorite persistence, responsive overflow checks, square hero media, media centering and hit-testing audits at four viewports, and axe accessibility audits.
 
 ## Verification Evidence
 
-The sealed revision 2 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 20 evidence screenshots at 100/100, a 9/9 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
+The sealed revision 3 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 22 evidence screenshots at 100/100, a 9/9 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
 
 The [global verification report](tests/verifications/GLOBAL_VERIFICATION.md) lists only sealed 100/100 packages.
 
 ## Design Notes
 
-The visual direction is a sunlit neighborhood bakery with an editorial backbone: warm cream canvases, butter highlights, tomato CTAs, berry and pistachio accents, Fraunces headlines, hairline rules, and a full-width kitchen-notes band instead of a generic three-card feature grid. Cards inherit a category tint while keeping text contrast at WCAG AA.
+The visual direction is a sunlit neighborhood bakery with an editorial backbone: warm cream canvases, butter highlights, tomato CTAs, berry and pistachio accents, Fraunces headlines, hairline rules, and a full-width kitchen-notes band instead of a generic three-card feature grid. The catalog reads like a printed menu: numbered entries, category-tinted dish tiles, dotted price leaders, plain metadata, hairline separators, and text actions. Nothing overlays the food render, and each image is centered inside its tile at every breakpoint.
 
-The dish media is authored in code. `tools/food-renderer` builds each dish from Three.js primitives, renders it with warm studio lighting and contact shadows, and snapshots the WebGL canvas to a transparent PNG. The PNGs are quantized to a 256-color palette at 900px for a crisp 2x rendering while keeping the whole set near 200KB. A single hand-authored `dish-placeholder.svg` is used only when a render fails to load.
+The dish media is authored in code. `tools/food-renderer` builds each dish from Three.js primitives, renders it with warm studio lighting and contact shadows, and snapshots the WebGL canvas to a transparent PNG. The PNGs are quantized to a 256-color palette at 720px for crisp rendering without excess weight while keeping the whole set under 170KB. A single hand-authored `dish-placeholder.svg` is used only when a render fails to load.
 
 ### Why PNG instead of SVG
 

@@ -248,7 +248,7 @@ test('responsive layouts avoid overflow and keep the hero image square', async (
     });
 
     expect(mediaAudit.complete).toBe(true);
-    expect(mediaAudit.naturalWidth).toBe(900);
+    expect(mediaAudit.naturalWidth).toBe(720);
     expect(mediaAudit.inside).toBe(true);
     expect(mediaAudit.centerOffsetX).toBeLessThan(2);
     expect(mediaAudit.centerOffsetY).toBeLessThan(2);

@@ -4,7 +4,7 @@ import { buildCroissant, buildMochiDonut } from './models/pastry.js';
 import { buildKatsuSando, buildRamen } from './models/savory.js';
 import { buildIcedLatte, buildYuzuLemonade } from './models/drinks.js';
 
-const SIZE = 900;
+const SIZE = 720;
 const registry = new Map([
   ['brioche-berry-pancakes', buildPancakes],
   ['matcha-cream-croissant', buildCroissant],

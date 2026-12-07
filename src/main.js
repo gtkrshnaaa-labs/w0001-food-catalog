@@ -113,6 +113,7 @@
 
     function renderGrid(state) {
       const filtered = store.getFilteredItems();
+      gridRoot.dataset.count = String(filtered.length);
       gridRoot.innerHTML = '';
 
       if (filtered.length === 0) {

@@ -26,8 +26,8 @@
           src="${item.image}"
           alt="${item.name}"
           class="food-card__img"
-          width="900"
-          height="900"
+          width="720"
+          height="720"
           loading="eager"
           decoding="sync"
           data-dish-image

@@ -100,8 +100,8 @@
                     src="${item.image}"
                     alt="${item.name}"
                     class="tray-item__img"
-                    width="900"
-                    height="900"
+                    width="720"
+                    height="720"
                     loading="lazy"
                     decoding="async"
                     data-dish-image

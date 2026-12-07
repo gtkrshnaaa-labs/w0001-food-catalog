@@ -130,8 +130,8 @@
                 src="${item.image}"
                 alt="${item.name}"
                 class="modal-media__img"
-                width="900"
-                height="900"
+                width="720"
+                height="720"
                 decoding="async"
                 data-dish-image
               />

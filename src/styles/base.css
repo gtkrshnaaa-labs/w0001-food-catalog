@@ -166,6 +166,14 @@ p {
   border-bottom: 1px solid var(--border-hairline);
 }
 
+.catalog-grid[data-count='1'] {
+  grid-template-columns: 1fr;
+}
+
+.catalog-grid[data-count='1']::before {
+  display: none;
+}
+
 @media (min-width: 1081px) {
   .catalog-grid:has(.food-card)::before {
     content: '';

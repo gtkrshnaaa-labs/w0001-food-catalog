@@ -2,7 +2,7 @@ from pathlib import Path
 from PIL import Image
 
 FOLDER = Path(__file__).resolve().parent.parent / 'assets/images/food'
-SIZE = (900, 900)
+SIZE = (720, 720)
 COLORS = 256
 
 for path in sorted(FOLDER.glob('*.png')):
