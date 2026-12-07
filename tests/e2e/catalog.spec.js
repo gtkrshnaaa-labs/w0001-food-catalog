@@ -437,6 +437,20 @@ test('responsive layouts avoid overflow and keep dish media centered', async ({ 
   }
 });
 
+test('every page credits gtkrshnaaa in metadata and footer', async ({ page }) => {
+  for (const route of PAGES) {
+    await page.goto(route);
+    await expect(page.locator('meta[name="author"]')).toHaveAttribute('content', 'gtkrshnaaa');
+    await expect(page.locator('meta[name="creator"]')).toHaveAttribute('content', 'gtkrshnaaa');
+    await expect(page.locator('meta[name="publisher"]')).toHaveAttribute('content', 'gtkrshnaaa');
+    await expect(page.locator('link[rel="author"]')).toHaveAttribute(
+      'href',
+      'https://github.com/gtkrshnaaa'
+    );
+    await expect(page.locator('.site-footer__credit')).toContainText('gtkrshnaaa');
+  }
+});
+
 test('every page, the preview modal, and the tray pass axe checks', async ({ browser }) => {
   test.setTimeout(120000);
   const context = await browser.newContext({ bypassCSP: true });

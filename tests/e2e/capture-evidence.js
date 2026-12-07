@@ -249,8 +249,13 @@ const SCREENSHOTS = [
   },
   {
     name: '45-home-footer.jpg',
-    goal: 'The visit band and dark footer render completely with hours, footer navigation, and the back-to-top link.',
+    goal: 'The visit band and dark footer render completely with hours, footer navigation, creator credit, and the back-to-top link.',
     intent: 'Close the site with warmth and clear kitchen details.',
+  },
+  {
+    name: '46-creator-credit.jpg',
+    goal: 'The footer credit names gtkrshnaaa as the creator next to the kitchen hours and navigation.',
+    intent: 'Preserve clear author attribution across the site.',
   },
 ];
 
@@ -399,6 +404,9 @@ async function openPage(browser, url, viewport) {
 
   await scrollToBottom(desktop);
   results.push(await capture(desktop, 45));
+
+  await scrollToElement(desktop, '.site-footer__credit', 720);
+  results.push(await capture(desktop, 46));
 
   await desktop.goto(`${BASE_URL}/pages/menu.html`, { waitUntil: 'load' });
   await waitForCards(desktop, 8);

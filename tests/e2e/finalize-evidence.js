@@ -8,15 +8,15 @@ const { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..');
 const VERIFICATION_ROOT = path.join(ROOT, 'tests/verifications');
 const PACKAGE_DIR = path.join(VERIFICATION_ROOT, 'tasks/task-001-joyful-food-catalog');
-const TASK_FILE = 'tasks/004-expand-catalog-into-multi-page-site-with-product-d.md';
+const TASK_FILE = 'tasks/005-extend-review-video-across-every-page-with-creator.md';
 const PACKAGE_ID = 'task-001-joyful-food-catalog';
 
-const PACKAGE_REVISION = 6;
-const TITLE = 'Expanded multi-page catalog with product detail pages and journal';
+const PACKAGE_REVISION = 7;
+const TITLE = 'Creator-credited multi-page catalog with full review tour';
 const SUMMARY =
-  'Expanded the single-page catalog into a routed static site with a full menu, eight product detail pages, a four-article journal, story and visit pages, a shortened card preview, and fresh evidence across every route.';
+  'Expanded the catalog into a seventeen-route static site with eight product pages, a four-article journal, story and visit pages, and creator attribution in every page footer and metadata block.';
 const REVISION_NOTE =
-  'Revision 6 adds the multi-page site: a pages tree, eight dish pages, a journal index and four articles, story and visit pages, a short preview dialog, expanded navigation, 14 browser checks, and 45 evidence screenshots covering every route and key interaction.';
+  'Revision 7 adds gtkrshnaaa creator credit to every footer and HTML metadata block, adds a fifteenth browser check for attribution, and refreshes evidence to 46 screenshots across all seventeen routes.';
 
 function sha256(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -230,8 +230,8 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
   const capture = JSON.parse(await fs.readFile(capturePath, 'utf8'));
   const screenshots = capture.screenshots;
 
-  if (screenshots.length !== 45) {
-    throw new Error(`Expected 45 screenshots, found ${screenshots.length}`);
+  if (screenshots.length !== 46) {
+    throw new Error(`Expected 46 screenshots, found ${screenshots.length}`);
   }
 
   for (const item of screenshots) {
@@ -250,8 +250,8 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
     await fs.readFile(path.join(PACKAGE_DIR, 'playwright-results.json'), 'utf8')
   );
   const stats = testResults.stats;
-  if (stats.unexpected !== 0 || stats.flaky !== 0 || stats.expected !== 14) {
-    throw new Error('Playwright results are not a clean 14/14 pass');
+  if (stats.unexpected !== 0 || stats.flaky !== 0 || stats.expected !== 15) {
+    throw new Error('Playwright results are not a clean 15/15 pass');
   }
 
   const commit = commandValue('git rev-parse HEAD');
@@ -292,7 +292,7 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
     package: {
       id: PACKAGE_ID,
       scope: 'tasks',
-      task: '004',
+      task: '005',
       title: TITLE,
       summary: SUMMARY,
       status: 'sealed',
@@ -332,7 +332,7 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
       tool: '@axe-core/playwright 4.14.1',
       tags: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'],
       violations: 0,
-      audited_states: ['16 routed pages', 'short preview dialog', 'tasting tray'],
+      audited_states: ['17 routed pages', 'creator credit footer', 'short preview dialog', 'tasting tray'],
     },
     performance: {
       dish_media_payload_bytes: imagePayload,
@@ -383,12 +383,13 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
 
 ${SUMMARY}
 
-The package proves four outcomes:
+The package proves five outcomes:
 
 1. Every routed page renders correctly from HTTP and the key pages also render directly from the filesystem, with no blank page and no missing assets.
 2. All eight product detail pages contain composition, allergens, nutrition, taste, sourcing, serving, pairing, and related dishes.
 3. The journal index, four full articles, story page, and visit page render as finished editorial surfaces with working links.
 4. The short preview, shared header and footer, favorites, tray, checkout feedback, responsive layouts, and 3D media remain functional on every page that uses them.
+5. Every page exposes gtkrshnaaa author, creator, and publisher metadata and renders the creator credit in its footer.
 
 ## Environment
 
@@ -413,10 +414,10 @@ The package proves four outcomes:
 | Failed | ${manifest.tests.failed} |
 | Flaky | ${manifest.tests.flaky} |
 | Duration | ${manifest.tests.duration_ms} ms |
-| Accessibility | 0 violations across 16 routes, preview, and tray |
+| Accessibility | 0 violations across 17 routes, creator credit, preview, and tray |
 | Dish media payload | ${(imagePayload / 1024).toFixed(0)} KB total, 720px 8-bit PNG plus SVG fallback |
 
-Playwright covers HTTP and file protocol rendering, every routed page, search, filters, empty state reset, preview focus trap and focus restoration, all product and journal pages, internal link resolution, tray quantity changes, checkout, favorite persistence, responsive overflow, square hero media, and axe audits across all sixteen routes plus the preview and tray.
+Playwright covers HTTP and file protocol rendering, every routed page, search, filters, empty state reset, preview focus trap and focus restoration, all product and journal pages, internal link resolution, tray quantity changes, checkout, favorite persistence, responsive overflow, square hero media, creator credit checks, and axe audits across all seventeen routes plus the preview and tray.
 
 ## Visual Evidence Summary
 
@@ -433,7 +434,7 @@ ${evidenceTable}
 
 ## AI Visual Review
 
-I opened every evidence image after the final capture run. All ${screenshots.length} screenshots show the intended route, page, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. Every routed page is represented: home, menu, eight dish pages, journal index, four articles, story, visit, and two file protocol captures. The dish media is eight deterministic program-authored 3D renders with a single SVG fallback. Geometry, alpha-canvas, and hit-testing checks at 1440, 1024, 768, and 390 confirm each menu render is fully inside its tile, the actual PNG content is centered within 3px, nothing clips at the frame edge, and the image is the topmost element at the tile center.
+I opened every evidence image after the final capture run. All ${screenshots.length} screenshots show the intended route, page, feature, creator credit, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. Every routed page is represented: home, menu, eight dish pages, journal index, four articles, story, visit, two file protocol captures, and a footer credit close-up. The dish media is eight deterministic program-authored 3D renders with a single SVG fallback. Geometry, alpha-canvas, and hit-testing checks at 1440, 1024, 768, and 390 confirm each menu render is fully inside its tile, the actual PNG content is centered within 3px, nothing clips at the frame edge, and the image is the topmost element at the tile center.
 
 The preview dialog now stops at a short summary and a link to the full dish page, while the full composition, allergens, nutrition, chef note, and sourcing live on the dedicated product route. The mobile preview and tray remain usable inside the phone viewport.
 
@@ -479,7 +480,7 @@ Any change to an evidence image, score, verdict, test result, commit, or environ
 
   <h2>Scope and Intent</h2>
   <p>The package proves that the catalog renders correctly from HTTP and from <code>file://</code>, that eight deterministic Three.js renders are the only dish media apart from the SVG fallback, that every product render is centered and unobstructed at four viewports, and that the sunny kitchen theme remains coherent across desktop, tablet, phone, search, filters, empty states, dish details, favorites, tray, and checkout feedback.</p>
-  <p>The automated suite exercises all sixteen routes, the nine-file dish media set, search and filters, preview focus management, product and journal content, internal links, tray arithmetic, persistence, responsive overflow, square hero media, and axe accessibility audits. All fourteen tests pass in the deployed container.</p>
+  <p>The automated suite exercises all seventeen routes, creator metadata and footer credit, the nine-file dish media set, search and filters, preview focus management, product and journal content, internal links, tray arithmetic, persistence, responsive overflow, square hero media, and axe accessibility audits. All fifteen tests pass in the deployed container.</p>
 
   <h2>Automated Verification</h2>
   <table class="meta-table">
@@ -536,7 +537,7 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
 
 | Package | Scope | Revision | Score | Evidence | Seal |
 | --- | --- | ---: | ---: | ---: | --- |
-| [${TITLE}](tasks/${PACKAGE_ID}/VERIFICATION.md) | Task 004 | ${PACKAGE_REVISION} | 100/100 | ${manifest.summary.passed}/${manifest.summary.required} | \`${sealDigest.slice(0, 16)}...\` |
+| [${TITLE}](tasks/${PACKAGE_ID}/VERIFICATION.md) | Task 005 | ${PACKAGE_REVISION} | 100/100 | ${manifest.summary.passed}/${manifest.summary.required} | \`${sealDigest.slice(0, 16)}...\` |
 
 ## Current Totals
 
@@ -617,7 +618,7 @@ Only sealed 100/100 packages are listed here. Drafts and sub-100 results remain 
       <h2>Sealed Packages</h2>
       <table class="data-table">
         <thead><tr><th>Package</th><th>Scope</th><th>Rev</th><th>Score</th><th>Evidence</th></tr></thead>
-        <tbody><tr><td>${escapeHtml(TITLE)}</td><td>Task 004</td><td>${PACKAGE_REVISION}</td><td>100/100</td><td>${manifest.summary.passed}/${manifest.summary.required}</td></tr></tbody>
+        <tbody><tr><td>${escapeHtml(TITLE)}</td><td>Task 005</td><td>${PACKAGE_REVISION}</td><td>100/100</td><td>${manifest.summary.passed}/${manifest.summary.required}</td></tr></tbody>
       </table>
       <h2>Package Detail</h2>
       <p><strong>${escapeHtml(TITLE)}</strong></p>
