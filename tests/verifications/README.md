@@ -33,8 +33,8 @@ tests/verifications/
 With the container running on `http://127.0.0.1:4310`:
 
 ```bash
+./scripts/sh/runtest.sh
 node tests/e2e/capture-evidence.js
-npx playwright test --reporter=json > tests/verifications/tasks/task-001-joyful-food-catalog/playwright-results.json
 node tests/e2e/finalize-evidence.js
 ```
 
