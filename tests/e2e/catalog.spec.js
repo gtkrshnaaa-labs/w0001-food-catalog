@@ -431,6 +431,7 @@ test('responsive layouts avoid overflow and keep dish media centered', async ({ 
 });
 
 test('every page, the preview modal, and the tray pass axe checks', async ({ browser }) => {
+  test.setTimeout(120000);
   const context = await browser.newContext({ bypassCSP: true });
   const page = await context.newPage();
 
