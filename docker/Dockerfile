@@ -6,6 +6,7 @@ LABEL org.opencontainers.image.description="Static joyful artisan food catalog s
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY --chown=101:101 index.html /usr/share/nginx/html/index.html
+COPY --chown=101:101 pages /usr/share/nginx/html/pages
 COPY --chown=101:101 assets /usr/share/nginx/html/assets
 COPY --chown=101:101 src /usr/share/nginx/html/src
 
