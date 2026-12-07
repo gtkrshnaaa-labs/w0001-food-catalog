@@ -267,6 +267,12 @@
   }
 }
 
+@media (max-width: 760px) {
+  .journal-related .related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 620px) {
   .blog-grid {
     grid-template-columns: 1fr;
