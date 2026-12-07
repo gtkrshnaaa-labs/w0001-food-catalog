@@ -3,20 +3,20 @@
   "package": {
     "id": "task-001-joyful-food-catalog",
     "scope": "tasks",
-    "task": "004",
-    "title": "Expanded multi-page catalog with product detail pages and journal",
-    "summary": "Expanded the single-page catalog into a routed static site with a full menu, eight product detail pages, a four-article journal, story and visit pages, a shortened card preview, and fresh evidence across every route.",
+    "task": "005",
+    "title": "Creator-credited multi-page catalog with full review tour",
+    "summary": "Expanded the catalog into a seventeen-route static site with eight product pages, a four-article journal, story and visit pages, and creator attribution in every page footer and metadata block.",
     "status": "sealed",
-    "revision": 6,
+    "revision": 7,
     "created_at": "2026-12-06T17:12:55.109Z",
-    "sealed_at": "2026-12-07T04:40:09.948Z"
+    "sealed_at": "2026-12-07T06:29:56.386Z"
   },
   "project": {
     "name": "Crumb & Co. Food Catalog",
     "root": "/home/user/labs/w0001-food-catalog",
     "branch": "devv",
-    "commit": "64ecbfd083cafc5d21cf19a428c22457ccc27dff",
-    "task_file": "tasks/004-expand-catalog-into-multi-page-site-with-product-d.md"
+    "commit": "409ed8f8e9a33e70260bd2d442ca1709ba2986fc",
+    "task_file": "tasks/005-extend-review-video-across-every-page-with-creator.md"
   },
   "environment": {
     "delivery": "Dockerized unprivileged nginx",
@@ -26,17 +26,17 @@
     "node_version": "v22.22.1",
     "container_health": "healthy",
     "container_user": "101",
-    "container_cpus": 4.37,
-    "container_memory_mb": 5812
+    "container_cpus": 4.36,
+    "container_memory_mb": 5781
   },
   "tests": {
     "command": "./scripts/sh/runtest.sh",
     "spec": "tests/e2e/catalog.spec.js",
-    "expected": 14,
-    "passed": 14,
+    "expected": 15,
+    "passed": 15,
     "failed": 0,
     "flaky": 0,
-    "duration_ms": 75444,
+    "duration_ms": 82328,
     "results_file": "playwright-results.json"
   },
   "accessibility": {
@@ -50,14 +50,15 @@
     ],
     "violations": 0,
     "audited_states": [
-      "16 routed pages",
+      "17 routed pages",
+      "creator credit footer",
       "short preview dialog",
       "tasting tray"
     ]
   },
   "performance": {
     "dish_media_payload_bytes": 210680,
-    "screenshot_payload_bytes": 7599285,
+    "screenshot_payload_bytes": 7667005,
     "dish_media_format": "720px 8-bit PNG renders + SVG fallback"
   },
   "screenshots": [
@@ -71,9 +72,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 3608,
-      "bytes": 359745,
-      "sha256": "b83296ef8de37a467a179ed1108bcd14bf5b41faeb1e70587292b25ff260245e"
+      "height": 3637,
+      "bytes": 361764,
+      "sha256": "99387b38457e67e76f8bb3e17f1a35483c248407986122229cd15855f7c688de"
     },
     {
       "id": "02",
@@ -85,9 +86,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 390,
-      "height": 6002,
-      "bytes": 271851,
-      "sha256": "55642f21468b273230634bc6e057a2b022b5721b30bd79f12727fed9c8a2b1f1"
+      "height": 6030,
+      "bytes": 273371,
+      "sha256": "cdea873c49045f1de081893a0e5addb70303d39238f25ad31b981b7a282a6e8b"
     },
     {
       "id": "03",
@@ -100,8 +101,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 108029,
-      "sha256": "a26d11af152921131a2484367d8ae587fde86a830e3340a1c7d46a9933164cba"
+      "bytes": 108034,
+      "sha256": "ca8288164ce04b147b14663f3ad216a4f165a213395cb7d8f4e2096d4f9e0622"
     },
     {
       "id": "04",
@@ -114,8 +115,8 @@
       "intent_verdict": "pass",
       "width": 390,
       "height": 844,
-      "bytes": 46651,
-      "sha256": "442980922f54295546587801cce06675c04c8989537c7370f119a60d5ca1eafe"
+      "bytes": 46664,
+      "sha256": "f24bc2ae9c8a808290bb53c0bf2f54402d8d558e0ae5507d7f88ae112658839d"
     },
     {
       "id": "05",
@@ -142,8 +143,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 87383,
-      "sha256": "9e866e925ce71da5775a830e655bc9368a93d5be9cf9f6b2c193ac7b97938686"
+      "bytes": 89403,
+      "sha256": "cbc69bacf00402121fa002603e796ecf29921edab3c49455eeacf8cb278e5165"
     },
     {
       "id": "07",
@@ -155,9 +156,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 1776,
-      "bytes": 220045,
-      "sha256": "84ae25738f59b19241a7ca62d4e58b2f9da25de74d542f53cc3b5f4f924dcd8f"
+      "height": 1805,
+      "bytes": 221663,
+      "sha256": "c9414984a84000aca2afeb690d75208cc4146b6d9e01ec8f140794fb9a72bab0"
     },
     {
       "id": "08",
@@ -169,9 +170,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 390,
-      "height": 3049,
-      "bytes": 151865,
-      "sha256": "cb78b1615bc0dcdae8a85c04b482f08f784eab251565a8063641a6b84f5101bd"
+      "height": 3078,
+      "bytes": 152505,
+      "sha256": "f1bcd88ded418e11d629b6eac4c12e20491d7e5cffbea758986508cd86bfd3dc"
     },
     {
       "id": "09",
@@ -184,8 +185,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 155564,
-      "sha256": "10e5410d9aaee62f62c91939a575b8df86ae94355a1c88103590f7870a9e29b1"
+      "bytes": 155470,
+      "sha256": "8a5e49049b8eee049b6b03454306c9be77af5c26d4512a70c9026f92941b39bf"
     },
     {
       "id": "10",
@@ -198,8 +199,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 90887,
-      "sha256": "b7a5f79afbef02d6be7aae7456c129d78ca751e696754a0e20dad83754bd5ed2"
+      "bytes": 94233,
+      "sha256": "43b879fbaaba2204a25a8fd5c91ee92edf32e69cdbc9151e60f03ee405b9ac3c"
     },
     {
       "id": "11",
@@ -212,8 +213,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 102002,
-      "sha256": "211191dd0f24b0ad29b1e85ff99ce02471a79acfda89d3dcce0ef480d3f51452"
+      "bytes": 105460,
+      "sha256": "b19e7fafbb4b0853f65347fa433db2fdf7a427c0d972f553aab972b822609732"
     },
     {
       "id": "12",
@@ -226,8 +227,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 86620,
-      "sha256": "b0c298b5001413db6a2ded0b95f74fbf5bf35427dd30f119e7748d9f6465d809"
+      "bytes": 89924,
+      "sha256": "e6ac0767a09fadca3d6e33657914ebaa8f0a5eea43bd84c69a24a6094404a98b"
     },
     {
       "id": "13",
@@ -240,8 +241,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 77912,
-      "sha256": "d03de050abd1a530849078879e8bfa8ac6618036c30e843fbc6d0d91f3f1ea69"
+      "bytes": 77925,
+      "sha256": "799cfa721536cc005e025b747604e54a2a17a579f2928fcd2bad3d7ee3b7e47d"
     },
     {
       "id": "14",
@@ -254,8 +255,8 @@
       "intent_verdict": "pass",
       "width": 390,
       "height": 844,
-      "bytes": 38513,
-      "sha256": "0c855c862f4e9f28a8578487b6d0d7a891a7ccd1c5de3149c071bbded1c3fdc9"
+      "bytes": 38541,
+      "sha256": "e3a636d3d711ede2dcf6459e9b40cfb4f83febd49954a8e801e1a13496c8b128"
     },
     {
       "id": "15",
@@ -268,8 +269,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 161883,
-      "sha256": "20587f6179b66b291da0e03954163e5f5c5c9f2ad8164c6f609318262fc7dbc7"
+      "bytes": 161931,
+      "sha256": "40ce8046253c9043180c84e8f5dedce351bdb1ba1ec7454736df35843bb75853"
     },
     {
       "id": "16",
@@ -282,8 +283,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 61931,
-      "sha256": "2cac3beb1e77df722c4bbaa7b156f1d8777e9de124e18f1742613cc7c0f8d76c"
+      "bytes": 61962,
+      "sha256": "74b040e793303106616b2c52e27505d65d6eadf279d8d1e86afc9ba3678919cc"
     },
     {
       "id": "17",
@@ -296,8 +297,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 62868,
-      "sha256": "9616acdfb3800081a7bfd63594207633659b2c701dd4931ab61023f17b917e15"
+      "bytes": 62867,
+      "sha256": "e707ebeebe8e4d414b83468e73111e1cb656f3b517378e71d8ccd3c667d1634e"
     },
     {
       "id": "18",
@@ -324,8 +325,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 156133,
-      "sha256": "0d19b711d0bb9f191e7b0e78a6ef9e2970540687c1bd84dded92b3fa1d191173"
+      "bytes": 156114,
+      "sha256": "087be61c63221198f673d7a3199b74c30cb99a2508fa21c464950b12594cdb14"
     },
     {
       "id": "20",
@@ -337,9 +338,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2762,
-      "bytes": 262270,
-      "sha256": "77aa922e4fc330e6486f9651b4d0b54a3f54ebe6f3aa7d36529ac2653b2c2630"
+      "height": 2791,
+      "bytes": 263319,
+      "sha256": "52a133a2383528e88eb9f5c01f4bcdcc8ee3cc6454fcb750b8289d4b4314b704"
     },
     {
       "id": "21",
@@ -351,9 +352,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2649,
-      "bytes": 235478,
-      "sha256": "7827bd83d874ff1990bee05ea46f152ada4459e48670af42fc6c2f504565bfbb"
+      "height": 2678,
+      "bytes": 236860,
+      "sha256": "100f92e05fee400d8680492fa653e37ed9bf242e7b484ad5b3d8a77176f1d531"
     },
     {
       "id": "22",
@@ -365,9 +366,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2706,
-      "bytes": 249913,
-      "sha256": "852cd24679a81da92ddf436a9767723792158f8e3303581a1cd3c271a5149cbf"
+      "height": 2735,
+      "bytes": 250535,
+      "sha256": "137ad527b684898a937db2bbf049e9c5326816827e7920e2c887f722b03fe6d7"
     },
     {
       "id": "23",
@@ -379,9 +380,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2762,
-      "bytes": 249234,
-      "sha256": "b0d534d1e5431ae3cae40b1e386840c3c4dbd8e48b6e10a0bfc95384fbf5180b"
+      "height": 2791,
+      "bytes": 250187,
+      "sha256": "95b3c75835e6f7e18547e9dbb7b3eba47ee2028b4ccc0a131d4e74edb6ac94db"
     },
     {
       "id": "24",
@@ -393,9 +394,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2628,
-      "bytes": 234596,
-      "sha256": "1f3ca82e45a54f3f3a862b8fac108a8a127a53d71c5694a7d1233282f1c111a9"
+      "height": 2657,
+      "bytes": 235886,
+      "sha256": "b48df78e63a09439d99dd80d8964e61b1647b7ed5fd901935debff8994f52bc5"
     },
     {
       "id": "25",
@@ -407,9 +408,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2649,
-      "bytes": 232821,
-      "sha256": "c9770abcc6e626305e9f766feb6a9ea7395273fe73b8e224459d6299e8382c16"
+      "height": 2678,
+      "bytes": 234341,
+      "sha256": "4a905c0b548e80f0afaf9958c137d7d8aecc5a7a051a6295a0631225a65e382c"
     },
     {
       "id": "26",
@@ -421,9 +422,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2729,
-      "bytes": 241495,
-      "sha256": "8f5e90c1a60c1e9f04d604491d50c64f212b32f1dac1a4c95b4cd65010c611dc"
+      "height": 2758,
+      "bytes": 242560,
+      "sha256": "42f8aa98b3691dd380cca5ddee22dc6a0fe1621da251b70f8205e1fe288ba0cd"
     },
     {
       "id": "27",
@@ -435,9 +436,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2685,
-      "bytes": 233542,
-      "sha256": "f619c11857f76c6d9894b3a2d23ab0919070ef0930f105149bdd3ed0ddae70e9"
+      "height": 2713,
+      "bytes": 234702,
+      "sha256": "abfe37c9ec3d646d0ba14b87a9eac45e92631b2fbf0ee5d612df56cc8233b3cc"
     },
     {
       "id": "28",
@@ -449,9 +450,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 390,
-      "height": 4576,
-      "bytes": 192755,
-      "sha256": "694ca6d648e48a33484e1986aa34858a78dd73905721b830b838e19e28a90da3"
+      "height": 4605,
+      "bytes": 193477,
+      "sha256": "dbc4fee94f5774bfb2c073cb1bebf5b92b2bcce1151ab78491adec0123338284"
     },
     {
       "id": "29",
@@ -463,9 +464,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 1797,
-      "bytes": 168333,
-      "sha256": "ab90199ec63ef8fa4050fade46fb25d9e645d10e06e07354062cfcdb7a53885e"
+      "height": 1826,
+      "bytes": 169466,
+      "sha256": "ac73f639bcb690c088686364ada095c5075a353b79b30756b0fba59315beedb9"
     },
     {
       "id": "30",
@@ -477,9 +478,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 390,
-      "height": 2979,
-      "bytes": 126504,
-      "sha256": "e2bd65b9ff708ed9b81b545f8e04f3ce7172d74ef41cf42e9a6d5cdf78677a38"
+      "height": 3008,
+      "bytes": 127602,
+      "sha256": "ac25f31474fa89edd79d186a52d839e5ec0cbafce8ecf41dd134e61b39a85603"
     },
     {
       "id": "31",
@@ -491,9 +492,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2659,
-      "bytes": 226890,
-      "sha256": "0c316f300821ab64302555982d7cc32952bea06ed4d2fb29383176bc7234aeb0"
+      "height": 2688,
+      "bytes": 227492,
+      "sha256": "5c782ff1307ca7a227dad8347da717dc3ed5aa9b53c835993bd4539e8de56955"
     },
     {
       "id": "32",
@@ -505,9 +506,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2659,
-      "bytes": 220771,
-      "sha256": "4cfdac372b648845cbabcee823da0f66de7c432e97ea3af2b98b7834f53d2490"
+      "height": 2688,
+      "bytes": 221337,
+      "sha256": "262198ecf684d6ebafceba83ba6278d4437eb6c3d4137df443c3281610fb60fc"
     },
     {
       "id": "33",
@@ -519,9 +520,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2632,
-      "bytes": 216606,
-      "sha256": "d5f0357a62f414cf58bdeec89229b28d2f404046ba4005b73f259fc1a212ae69"
+      "height": 2661,
+      "bytes": 218687,
+      "sha256": "6571717f0f7522a84272ff4b5d836f13f516d3594691d47578a1d82b97729be3"
     },
     {
       "id": "34",
@@ -533,9 +534,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2659,
-      "bytes": 231008,
-      "sha256": "1209a2ef1763be3f6e6679c639f9c94985f8b93f2bc4230e14ff6c56345f284a"
+      "height": 2688,
+      "bytes": 231548,
+      "sha256": "22e0b2bd390f05376c7678750f855c867e1244078adff8df05323b3376547317"
     },
     {
       "id": "35",
@@ -547,9 +548,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 390,
-      "height": 3277,
-      "bytes": 169288,
-      "sha256": "0bdf3412921d73158dc476d957bc4aa3e312d06cc4d0018b6a9e2d7cd746f1d6"
+      "height": 3305,
+      "bytes": 170323,
+      "sha256": "e699faa6c5de1ca60267a487df47ff9e6ced2c96a3a5e65173aa60b9d708e139"
     },
     {
       "id": "36",
@@ -561,9 +562,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 2216,
-      "bytes": 241200,
-      "sha256": "c2e58b84cf0cf718450c95d785570e26b5ac09e8c21fa07cce4253175dede8eb"
+      "height": 2245,
+      "bytes": 243291,
+      "sha256": "b71aa49adabc6880dd24bd3c4aa9e42d66bdba360e6740f02a5d8c301734e74b"
     },
     {
       "id": "37",
@@ -575,9 +576,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 390,
-      "height": 3497,
-      "bytes": 182360,
-      "sha256": "2c065e89bf1f15d9f2fa2e09b8e3d14789fc25d0b6ad93abc6e86c68e13d763d"
+      "height": 3526,
+      "bytes": 182992,
+      "sha256": "73cdebd149b8bc90dd510dec330c899569adbe89235694256000cacbbc11bdf9"
     },
     {
       "id": "38",
@@ -589,9 +590,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
-      "height": 1866,
-      "bytes": 160040,
-      "sha256": "da03b6048de60c3614a037fc04fc8da8fe6ee2e32142b3d8887eaf737a716a17"
+      "height": 1895,
+      "bytes": 161112,
+      "sha256": "ddb9d0370ba69370aa201ee8f269bfb345e54a7e4289fa7aef444cdbe1e15b0a"
     },
     {
       "id": "39",
@@ -603,9 +604,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 390,
-      "height": 2441,
-      "bytes": 103406,
-      "sha256": "21b91e714ac6c954490217c6aeb9350621520f0467eec62db9ddba0274ad348b"
+      "height": 2470,
+      "bytes": 103985,
+      "sha256": "c957b7f5d0486e9246a6c41a2cdd3d1928ebd66bde346a2e9cae992e2dbb7aef"
     },
     {
       "id": "40",
@@ -617,9 +618,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1440,
-      "height": 3608,
-      "bytes": 345456,
-      "sha256": "ee4f325fe8946cfd939b13066ea892ccabc987b274d103d6fec0750b1e5c143e"
+      "height": 3637,
+      "bytes": 347396,
+      "sha256": "e9715e6e26f22775a4d3a6587506bc603059012485e84344e3ff17ad54de4fa1"
     },
     {
       "id": "41",
@@ -631,9 +632,9 @@
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1440,
-      "height": 2762,
-      "bytes": 250555,
-      "sha256": "67737780251e18716ddb68b05fd380ba47f36db2effd9f7b4323ebc531cfc953"
+      "height": 2791,
+      "bytes": 251340,
+      "sha256": "ff68f034caf3fbed802cfdb589ba9fc7394427a7fb4ae7c0a66ea5d8ff737f47"
     },
     {
       "id": "42",
@@ -646,8 +647,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 166116,
-      "sha256": "dadf6a822300e822ef3f12d902a2e8b0a7a575e29b5d5fa1b07574d822d84c39"
+      "bytes": 166185,
+      "sha256": "201371492ec02aba75536757e737293b381aef44d5cf53fbe96d061f2e8ed173"
     },
     {
       "id": "43",
@@ -660,8 +661,8 @@
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 170815,
-      "sha256": "81b5ad10133599932f6bf6c458467c5757a0ca20cbcf75618a65338961012da0"
+      "bytes": 170858,
+      "sha256": "e70cdeb4fbbb2de28d01d25d32127b3f36ff538e9b6f6c74777d65a1800f71bc"
     },
     {
       "id": "44",
@@ -674,28 +675,42 @@
       "intent_verdict": "pass",
       "width": 390,
       "height": 844,
-      "bytes": 45786,
-      "sha256": "814280005a85c6ee40414104dab663cabe24620219352b1a9ccf542aabbcf9f5"
+      "bytes": 45788,
+      "sha256": "096d939c33914ab20a157df26e6fed7d7e138541145f3262566116fc4fd856dd"
     },
     {
       "id": "45",
       "file": "screenshots/45-home-footer.jpg",
       "state": "home footer",
-      "goal": "The visit band and dark footer render completely with hours, footer navigation, and the back-to-top link.",
+      "goal": "The visit band and dark footer render completely with hours, footer navigation, creator credit, and the back-to-top link.",
       "intent": "Close the site with warmth and clear kitchen details.",
       "score": 100,
       "goal_verdict": "pass",
       "intent_verdict": "pass",
       "width": 1920,
       "height": 1080,
-      "bytes": 87383,
-      "sha256": "9e866e925ce71da5775a830e655bc9368a93d5be9cf9f6b2c193ac7b97938686"
+      "bytes": 89403,
+      "sha256": "cbc69bacf00402121fa002603e796ecf29921edab3c49455eeacf8cb278e5165"
+    },
+    {
+      "id": "46",
+      "file": "screenshots/46-creator-credit.jpg",
+      "state": "creator credit",
+      "goal": "The footer credit names gtkrshnaaa as the creator next to the kitchen hours and navigation.",
+      "intent": "Preserve clear author attribution across the site.",
+      "score": 100,
+      "goal_verdict": "pass",
+      "intent_verdict": "pass",
+      "width": 1920,
+      "height": 302,
+      "bytes": 23720,
+      "sha256": "8a6a7b74a59163163fdf60cc8ec780417e34bfad2b0ed546f2e4f17c1842234c"
     }
   ],
   "summary": {
-    "total": 45,
-    "required": 45,
-    "passed": 45,
+    "total": 46,
+    "required": 46,
+    "passed": 46,
     "minimum_score": 100,
     "average_score": 100,
     "goal_failures": 0,
@@ -737,11 +752,17 @@
       "date": "2026-12-07T04:40:09.948Z",
       "commit": "64ecbfd083cafc5d21cf19a428c22457ccc27dff",
       "summary": "Revision 6 adds the multi-page site: a pages tree, eight dish pages, a journal index and four articles, story and visit pages, a short preview dialog, expanded navigation, 14 browser checks, and 45 evidence screenshots covering every route and key interaction."
+    },
+    {
+      "revision": 7,
+      "date": "2026-12-07T06:29:56.386Z",
+      "commit": "409ed8f8e9a33e70260bd2d442ca1709ba2986fc",
+      "summary": "Revision 7 adds gtkrshnaaa creator credit to every footer and HTML metadata block, adds a fifteenth browser check for attribution, and refreshes evidence to 46 screenshots across all seventeen routes."
     }
   ],
   "seal": {
     "algorithm": "sha256",
-    "digest": "71b07d9231ddb78456b2a6bdb255385fe1db7eca7523d8ced80e77fa083f73c2",
+    "digest": "b08783e0e70b1978e7f300d05180d9584f2aa86fd558d7c451804f643933bf26",
     "covers": "manifest.json without the seal field",
     "canonicalization": "JSON.stringify(manifest without seal)"
   }

@@ -1,22 +1,23 @@
-# Verification - Expanded multi-page catalog with product detail pages and journal
+# Verification - Creator-credited multi-page catalog with full review tour
 
 > Package: `task-001-joyful-food-catalog`
 > Status: **SEALED 100/100**
-> Revision: 6
-> Sealed: 2026-12-07T04:40:09.948Z
-> Commit: `64ecbfd083cafc5d21cf19a428c22457ccc27dff` on `devv`
-> Task: [tasks/004-expand-catalog-into-multi-page-site-with-product-d.md](../../../tasks/004-expand-catalog-into-multi-page-site-with-product-d.md)
+> Revision: 7
+> Sealed: 2026-12-07T06:29:56.386Z
+> Commit: `409ed8f8e9a33e70260bd2d442ca1709ba2986fc` on `devv`
+> Task: [tasks/005-extend-review-video-across-every-page-with-creator.md](../../../tasks/005-extend-review-video-across-every-page-with-creator.md)
 
 ## Scope and Intent
 
-Expanded the single-page catalog into a routed static site with a full menu, eight product detail pages, a four-article journal, story and visit pages, a shortened card preview, and fresh evidence across every route.
+Expanded the catalog into a seventeen-route static site with eight product pages, a four-article journal, story and visit pages, and creator attribution in every page footer and metadata block.
 
-The package proves four outcomes:
+The package proves five outcomes:
 
 1. Every routed page renders correctly from HTTP and the key pages also render directly from the filesystem, with no blank page and no missing assets.
 2. All eight product detail pages contain composition, allergens, nutrition, taste, sourcing, serving, pairing, and related dishes.
 3. The journal index, four full articles, story page, and visit page render as finished editorial surfaces with working links.
 4. The short preview, shared header and footer, favorites, tray, checkout feedback, responsive layouts, and 3D media remain functional on every page that uses them.
+5. Every page exposes gtkrshnaaa author, creator, and publisher metadata and renders the creator credit in its footer.
 
 ## Environment
 
@@ -29,29 +30,29 @@ The package proves four outcomes:
 | Node | v22.22.1 |
 | Container health | healthy |
 | Container user | 101 |
-| Container CPUs | 4.37 |
-| Container memory | 5812 MB |
+| Container CPUs | 4.36 |
+| Container memory | 5781 MB |
 
 ## Automated Verification
 
 | Suite | Result |
 | --- | --- |
 | Command | `./scripts/sh/runtest.sh` |
-| Tests | 14/14 passed |
+| Tests | 15/15 passed |
 | Failed | 0 |
 | Flaky | 0 |
-| Duration | 75444 ms |
-| Accessibility | 0 violations across 16 routes, preview, and tray |
+| Duration | 82328 ms |
+| Accessibility | 0 violations across 17 routes, creator credit, preview, and tray |
 | Dish media payload | 206 KB total, 720px 8-bit PNG plus SVG fallback |
 
-Playwright covers HTTP and file protocol rendering, every routed page, search, filters, empty state reset, preview focus trap and focus restoration, all product and journal pages, internal link resolution, tray quantity changes, checkout, favorite persistence, responsive overflow, square hero media, and axe audits across all sixteen routes plus the preview and tray.
+Playwright covers HTTP and file protocol rendering, every routed page, search, filters, empty state reset, preview focus trap and focus restoration, all product and journal pages, internal link resolution, tray quantity changes, checkout, favorite persistence, responsive overflow, square hero media, creator credit checks, and axe audits across all seventeen routes plus the preview and tray.
 
 ## Visual Evidence Summary
 
 | Metric | Value |
 | --- | ---: |
-| Screenshots required | 45 |
-| Screenshots passed | 45 |
+| Screenshots required | 46 |
+| Screenshots passed | 46 |
 | Minimum score | 100/100 |
 | Average score | 100/100 |
 | Goal verdict failures | 0 |
@@ -104,10 +105,11 @@ Playwright covers HTTP and file protocol rendering, every routed page, search, f
 | 43 | [screenshots/43-menu-media-desktop.jpg](screenshots/43-menu-media-desktop.jpg) | menu media desktop | 100/100 | pass | pass |
 | 44 | [screenshots/44-menu-media-mobile.jpg](screenshots/44-menu-media-mobile.jpg) | menu media mobile | 100/100 | pass | pass |
 | 45 | [screenshots/45-home-footer.jpg](screenshots/45-home-footer.jpg) | home footer | 100/100 | pass | pass |
+| 46 | [screenshots/46-creator-credit.jpg](screenshots/46-creator-credit.jpg) | creator credit | 100/100 | pass | pass |
 
 ## AI Visual Review
 
-I opened every evidence image after the final capture run. All 45 screenshots show the intended route, page, feature, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. Every routed page is represented: home, menu, eight dish pages, journal index, four articles, story, visit, and two file protocol captures. The dish media is eight deterministic program-authored 3D renders with a single SVG fallback. Geometry, alpha-canvas, and hit-testing checks at 1440, 1024, 768, and 390 confirm each menu render is fully inside its tile, the actual PNG content is centered within 3px, nothing clips at the frame edge, and the image is the topmost element at the tile center.
+I opened every evidence image after the final capture run. All 46 screenshots show the intended route, page, feature, creator credit, and state with no blank assets, stale toasts, clipped controls, or horizontal overflow. Every routed page is represented: home, menu, eight dish pages, journal index, four articles, story, visit, two file protocol captures, and a footer credit close-up. The dish media is eight deterministic program-authored 3D renders with a single SVG fallback. Geometry, alpha-canvas, and hit-testing checks at 1440, 1024, 768, and 390 confirm each menu render is fully inside its tile, the actual PNG content is centered within 3px, nothing clips at the frame edge, and the image is the topmost element at the tile center.
 
 The preview dialog now stops at a short summary and a link to the full dish page, while the full composition, allergens, nutrition, chef note, and sourcing live on the dedicated product route. The mobile preview and tray remain usable inside the phone viewport.
 
@@ -121,11 +123,12 @@ The preview dialog now stops at a short summary and a link to the full dish page
 | 4 | 2026-12-07T01:08:48.660Z | `5ad4a310f541016b414c5df1618c1f28148a322b` | Revision 4 regenerates every dish render with centered alpha content and equal margins, rejects any source clipping, verifies the actual PNG content center within 3px at four viewports, and recaptures all 22 evidence screenshots. |
 | 5 | 2026-12-07T03:12:40.571Z | `3589cc26b29154f748a489da186431c76f70e404` | Revision 5 reorganizes the repository tree without changing the rendered UI. UI screenshots and media remain unchanged; the test command now runs through scripts/sh/runtest.sh and generated reports live under tests. |
 | 6 | 2026-12-07T04:40:09.948Z | `64ecbfd083cafc5d21cf19a428c22457ccc27dff` | Revision 6 adds the multi-page site: a pages tree, eight dish pages, a journal index and four articles, story and visit pages, a short preview dialog, expanded navigation, 14 browser checks, and 45 evidence screenshots covering every route and key interaction. |
+| 7 | 2026-12-07T06:29:56.386Z | `409ed8f8e9a33e70260bd2d442ca1709ba2986fc` | Revision 7 adds gtkrshnaaa creator credit to every footer and HTML metadata block, adds a fifteenth browser check for attribution, and refreshes evidence to 46 screenshots across all seventeen routes. |
 
 ## Seal
 
 - Algorithm: SHA-256
-- Digest: `71b07d9231ddb78456b2a6bdb255385fe1db7eca7523d8ced80e77fa083f73c2`
+- Digest: `b08783e0e70b1978e7f300d05180d9584f2aa86fd558d7c451804f643933bf26`
 - Covers: `manifest.json` without the `seal` field
 
 Any change to an evidence image, score, verdict, test result, commit, or environment field invalidates this seal and requires a new revision.

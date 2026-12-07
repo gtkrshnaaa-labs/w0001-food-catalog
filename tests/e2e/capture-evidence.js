@@ -345,11 +345,12 @@ async function capture(page, index, options = {}) {
   const meta = SCREENSHOTS[index - 1];
   const filePath = path.join(SHOTS_DIR, meta.name);
   await settle(page);
-  await page.screenshot({
+  const target = options.locator ?? page;
+  await target.screenshot({
     path: filePath,
     type: 'jpeg',
     quality: 80,
-    fullPage: Boolean(options.fullPage),
+    ...(options.locator ? {} : { fullPage: Boolean(options.fullPage) }),
     animations: 'disabled',
     caret: 'hide',
   });
@@ -405,8 +406,7 @@ async function openPage(browser, url, viewport) {
   await scrollToBottom(desktop);
   results.push(await capture(desktop, 45));
 
-  await scrollToElement(desktop, '.site-footer__credit', 720);
-  results.push(await capture(desktop, 46));
+  results.push(await capture(desktop, 46, { locator: desktop.locator('#site-footer') }));
 
   await desktop.goto(`${BASE_URL}/pages/menu.html`, { waitUntil: 'load' });
   await waitForCards(desktop, 8);
