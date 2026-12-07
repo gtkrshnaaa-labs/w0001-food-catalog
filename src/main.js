@@ -136,18 +136,19 @@
       }
 
       const fragment = document.createDocumentFragment();
-      for (const item of filtered) {
+      filtered.forEach((item, index) => {
         const card = createFoodCard(
           item,
           {
             isFavorite: state.favorites.has(item.id),
             trayQty: state.tray[item.id] || 0,
+            position: index + 1,
           },
           store,
           notify
         );
         fragment.appendChild(card);
-      }
+      });
       gridRoot.appendChild(fragment);
     }
 

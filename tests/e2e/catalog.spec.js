@@ -221,6 +221,38 @@ test('responsive layouts avoid overflow and keep the hero image square', async (
 
     const imageBox = await page.locator('.hero__showcase-img').boundingBox();
     expect(Math.abs(imageBox.width - imageBox.height)).toBeLessThan(3);
+
+    await page.locator('.food-card').first().scrollIntoViewIfNeeded();
+    const mediaAudit = await page.evaluate(() => {
+      const card = document.querySelector('.food-card');
+      const media = card.querySelector('.food-card__media');
+      const image = card.querySelector('.food-card__img');
+      const mediaRect = media.getBoundingClientRect();
+      const imageRect = image.getBoundingClientRect();
+      const centerX = mediaRect.left + mediaRect.width / 2;
+      const centerY = mediaRect.top + mediaRect.height / 2;
+      const hit = document.elementFromPoint(centerX, centerY);
+
+      return {
+        complete: image.complete,
+        naturalWidth: image.naturalWidth,
+        inside:
+          imageRect.left >= mediaRect.left - 1 &&
+          imageRect.top >= mediaRect.top - 1 &&
+          imageRect.right <= mediaRect.right + 1 &&
+          imageRect.bottom <= mediaRect.bottom + 1,
+        centerOffsetX: Math.abs(imageRect.left + imageRect.width / 2 - centerX),
+        centerOffsetY: Math.abs(imageRect.top + imageRect.height / 2 - centerY),
+        unobstructed: hit === image,
+      };
+    });
+
+    expect(mediaAudit.complete).toBe(true);
+    expect(mediaAudit.naturalWidth).toBe(900);
+    expect(mediaAudit.inside).toBe(true);
+    expect(mediaAudit.centerOffsetX).toBeLessThan(2);
+    expect(mediaAudit.centerOffsetY).toBeLessThan(2);
+    expect(mediaAudit.unobstructed).toBe(true);
   }
 });
 

@@ -8,19 +8,13 @@
   `;
 
   const PLUS_ICON = `
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <line x1="12" y1="5" x2="12" y2="19"></line>
       <line x1="5" y1="12" x2="19" y2="12"></line>
     </svg>
   `;
 
-  const CHECK_ICON = `
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-  `;
-
-  function createFoodCard(item, { isFavorite, trayQty }, store, onNotify) {
+  function createFoodCard(item, { isFavorite, trayQty, position }, store, onNotify) {
     const card = document.createElement('article');
     card.className = 'food-card';
     card.dataset.itemId = item.id;
@@ -34,55 +28,54 @@
           class="food-card__img"
           width="900"
           height="900"
-          decoding="async"
+          loading="eager"
+          decoding="sync"
           data-dish-image
         />
-        <span class="food-card__badge">
-          <span class="food-card__badge-dot" aria-hidden="true"></span>
-          ${item.badge}
-        </span>
-        <button
-          type="button"
-          class="food-card__fav ${isFavorite ? 'is-favorite' : ''}"
-          data-toggle-fav
-          aria-label="${isFavorite ? 'Remove from favorites' : 'Save to favorites'}"
-          aria-pressed="${isFavorite}"
-        >
-          ${HEART_ICON}
-        </button>
-        ${
-          trayQty > 0
-            ? `<span class="food-card__tray-flag">${CHECK_ICON} In tray: ${trayQty}</span>`
-            : ''
-        }
       </div>
 
       <div class="food-card__body">
-        <div class="food-card__top" data-open-detail>
-          <div class="food-card__heading">
-            <span class="food-card__kicker">${item.category}</span>
-            <h3 class="food-card__title">${item.name}</h3>
-          </div>
+        <div class="food-card__eyebrow">
+          <p class="food-card__flag">
+            <span class="food-card__index" aria-hidden="true">${String(position).padStart(2, '0')}</span>
+            <span class="food-card__badge-text">${item.badge}</span>
+            <span class="food-card__category">${item.category}</span>
+          </p>
+          <button
+            type="button"
+            class="food-card__fav ${isFavorite ? 'is-favorite' : ''}"
+            data-toggle-fav
+            aria-label="${isFavorite ? 'Remove from favorites' : 'Save to favorites'}"
+            aria-pressed="${isFavorite}"
+          >
+            ${HEART_ICON}
+          </button>
+        </div>
+
+        <div class="food-card__title-row" data-open-detail>
+          <h3 class="food-card__title">${item.name}</h3>
+          <span class="food-card__leader" aria-hidden="true"></span>
           <span class="food-card__price">$${item.price.toFixed(2)}</span>
         </div>
-        <p class="food-card__desc" data-open-detail>${item.description}</p>
 
-        <div class="food-card__tags">
-          ${item.dietary.map((tag) => `<span class="diet-tag">${tag}</span>`).join('')}
-          <span class="meta-chip">${item.prepTime}</span>
-        </div>
+        <p class="food-card__desc" data-open-detail>${item.description}</p>
+        <p class="food-card__meta-line">${item.prepTime} &middot; ${item.dietary.join(' &middot; ')}</p>
 
         <div class="food-card__footer">
           <button
             type="button"
-            class="btn btn--soft btn--sm"
+            class="food-card__details"
             data-open-detail
             data-details
             aria-label="View details for ${item.name}"
           >
             Details
           </button>
-          <button type="button" class="btn btn--primary btn--sm" data-add-tray>
+          <button
+            type="button"
+            class="btn btn--line btn--sm ${trayQty > 0 ? 'is-in-tray' : ''}"
+            data-add-tray
+          >
             ${PLUS_ICON}
             <span>${trayQty > 0 ? `In tray (${trayQty})` : 'Add to tray'}</span>
             <span class="sr-only"> ${item.name}</span>
@@ -92,14 +85,10 @@
     `;
 
     card.querySelectorAll('[data-open-detail]').forEach((element) => {
-      element.addEventListener('click', (event) => {
-        if (event.target.closest('[data-toggle-fav]')) return;
-        store.openModal(item.id);
-      });
+      element.addEventListener('click', () => store.openModal(item.id));
     });
 
-    card.querySelector('[data-toggle-fav]').addEventListener('click', (event) => {
-      event.stopPropagation();
+    card.querySelector('[data-toggle-fav]').addEventListener('click', () => {
       store.toggleFavorite(item.id);
       onNotify?.(isFavorite ? `Removed ${item.name} from favorites` : `Saved ${item.name} to favorites`);
     });
