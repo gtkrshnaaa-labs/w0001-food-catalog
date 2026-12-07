@@ -5,9 +5,9 @@
   "description": "Joyful artisan food catalog with search, filters, favorites, and a tasting tray.",
   "scripts": {
     "serve": "python3 -m http.server 4310 --bind 127.0.0.1",
-    "render:food": "node tools/render-food.js && python3 tools/optimize-food.py",
+    "render:food": "node scripts/tools/render-food.js && python3 scripts/tools/optimize-food.py",
     "review:video": "node scripts/review/capture-review.js",
-    "test": "playwright test",
+    "test": "playwright test --config tests/playwright.config.js",
     "test:headed": "playwright test --headed"
   },
   "devDependencies": {

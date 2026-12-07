@@ -94,35 +94,35 @@ const FILE_GROUPS = [
     title: '3D pipeline',
     lede: 'Three.js lives in development tooling only. The runtime receives finished PNG files.',
     files: [
-      fileInfo('tools/food-renderer/index.html', 'WebGL renderer page', 'Import map to local three.js, transparent canvas host'),
-      fileInfo('tools/food-renderer/materials.js', 'Shared Three.js materials and parts', 'Standard and glass materials, plates, coasters, rounded primitives'),
-      fileInfo('tools/food-renderer/renderer.js', 'Scene, lights, camera, render API', 'Alpha WebGL, shadows, frame fit, toDataURL'),
-      fileInfo('tools/render-food.js', 'Headless render runner', 'Static server, Chromium WebGL, PNG capture for eight dishes'),
-      fileInfo('tools/optimize-food.py', 'Alpha crop and palette step', 'Pillow crop, 600px content box, 720 canvas, 256 colors'),
+      fileInfo('scripts/tools/food-renderer/index.html', 'WebGL renderer page', 'Import map to local three.js, transparent canvas host'),
+      fileInfo('scripts/tools/food-renderer/materials.js', 'Shared Three.js materials and parts', 'Standard and glass materials, plates, coasters, rounded primitives'),
+      fileInfo('scripts/tools/food-renderer/renderer.js', 'Scene, lights, camera, render API', 'Alpha WebGL, shadows, frame fit, toDataURL'),
+      fileInfo('scripts/tools/render-food.js', 'Headless render runner', 'Static server, Chromium WebGL, PNG capture for eight dishes'),
+      fileInfo('scripts/tools/optimize-food.py', 'Alpha crop and palette step', 'Pillow crop, 600px content box, 720 canvas, 256 colors'),
     ],
   },
   {
     title: '3D dish models',
     lede: 'Four model modules describe the eight dishes using only primitives, curves, and procedural materials.',
     files: [
-      fileInfo('tools/food-renderer/models/breakfast.js', 'Pancake and toast models', 'Cylinder stack, syrup torus, egg, avocado slices, primitives'),
-      fileInfo('tools/food-renderer/models/pastry.js', 'Croissant and mochi donut models', 'Torus arc, baked ridges, icing ring, sprinkles'),
-      fileInfo('tools/food-renderer/models/savory.js', 'Sando and ramen models', 'Layered boxes, lathe bowl, tube noodles, nori, mushrooms'),
-      fileInfo('tools/food-renderer/models/drinks.js', 'Latte and lemonade models', 'Physical glass, liquid, ice, straws, citrus wheel, mint'),
+      fileInfo('scripts/tools/food-renderer/models/breakfast.js', 'Pancake and toast models', 'Cylinder stack, syrup torus, egg, avocado slices, primitives'),
+      fileInfo('scripts/tools/food-renderer/models/pastry.js', 'Croissant and mochi donut models', 'Torus arc, baked ridges, icing ring, sprinkles'),
+      fileInfo('scripts/tools/food-renderer/models/savory.js', 'Sando and ramen models', 'Layered boxes, lathe bowl, tube noodles, nori, mushrooms'),
+      fileInfo('scripts/tools/food-renderer/models/drinks.js', 'Latte and lemonade models', 'Physical glass, liquid, ice, straws, citrus wheel, mint'),
     ],
   },
   {
     title: 'Tests and evidence',
     lede: 'The browser suite proves rendering, interaction, media placement, accessibility, and sealed visual proof.',
     files: [
-      fileInfo('playwright.config.js', 'Playwright runner configuration', 'baseURL, webServer, Chromium project, traces on failure'),
+      fileInfo('tests/playwright.config.js', 'Playwright runner configuration', 'baseURL, webServer, Chromium project, traces on failure'),
       fileInfo('tests/e2e/catalog.spec.js', 'Browser and accessibility suite', '9 specs: render, filters, focus, tray, media alpha audit, axe'),
       fileInfo('tests/e2e/capture-evidence.js', 'Evidence capture', '22 states, decode guards, JPEG Q80, SHA-256'),
       fileInfo('tests/e2e/finalize-evidence.js', 'Evidence sealer', 'Hash checks, manifest, seal, PDF, global report'),
       {
         path: 'tests/verifications/',
         role: 'Sealed proof package',
-        syntax: 'Revision 4, 22 screenshots at 100/100, manifest, seal, PDF',
+        syntax: 'Revision 5, 22 screenshots at 100/100, manifest, seal, PDF',
         meta: 'sealed',
       },
     ],
@@ -131,20 +131,20 @@ const FILE_GROUPS = [
     title: 'Delivery and orchestration',
     lede: 'The runtime is a static nginx container with explicit host budgeting and health checks.',
     files: [
-      fileInfo('Dockerfile', 'Unprivileged nginx image', 'Static copy, USER 101, image healthcheck'),
-      fileInfo('docker-compose.yml', 'Capped runtime container', 'CPU and memory limits, no-new-privileges, PID cap'),
-      fileInfo('nginx.conf', 'Static delivery and security headers', 'CSP, gzip, cache policy, /healthz'),
-      fileInfo('deploy.sh', 'Budgeted deploy workflow', 'Host budget, compose build and up, health polling'),
-      fileInfo('redeploy.sh', 'Safe update workflow', 'Dirty-tree guard, ff-only pull, exec deploy'),
-      fileInfo('runtest.sh', 'Frozen test entry', 'npm ci --ignore-scripts, health check, Playwright'),
+      fileInfo('docker/Dockerfile', 'Unprivileged nginx image', 'Static copy, USER 101, image healthcheck'),
+      fileInfo('docker/docker-compose.yml', 'Capped runtime container', 'CPU and memory limits, no-new-privileges, PID cap'),
+      fileInfo('docker/nginx.conf', 'Static delivery and security headers', 'CSP, gzip, cache policy, /healthz'),
+      fileInfo('scripts/sh/deploy.sh', 'Budgeted deploy workflow', 'Host budget, compose build and up, health polling'),
+      fileInfo('scripts/sh/redeploy.sh', 'Safe update workflow', 'Dirty-tree guard, ff-only pull, exec deploy'),
+      fileInfo('scripts/sh/runtest.sh', 'Frozen test entry', 'npm ci --ignore-scripts, health check, Playwright'),
     ],
   },
   {
     title: 'Runtime hygiene and tooling',
     lede: 'Local cleanup, dynamic resource caps, and the review pipeline stay close to the code they operate on.',
     files: [
-      fileInfo('teardown.sh', 'Local container cleanup', 'Remove the catalog container and project network'),
-      fileInfo('scripts/host-budget.sh', 'Dynamic host budget', 'Samples /proc/stat and MemAvailable, exports 50% caps'),
+      fileInfo('scripts/sh/teardown.sh', 'Local container cleanup', 'Remove the catalog container and project network'),
+      fileInfo('scripts/sh/host-budget.sh', 'Dynamic host budget', 'Samples /proc/stat and MemAvailable, exports 50% caps'),
       fileInfo('scripts/review/capture-review.js', 'This review pipeline', 'Playwright recording, cursor overlay, generated deck, WebM export'),
       fileInfo('.gitignore', 'Generated artifact excludes', 'node_modules, reports, test results'),
       fileInfo('.dockerignore', 'Slim build context', 'Excludes tests, tasks, node_modules, docs'),
@@ -186,24 +186,31 @@ const APP_TREE = `w0001-food-catalog/
 ├── tasks/                     2 task files + CURRENT.md
 └── tests/verifications/       22 screenshots + manifest + PDFs`;
 
-const TOOLING_TREE = `├── tools/
-│   ├── food-renderer/
-│   │   ├── index.html
-│   │   ├── materials.js
-│   │   ├── renderer.js
-│   │   └── models/            breakfast, pastry, savory, drinks
-│   ├── render-food.js
-│   └── optimize-food.py
-├── tests/e2e/                 catalog, capture, finalize
-├── scripts/
-│   ├── host-budget.sh
+const TOOLING_TREE = `├── scripts/
+│   ├── sh/
+│   │   ├── deploy.sh
+│   │   ├── redeploy.sh
+│   │   ├── runtest.sh
+│   │   ├── teardown.sh
+│   │   └── host-budget.sh
+│   ├── tools/
+│   │   ├── food-renderer/
+│   │   │   ├── index.html
+│   │   │   ├── materials.js
+│   │   │   ├── renderer.js
+│   │   │   └── models/        breakfast, pastry, savory, drinks
+│   │   ├── render-food.js
+│   │   └── optimize-food.py
 │   └── review/capture-review.js
-├── Dockerfile
-├── docker-compose.yml
-├── nginx.conf
-├── deploy.sh / redeploy.sh / runtest.sh / teardown.sh
+├── docker/
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   └── nginx.conf
+├── tests/
+│   ├── playwright.config.js
+│   ├── e2e/                   catalog, capture, finalize
+│   └── verifications/         22 screenshots + manifest + PDFs
 ├── package.json / package-lock.json
-├── playwright.config.js
 ├── README.md / LICENSE
 ├── .gitignore / .dockerignore
 └── docs/review/               WebM + poster + chapters`;
@@ -299,7 +306,7 @@ const DECK_SLIDES = [
           <p class="side-label">Reading the tree</p>
           <h3>Tooling is not shipped.</h3>
           <ul>
-            <li><strong>tools/food-renderer</strong> turns procedural models into static PNGs.</li>
+            <li><strong>scripts/tools/food-renderer</strong> turns procedural models into static PNGs.</li>
             <li><strong>tests/e2e</strong> proves behavior, media placement, and accessibility.</li>
             <li><strong>scripts</strong> owns the host budget and this review recording.</li>
             <li><strong>Delivery</strong> is an unprivileged nginx container with hard caps.</li>
@@ -387,8 +394,8 @@ const DECK_SLIDES = [
       <div class="outro-grid">
         <div class="command-panel">
           <p class="side-label">Commands</p>
-          <pre><code>./deploy.sh
-./runtest.sh
+          <pre><code>./scripts/sh/deploy.sh
+./scripts/sh/runtest.sh
 npm run render:food
 npm run review:video</code></pre>
         </div>
@@ -878,7 +885,7 @@ async function main() {
 
   const health = await fetch(`${BASE_URL}/healthz`).catch(() => null);
   if (!health?.ok) {
-    throw new Error(`Catalog is not reachable at ${BASE_URL}. Run ./deploy.sh first.`);
+    throw new Error(`Catalog is not reachable at ${BASE_URL}. Run ./scripts/sh/deploy.sh first.`);
   }
 
   const heroImage = fs.readFileSync(path.join(ROOT, 'assets/images/food/brioche-berry-pancakes.png')).toString('base64');

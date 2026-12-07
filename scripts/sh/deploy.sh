@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
 
 PROJECT="crumb-food-catalog"
 CONTAINER="crumb-food-catalog"
 HOST_PORT="${HOST_PORT:-4310}"
+export HOST_PORT
 
 echo "=============================================="
 echo " Crumb & Co. Food Catalog - Deploy"
@@ -25,19 +27,19 @@ if command -v ss >/dev/null 2>&1 && ss -ltnH "sport = :${HOST_PORT}" | grep -q .
   owner="$(docker ps --filter "publish=${HOST_PORT}" --format '{{.Names}}' | head -n 1)"
   if [ "$owner" != "$CONTAINER" ]; then
     echo "[x] Port ${HOST_PORT} is already in use${owner:+ by container ${owner}}." >&2
-    echo "    Stop that process or run: HOST_PORT=4311 ./deploy.sh" >&2
+    echo "    Stop that process or run: HOST_PORT=4311 ./scripts/sh/deploy.sh" >&2
     exit 1
   fi
 fi
 
-# shellcheck source=scripts/host-budget.sh
-source scripts/host-budget.sh
+# shellcheck source=scripts/sh/host-budget.sh
+source scripts/sh/host-budget.sh
 
 echo "[*] Building immutable nginx image..."
-docker compose -p "$PROJECT" build
+docker compose -f docker/docker-compose.yml -p "$PROJECT" build
 
 echo "[*] Starting the catalog with hard resource caps..."
-docker compose -p "$PROJECT" up -d --remove-orphans
+docker compose -f docker/docker-compose.yml -p "$PROJECT" up -d --remove-orphans
 
 echo "[*] Waiting for the container healthcheck..."
 status="starting"
@@ -51,7 +53,7 @@ done
 
 if [ "$status" != "healthy" ]; then
   echo "[x] Container failed to become healthy (status: ${status})." >&2
-  docker compose -p "$PROJECT" logs --tail 40 web >&2 || true
+  docker compose -f docker/docker-compose.yml -p "$PROJECT" logs --tail 40 web >&2 || true
   exit 1
 fi
 

@@ -1,15 +1,15 @@
 services:
   web:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: docker/Dockerfile
     image: crumb-food-catalog:local
     container_name: crumb-food-catalog
     ports:
       - "127.0.0.1:${HOST_PORT:-4310}:8080"
-    cpus: "${CONTAINER_CPUS:?Run deploy.sh to compute the host budget}"
-    mem_limit: "${CONTAINER_MEM_MB:?Run deploy.sh to compute the host budget}m"
-    memswap_limit: "${CONTAINER_MEM_MB:?Run deploy.sh to compute the host budget}m"
+    cpus: "${CONTAINER_CPUS:?Run scripts/sh/deploy.sh to compute the host budget}"
+    mem_limit: "${CONTAINER_MEM_MB:?Run scripts/sh/deploy.sh to compute the host budget}m"
+    memswap_limit: "${CONTAINER_MEM_MB:?Run scripts/sh/deploy.sh to compute the host budget}m"
     pids_limit: 100
     init: true
     security_opt:

@@ -22,66 +22,39 @@ w0001-food-catalog/
 ├── index.html
 ├── README.md
 ├── LICENSE
-├── Dockerfile
-├── docker-compose.yml
-├── nginx.conf
-├── deploy.sh
-├── redeploy.sh
-├── runtest.sh
-├── teardown.sh
 ├── package.json
-├── playwright.config.js
+├── package-lock.json
+├── .gitignore
+├── .dockerignore
 ├── assets/
 │   ├── favicon.svg
-│   └── images/
-│       └── food/
-│           ├── avocado-egg-toast.png
-│           ├── brioche-berry-pancakes.png
-│           ├── chicken-katsu-sando.png
-│           ├── dish-placeholder.svg
-│           ├── iced-caramel-latte.png
-│           ├── matcha-cream-croissant.png
-│           ├── strawberry-mochi-donut.png
-│           ├── truffle-mushroom-ramen.png
-│           └── yuzu-sparkling-lemonade.png
-├── scripts/
-│   └── host-budget.sh
-├── tools/
-│   ├── food-renderer/
-│   │   ├── index.html
-│   │   ├── materials.js
-│   │   ├── renderer.js
-│   │   └── models/
-│   ├── optimize-food.py
-│   └── render-food.js
+│   └── images/food/            8 dish PNGs + SVG fallback
 ├── src/
 │   ├── main.js
-│   ├── data/
-│   │   └── catalog.data.js
-│   ├── lib/
-│   │   └── focus-trap.js
-│   ├── state/
-│   │   └── catalog.state.js
-│   ├── components/
-│   │   ├── header.js
-│   │   ├── hero.js
-│   │   ├── category-bar.js
-│   │   ├── food-card.js
-│   │   ├── food-modal.js
-│   │   └── tray-drawer.js
-│   └── styles/
-│       ├── tokens.css
-│       ├── base.css
-│       └── components.css
+│   ├── data/catalog.data.js
+│   ├── state/catalog.state.js
+│   ├── lib/focus-trap.js
+│   ├── components/            header, hero, category-bar,
+│   │                          food-card, food-modal, tray-drawer
+│   └── styles/                tokens, base, components
+├── scripts/
+│   ├── sh/                    deploy, redeploy, runtest,
+│   │                          teardown, host-budget
+│   ├── tools/                 food-renderer, render-food,
+│   │                          optimize-food
+│   └── review/                capture-review
+├── docker/
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   └── nginx.conf
+├── tests/
+│   ├── playwright.config.js
+│   ├── e2e/                   catalog, capture, finalize
+│   └── verifications/         sealed evidence
 ├── tasks/
-└── tests/
-    ├── e2e/
-    │   ├── catalog.spec.js
-    │   ├── capture-evidence.js
-    │   └── finalize-evidence.js
-    └── verifications/
+└── docs/
+    └── review/                WebM, poster, chapters
 ```
-
 ## Local Preview
 
 Open `index.html` directly in any modern browser. No server or install step is required.
@@ -96,20 +69,20 @@ Then visit `http://127.0.0.1:4310`.
 
 ## Container Deployment
 
-`deploy.sh` samples the host CPU and `MemAvailable` at launch, computes 50% of the free capacity, and injects those values into the container limits. It refuses to start when host headroom is below the safety floor.
+`scripts/sh/deploy.sh` samples the host CPU and `MemAvailable` at launch, computes 50% of the free capacity, and injects those values into the container limits. It refuses to start when host headroom is below the safety floor.
 
 ```bash
-./deploy.sh
+./scripts/sh/deploy.sh
 ```
 
-The catalog is published on `http://127.0.0.1:4310` by default. Override the port with `HOST_PORT=4311 ./deploy.sh`.
+The catalog is published on `http://127.0.0.1:4310` by default. Override the port with `HOST_PORT=4311 ./scripts/sh/deploy.sh`.
 
 Other lifecycle commands:
 
 ```bash
-./redeploy.sh   # fast-forward the current branch, then redeploy
-./runtest.sh    # start the container if needed and run Playwright
-./teardown.sh   # remove the catalog container and network
+./scripts/sh/redeploy.sh   # fast-forward the current branch, then redeploy
+./scripts/sh/runtest.sh    # start the container if needed and run Playwright
+./scripts/sh/teardown.sh   # remove the catalog container and network
 ```
 
 The runtime container is an unprivileged nginx image (`USER 101`), drops all Linux capabilities, enables `no-new-privileges`, and applies explicit CPU, memory, swap, and PID caps.
@@ -119,7 +92,7 @@ The runtime container is an unprivileged nginx image (`USER 101`), drops all Lin
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund
 npx playwright install chromium
-npx playwright test
+npx playwright test --config tests/playwright.config.js
 ```
 
 On a machine that already has a matching Chromium cache, the install command is a no-op.
@@ -131,7 +104,7 @@ Coverage includes HTTP and `file://` rendering, the eight-render asset set, sear
 The repository includes a single-file review pipeline at `scripts/review/capture-review.js`. It drives the live catalog with Playwright, records the walkthrough to WebM, then appends a generated review deck covering the folder tree, per-file syntax summaries, and the end-to-end user flow.
 
 ```bash
-./deploy.sh
+./scripts/sh/deploy.sh
 npm run review:video
 ```
 
@@ -145,7 +118,7 @@ The recording runs at 1920x1080 with a custom cursor, chapter panel, progress ba
 
 ## Verification Evidence
 
-The sealed revision 4 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 22 evidence screenshots at 100/100, a 9/9 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
+The sealed revision 5 package lives at [tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md](tests/verifications/tasks/task-001-joyful-food-catalog/VERIFICATION.md). It contains 22 evidence screenshots at 100/100, a 9/9 Playwright pass, zero axe violations, a manifest seal, and a rendered PDF.
 
 The [global verification report](tests/verifications/GLOBAL_VERIFICATION.md) lists only sealed 100/100 packages.
 
@@ -153,7 +126,7 @@ The [global verification report](tests/verifications/GLOBAL_VERIFICATION.md) lis
 
 The visual direction is a sunlit neighborhood bakery with an editorial backbone: warm cream canvases, butter highlights, tomato CTAs, berry and pistachio accents, Fraunces headlines, hairline rules, and a full-width kitchen-notes band instead of a generic three-card feature grid. The catalog reads like a printed menu: numbered entries, category-tinted dish tiles, dotted price leaders, plain metadata, hairline separators, and text actions. Nothing overlays the food render, and each image is centered inside its tile at every breakpoint.
 
-The dish media is authored in code. `tools/food-renderer` builds each dish from Three.js primitives, renders it with warm studio lighting and contact shadows, and snapshots the WebGL canvas to a transparent PNG. The PNGs are quantized to a 256-color palette at 720px for crisp rendering without excess weight while keeping the whole set around 200KB. A single hand-authored `dish-placeholder.svg` is used only when a render fails to load.
+The dish media is authored in code. `scripts/tools/food-renderer` builds each dish from Three.js primitives, renders it with warm studio lighting and contact shadows, and snapshots the WebGL canvas to a transparent PNG. The PNGs are quantized to a 256-color palette at 720px for crisp rendering without excess weight while keeping the whole set around 200KB. A single hand-authored `dish-placeholder.svg` is used only when a render fails to load.
 
 ### Why PNG instead of SVG
 
@@ -165,4 +138,4 @@ Three.js can render true 3D geometry with lighting, shadows, and transparency to
 npm run render:food
 ```
 
-The script starts a temporary local server, launches headless Chromium with WebGL enabled, writes the eight PNGs, and runs `tools/optimize-food.py` to quantize them. It requires the pinned `three` devDependency and Pillow. Runtime delivery remains dependency-free: the container only serves the generated PNGs and the SVG fallback.
+The script starts a temporary local server, launches headless Chromium with WebGL enabled, writes the eight PNGs, and runs `scripts/tools/optimize-food.py` to quantize them. It requires the pinned `three` devDependency and Pillow. Runtime delivery remains dependency-free: the container only serves the generated PNGs and the SVG fallback.

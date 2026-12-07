@@ -3,7 +3,7 @@ FROM nginxinc/nginx-unprivileged:1.29-alpine
 LABEL org.opencontainers.image.title="Crumb and Co. Food Catalog"
 LABEL org.opencontainers.image.description="Static joyful artisan food catalog served by unprivileged nginx"
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY --chown=101:101 index.html /usr/share/nginx/html/index.html
 COPY --chown=101:101 assets /usr/share/nginx/html/assets

@@ -1,6 +1,9 @@
 node_modules/
-test-results/
-playwright-report/
-blob-report/
+tests/test-results/
+tests/playwright-report/
+tests/blob-report/
 .DS_Store
 docs/review/.tmp/
+
+__pycache__/
+*.pyc

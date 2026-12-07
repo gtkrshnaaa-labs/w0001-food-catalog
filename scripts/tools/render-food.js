@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '../..');
 const PORT = 4321;
 const SIZE = 1024;
 const MIME = {
@@ -60,7 +60,7 @@ function createServer() {
   });
   page.on('pageerror', (error) => errors.push(error.message));
 
-  await page.goto(`http://127.0.0.1:${PORT}/tools/food-renderer/index.html`, {
+  await page.goto(`http://127.0.0.1:${PORT}/scripts/tools/food-renderer/index.html`, {
     waitUntil: 'load',
   });
   await page.waitForFunction(() => window.__foodRendererReady === true, null, { timeout: 30000 });

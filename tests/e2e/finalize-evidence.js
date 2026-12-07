@@ -11,12 +11,12 @@ const PACKAGE_DIR = path.join(VERIFICATION_ROOT, 'tasks/task-001-joyful-food-cat
 const TASK_FILE = 'tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md';
 const PACKAGE_ID = 'task-001-joyful-food-catalog';
 
-const PACKAGE_REVISION = 4;
+const PACKAGE_REVISION = 5;
 const TITLE = 'Joyful food catalog redesign and static delivery';
 const SUMMARY =
   'Rebuilt the catalog as an editorial printed menu with numbered entries, dotted price leaders, and 3D renders whose alpha content is centered with equal margins in every tile.';
 const REVISION_NOTE =
-  'Revision 4 regenerates every dish render with centered alpha content and equal margins, rejects any source clipping, verifies the actual PNG content center within 3px at four viewports, and recaptures all 22 evidence screenshots.';
+  'Revision 5 reorganizes the repository tree without changing the rendered UI. UI screenshots and media remain unchanged; the test command now runs through scripts/sh/runtest.sh and generated reports live under tests.';
 
 function sha256(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -319,7 +319,7 @@ async function renderPdf(htmlPath, pdfPath, footerLeft) {
       container_memory_mb: containerMemoryMb,
     },
     tests: {
-      command: './runtest.sh',
+      command: './scripts/sh/runtest.sh',
       spec: 'tests/e2e/catalog.spec.js',
       expected: stats.expected,
       passed: stats.expected - stats.unexpected - stats.flaky,

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
 
 if ! git diff --quiet || ! git diff --cached --quiet; then
   echo "[x] Working tree is dirty. Commit or stash changes before redeploying." >&2
@@ -24,4 +25,4 @@ if git remote get-url origin >/dev/null 2>&1; then
   fi
 fi
 
-exec bash ./deploy.sh
+exec bash scripts/sh/deploy.sh

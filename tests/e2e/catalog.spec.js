@@ -15,6 +15,21 @@ function collectErrors(page) {
   return errors;
 }
 
+async function settleVisualState(page) {
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations({ subtree: true })
+        .filter((animation) => {
+          const iterations = animation.effect?.getTiming().iterations;
+          return Number.isFinite(iterations);
+        })
+        .map((animation) => animation.finished.catch(() => undefined))
+    )
+  );
+}
+
 async function expectAllImagesLoaded(page) {
   await expect
     .poll(async () =>
@@ -288,6 +303,7 @@ test('page, modal, and tray pass WCAG AA and best-practice checks', async ({ bro
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4310/');
 
+  await settleVisualState(page);
   const pageResults = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
     .analyze();
@@ -295,6 +311,7 @@ test('page, modal, and tray pass WCAG AA and best-practice checks', async ({ bro
 
   await page.locator('[data-item-id="brioche-berry-pancakes"] [data-details]').click();
   await expect(page.locator('.modal-dialog')).toBeVisible();
+  await settleVisualState(page);
   const modalResults = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
     .analyze();
@@ -303,6 +320,7 @@ test('page, modal, and tray pass WCAG AA and best-practice checks', async ({ bro
   await page.keyboard.press('Escape');
   await page.locator('[data-open-tray]').click();
   await expect(page.locator('.tray-drawer')).toBeVisible();
+  await settleVisualState(page);
   const trayResults = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
     .analyze();

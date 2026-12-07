@@ -1,7 +1,7 @@
 from pathlib import Path
 from PIL import Image
 
-FOLDER = Path(__file__).resolve().parent.parent / 'assets/images/food'
+FOLDER = Path(__file__).resolve().parents[2] / 'assets/images/food'
 OUTPUT_SIZE = 720
 CONTENT_SIZE = 600
 COLORS = 256
