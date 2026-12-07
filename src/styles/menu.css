@@ -1,0 +1,130 @@
+/* Menu page */
+.page-hero--menu {
+  padding-bottom: 26px;
+  border-bottom: 0;
+}
+
+.page-hero--menu .page-hero__row {
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+  align-items: end;
+}
+
+.catalog-section {
+  padding-top: 8px;
+}
+
+.menu-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 14px;
+}
+
+.menu-toolbar__note {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.menu-search {
+  position: relative;
+  width: min(430px, 100%);
+}
+
+.menu-search__icon {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.menu-search__input {
+  width: 100%;
+  height: 52px;
+  padding: 0 48px 0 50px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-search__input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.8;
+}
+
+.menu-search__input::-webkit-search-cancel-button,
+.menu-search__input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.menu-search__input:hover {
+  border-color: var(--border-strong);
+}
+
+.menu-search__input:focus {
+  outline: none;
+  border-color: var(--accent-tomato);
+  box-shadow: 0 0 0 3px rgba(188, 59, 24, 0.12);
+}
+
+.menu-search__clear {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--ink-secondary);
+  background: var(--bg-cream);
+  transform: translateY(-50%);
+}
+
+.menu-search__clear:hover {
+  background: var(--bg-cream-deep);
+}
+
+.menu-search__clear[hidden] {
+  display: none;
+}
+
+.category-bar {
+  margin: 6px 0 18px;
+}
+
+#catalog-grid {
+  margin-top: 6px;
+}
+
+@media (max-width: 760px) {
+  .page-hero--menu .page-hero__row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .menu-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .menu-toolbar__note {
+    text-align: left;
+  }
+
+  .menu-search {
+    width: 100%;
+  }
+}

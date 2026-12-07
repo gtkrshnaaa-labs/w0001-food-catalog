@@ -1,0 +1,370 @@
+/* Product detail page */
+#product-detail {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.product-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  padding: 34px 0 56px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.product-hero__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.8), transparent 64%),
+    var(--tint, var(--bg-cream));
+  overflow: hidden;
+}
+
+.product-hero__img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+
+.product-hero__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.product-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.6vw, 3.7rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.product-hero__price {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-tomato);
+}
+
+.product-hero__desc {
+  max-width: 54ch;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.product-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.product-meta span {
+  padding: 5px 11px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.product-hero__note {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.product-section {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.composition-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.composition-table {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.composition-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) 86px minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.composition-row__name {
+  font-weight: 600;
+}
+
+.composition-row__amount {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-tomato);
+  text-align: right;
+}
+
+.composition-row__note {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.allergen-card {
+  padding: 26px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--bg-cream);
+}
+
+.allergen-card h3 {
+  margin: 4px 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.allergen-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.allergen-list span {
+  padding: 4px 10px;
+  border: 1px solid rgba(188, 59, 24, 0.2);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-tomato);
+}
+
+.allergen-note {
+  margin-top: 14px;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.product-section--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+}
+
+.nutrition-card,
+.taste-card {
+  padding: 28px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.nutrition-card h2,
+.taste-card h2 {
+  margin: 4px 0 18px;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  letter-spacing: -0.025em;
+}
+
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.nutrition-grid > div {
+  padding: 14px;
+  background: var(--bg-canvas);
+}
+
+.nutrition-grid dt {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.nutrition-grid dd {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.taste-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meter-row__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.meter-row__meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meter-row__dots {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+}
+
+.meter-dot {
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-cream-deep);
+}
+
+.meter-dot.is-filled {
+  background: var(--accent-tomato);
+}
+
+.meter-row__value {
+  min-width: 26px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.taste-card__note {
+  margin-top: 16px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.product-section--notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 48px;
+}
+
+.chef-note h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.chef-note__signature {
+  margin-top: 16px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-tomato);
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.detail-list > div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.detail-list dt {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.detail-list dd {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.product-related {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+@media (max-width: 940px) {
+  .product-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .product-hero__media {
+    max-width: 520px;
+  }
+
+  .composition-grid,
+  .product-section--split,
+  .product-section--notes {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 620px) {
+  .product-hero {
+    padding-top: 24px;
+  }
+
+  .composition-row {
+    grid-template-columns: minmax(0, 1fr) 70px;
+    gap: 8px 14px;
+  }
+
+  .composition-row__note {
+    grid-column: 1 / -1;
+  }
+
+  .nutrition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
