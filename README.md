@@ -67,6 +67,18 @@ w0001-food-catalog/
 └── docs/
     └── review/                WebM, poster, chapters
 ```
+## Pages
+
+| Route | Purpose |
+| --- | --- |
+| `index.html` | Home with hero, three featured plates, kitchen notes, journal preview, and visit CTA |
+| `pages/menu.html` | Full menu with search, filters, previews, favorites, and tray |
+| `pages/products/<dish>.html` | Eight dish pages with composition, allergens, nutrition, taste, sourcing, and related plates |
+| `pages/blog/index.html` | Journal index |
+| `pages/blog/<slug>.html` | Four full journal articles |
+| `pages/story.html` | Kitchen story and values |
+| `pages/visit.html` | Hours, address, walk-in notes, and neighborhood map |
+
 ## Local Preview
 
 Open `index.html` directly in any modern browser. No server or install step is required.
