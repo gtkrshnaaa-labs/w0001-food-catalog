@@ -4,7 +4,7 @@ import { buildCroissant, buildMochiDonut } from './models/pastry.js';
 import { buildKatsuSando, buildRamen } from './models/savory.js';
 import { buildIcedLatte, buildYuzuLemonade } from './models/drinks.js';
 
-const SIZE = 720;
+const SIZE = 1024;
 const registry = new Map([
   ['brioche-berry-pancakes', buildPancakes],
   ['matcha-cream-croissant', buildCroissant],
@@ -73,7 +73,7 @@ function createScene() {
   return scene;
 }
 
-function fitToFrame(group, target = 1.95) {
+function fitToFrame(group, target = 1.5) {
   group.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(group);
   const size = box.getSize(new THREE.Vector3());

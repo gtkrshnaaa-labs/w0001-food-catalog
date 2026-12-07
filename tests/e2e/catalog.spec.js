@@ -233,6 +233,27 @@ test('responsive layouts avoid overflow and keep the hero image square', async (
       const centerY = mediaRect.top + mediaRect.height / 2;
       const hit = document.elementFromPoint(centerX, centerY);
 
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 720;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0, 720, 720);
+      const pixels = context.getImageData(0, 0, 720, 720).data;
+      let minX = 720;
+      let minY = 720;
+      let maxX = 0;
+      let maxY = 0;
+
+      for (let y = 0; y < 720; y += 2) {
+        for (let x = 0; x < 720; x += 2) {
+          if (pixels[(y * 720 + x) * 4 + 3] <= 24) continue;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+
       return {
         complete: image.complete,
         naturalWidth: image.naturalWidth,
@@ -243,6 +264,9 @@ test('responsive layouts avoid overflow and keep the hero image square', async (
           imageRect.bottom <= mediaRect.bottom + 1,
         centerOffsetX: Math.abs(imageRect.left + imageRect.width / 2 - centerX),
         centerOffsetY: Math.abs(imageRect.top + imageRect.height / 2 - centerY),
+        contentOffsetX: Math.abs((minX + maxX) / 2 - 360),
+        contentOffsetY: Math.abs((minY + maxY) / 2 - 360),
+        contentInside: minX > 0 && minY > 0 && maxX < 719 && maxY < 719,
         unobstructed: hit === image,
       };
     });
@@ -252,6 +276,9 @@ test('responsive layouts avoid overflow and keep the hero image square', async (
     expect(mediaAudit.inside).toBe(true);
     expect(mediaAudit.centerOffsetX).toBeLessThan(2);
     expect(mediaAudit.centerOffsetY).toBeLessThan(2);
+    expect(mediaAudit.contentOffsetX).toBeLessThan(3);
+    expect(mediaAudit.contentOffsetY).toBeLessThan(3);
+    expect(mediaAudit.contentInside).toBe(true);
     expect(mediaAudit.unobstructed).toBe(true);
   }
 });

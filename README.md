@@ -13,7 +13,7 @@ The app renders directly from `file://` without a build step, and ships with a h
 - **Favorites**: save dishes locally across reloads.
 - **Editorial menu list**: two-column printed-menu layout with numbered entries, category-tinted render tiles, dotted price leaders, plain metadata, and unobstructed food imagery.
 - **Accessibility**: skip link, visible focus rings, focus trap, Escape handling, focus restoration, live regions, and zero WCAG AA or best-practice violations in the automated axe checks.
-- **Performance**: eight 720px 8-bit PNG dish renders, one SVG fallback, intrinsic dimensions, and a total image payload under 180KB.
+- **Performance**: eight 720px 8-bit PNG dish renders, one SVG fallback, intrinsic dimensions, and a total image payload around 200KB.
 
 ## Architecture
 
@@ -136,7 +136,7 @@ The [global verification report](tests/verifications/GLOBAL_VERIFICATION.md) lis
 
 The visual direction is a sunlit neighborhood bakery with an editorial backbone: warm cream canvases, butter highlights, tomato CTAs, berry and pistachio accents, Fraunces headlines, hairline rules, and a full-width kitchen-notes band instead of a generic three-card feature grid. The catalog reads like a printed menu: numbered entries, category-tinted dish tiles, dotted price leaders, plain metadata, hairline separators, and text actions. Nothing overlays the food render, and each image is centered inside its tile at every breakpoint.
 
-The dish media is authored in code. `tools/food-renderer` builds each dish from Three.js primitives, renders it with warm studio lighting and contact shadows, and snapshots the WebGL canvas to a transparent PNG. The PNGs are quantized to a 256-color palette at 720px for crisp rendering without excess weight while keeping the whole set under 170KB. A single hand-authored `dish-placeholder.svg` is used only when a render fails to load.
+The dish media is authored in code. `tools/food-renderer` builds each dish from Three.js primitives, renders it with warm studio lighting and contact shadows, and snapshots the WebGL canvas to a transparent PNG. The PNGs are quantized to a 256-color palette at 720px for crisp rendering without excess weight while keeping the whole set around 200KB. A single hand-authored `dish-placeholder.svg` is used only when a render fails to load.
 
 ### Why PNG instead of SVG
 
