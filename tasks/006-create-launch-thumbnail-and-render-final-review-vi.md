@@ -17,8 +17,8 @@ on this laptop without being tracked by Git.
 
 ## Acceptance Criteria
 - [x] Reusable thumbnail renderer exists under scripts/review
-- [x] 1920x1080 thumbnail is generated with clear title, dish renders, and creator credit
-- [x] 1080x1080 square catalog variant is generated
+- [x] 1920x1080 thumbnail is generated with real website UI previews and creator credit
+- [x] 1080x1080 square catalog variant is generated as a 2x2 interface grid
 - [x] Thumbnail copy and layout stay readable at YouTube card size
 - [x] README documents the thumbnail command and output paths
 - [x] Final HD+ review video is rendered locally and playable
@@ -26,7 +26,7 @@ on this laptop without being tracked by Git.
 - [x] Working tree is clean and devv plus main are pushed
 
 ## Context / Notes
-- Thumbnail direction: warm cream canvas, Fraunces display type, three dish renders
+- Thumbnail direction: warm cream canvas, Fraunces display type, real browser UI previews
 - Review video: 610.7 seconds, 1600x900 HD+, constant-speed cursor, 52 sound events
 - Local video: docs/review/crumb-and-co-review.webm (22.3MB, ignored by Git)
 - Thumbnail renderer: scripts/review/render-thumbnail.js

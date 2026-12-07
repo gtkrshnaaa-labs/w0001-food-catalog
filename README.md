@@ -143,9 +143,13 @@ Output:
 - `docs/review/crumb-and-co-review-poster.jpg`
 - `docs/review/chapters.json`
 
+The recording runs at 1920x1080 with a constant-speed custom cursor, chapter panel, progress bar, generated slides, and a gtkrshnaaa watermark. It opens every one of the seventeen routes, including all eight dish pages and all four journal articles. Synthesized click, page transition, dialog, and checkout cues are mixed into the final WebM.
+
+The final encode uses the `jrottenberg/ffmpeg:8-alpine` image inside a dynamically capped container. It renders at 1600x900 HD+ with VP9 CRF 25 and a 96 kbps Opus track, so the result can be large and is intentionally ignored by Git. Run `npm run review:video` whenever you need the file locally. Set `REVIEW_KEEP_TEMP=1` to inspect the generated cover, deck stills, demo stills, soundtrack, and raw recording before the temporary directory is removed.
+
 ## Thumbnail
 
-The launch artwork is generated from the same code-driven design system and dish renders.
+The launch artwork is generated from actual website interface previews captured from the live pages.
 
 ```bash
 npm run render:thumbnail
@@ -154,13 +158,9 @@ npm run render:thumbnail
 Outputs:
 
 - `docs/review/crumb-and-co-thumbnail-16x9.jpg` for YouTube and wide catalog cards
-- `docs/review/crumb-and-co-thumbnail-1x1.jpg` for square catalog cards
+- `docs/review/crumb-and-co-thumbnail-1x1.jpg` for square catalog cards, arranged as a 2x2 interface grid
 
-Both variants carry the gtkrshnaaa mark and the Crumb & Co. identity. The renderer is at `scripts/review/render-thumbnail.js`.
-
-The recording runs at 1920x1080 with a constant-speed custom cursor, chapter panel, progress bar, generated slides, and a gtkrshnaaa watermark. It opens every one of the seventeen routes, including all eight dish pages and all four journal articles. Synthesized click, page transition, dialog, and checkout cues are mixed into the final WebM.
-
-The final encode uses the `jrottenberg/ffmpeg:8-alpine` image inside a dynamically capped container. It renders at 1600x900 HD+ with VP9 CRF 25 and a 96 kbps Opus track, so the result can be large and is intentionally ignored by Git. Run `npm run review:video` whenever you need the file locally. Set `REVIEW_KEEP_TEMP=1` to inspect the generated cover, deck stills, demo stills, soundtrack, and raw recording before the temporary directory is removed.
+Both variants carry the gtkrshnaaa mark, the Crumb & Co. identity, and real UI screenshots from the home, menu, product, and journal pages. The renderer is at `scripts/review/render-thumbnail.js`.
 
 ## Verification Evidence
 
