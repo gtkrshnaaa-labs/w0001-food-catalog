@@ -114,14 +114,32 @@ const ROOT_TREE = node('w0001-food-catalog', 'folder', 'Repository root', 'A sta
   ],
 });
 
-/** Depth-first list of nodes with their depth, for staggered reveal timing. */
+/**
+ * Depth-first list of nodes with a unique path key, depth, and parent key.
+ *
+ * Duplicate display names are common in a real repository (`index.html`,
+ * `pages`), so every row carries a `key` derived from its ancestors and a
+ * `parentKey` used by the explorer to toggle disclosure state.
+ */
 function flatten(tree) {
   const rows = [];
-  const walk = (current, depth, parentId) => {
-    rows.push({ id: current.id, name: current.name, kind: current.kind, depth, parentId, role: current.role, detail: current.detail, loc: current.loc, childCount: current.children ? current.children.length : 0 });
-    (current.children || []).forEach((child) => walk(child, depth + 1, current.id));
+  const walk = (current, depth, parentKey, parentPath) => {
+    const key = parentPath ? `${parentPath}/${current.name}` : current.name;
+    rows.push({
+      key,
+      parentKey,
+      id: current.id,
+      name: current.name,
+      kind: current.kind,
+      depth,
+      role: current.role,
+      detail: current.detail,
+      loc: current.loc,
+      childCount: current.children ? current.children.length : 0,
+    });
+    (current.children || []).forEach((child) => walk(child, depth + 1, key, key));
   };
-  walk(tree, 0, null);
+  walk(tree, 0, null, '');
   return rows;
 }
 

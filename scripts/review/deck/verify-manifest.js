@@ -47,12 +47,18 @@ for (const row of files) {
 
 const emptyFolders = rows.filter((row) => row.kind === 'folder' && row.childCount === 0).map((row) => row.id);
 
+const keySet = new Set(rows.map((row) => row.key));
+if (keySet.size !== rows.length) problems.push(`duplicate node keys: ${rows.length - keySet.size}`);
+for (const row of rows) {
+  if (row.parentKey && !keySet.has(row.parentKey)) problems.push(`orphan node: ${row.key}`);
+}
+
 console.log(`nodes: ${rows.length}`);
+console.log(`unique keys: ${keySet.size}`);
 console.log(`files: ${files.length}`);
 console.log(`folders: ${folders.length}`);
 console.log(`max depth: ${Math.max(...rows.map((row) => row.depth))}`);
 console.log(`loc verified: ${locChecks.length}`);
-console.log(`folders without children in manifest (summarized in prose): ${emptyFolders.join(', ')}`);
 
 if (problems.length) {
   console.error(problems.join('\n'));
