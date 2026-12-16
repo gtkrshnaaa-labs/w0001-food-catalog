@@ -6,10 +6,8 @@
   "scripts": {
     "serve": "python3 -m http.server 4310 --bind 127.0.0.1",
     "render:food": "node scripts/tools/render-food.js && python3 scripts/tools/optimize-food.py",
-    "review:video": "node scripts/review/capture-review.js",
     "test": "playwright test --config tests/playwright.config.js",
-    "test:headed": "playwright test --headed",
-    "render:thumbnail": "node scripts/review/render-thumbnail.js"
+    "test:headed": "playwright test --headed"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
