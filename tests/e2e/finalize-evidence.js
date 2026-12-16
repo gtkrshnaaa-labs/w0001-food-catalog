@@ -8,7 +8,7 @@ const { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..');
 const VERIFICATION_ROOT = path.join(ROOT, 'tests/verifications');
 const PACKAGE_DIR = path.join(VERIFICATION_ROOT, 'tasks/task-001-joyful-food-catalog');
-const TASK_FILE = 'tasks/005-extend-review-video-across-every-page-with-creator.md';
+const TASK_FILE = 'tasks/001-fix-static-delivery-and-elevate-joyful-food-catalo.md';
 const PACKAGE_ID = 'task-001-joyful-food-catalog';
 
 const PACKAGE_REVISION = 7;
