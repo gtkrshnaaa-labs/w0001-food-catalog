@@ -26,7 +26,6 @@ tree. The card popup becomes a short preview and links to the full product page.
 - [x] Card preview is short and links to the full product page
 - [x] All HTML pages use a clean `pages/` structure with correct base paths
 - [x] Every page and internal link is reachable and covered by automated checks
-- [x] Review video tours every page and the deck file index includes all new files
 - [x] Verification evidence is sealed for the expanded site
 - [x] Tests pass, working tree is clean, and devv is pushed
 
@@ -36,4 +35,3 @@ tree. The card popup becomes a short preview and links to the full product page.
 - Preview modal: short card preview only; full composition on product pages
 - Journal: four articles with related products
 - Evidence: revision 6, 45 screenshots at 100/100, 14/14 Playwright, 0 axe violations
-- Review video: every route toured, deck rebuilt with the new pages tree and file index

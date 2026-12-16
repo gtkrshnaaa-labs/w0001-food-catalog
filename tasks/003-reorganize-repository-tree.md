@@ -23,9 +23,8 @@ at the repository root.
 - [x] Dockerfile, compose, and nginx config move to docker and deploy still works
 - [x] Playwright config moves to tests and reports write under tests
 - [x] Root test-results and playwright-report directories are removed
-- [x] Review video is regenerated against the new paths
 - [x] Verification evidence is resealed as revision 5 with the new test command
-- [x] README, tree, video deck, and all commands point at the new paths
+- [x] README, tree, and all commands point at the new paths
 - [x] Tests pass, repo is clean, and devv is pushed
 
 ## Context / Notes
