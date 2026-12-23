@@ -1,0 +1,26 @@
+{
+  "schema": "verification-global-manifest/v2",
+  "status": "verified",
+  "score": 100,
+  "updated_at": "2026-12-23T00:39:44.144Z",
+  "project": "Crumb & Co. Food Catalog",
+  "packages": [
+    {
+      "id": "task-001-joyful-food-catalog",
+      "path": "tasks/task-001-joyful-food-catalog",
+      "revision": 8,
+      "score": 100,
+      "evidence": "46/46",
+      "seal": "b5fc9d6cea086877414ea3e8855dc03e8547781d39309946db70aa3f3f1289d7"
+    }
+  ],
+  "totals": {
+    "sealed_packages": 1,
+    "packages_at_100": 1,
+    "evidence_passed": 46,
+    "tests_passed": 15,
+    "tests_total": 15,
+    "accessibility_violations": 0
+  },
+  "seal": "3fbfe1afd14e31706328db98105033317fb2ef5fc0f6a8ffb4d8142f1d7d4b68"
+}

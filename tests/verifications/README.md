@@ -1,41 +1,10 @@
 # Verification Evidence
 
-Project-local proof packages for UI audits and task delivery.
+Project-local proof package for Crumb & Co. Food Catalog.
 
-## Structure
+- Package: [tasks/task-001-joyful-food-catalog/VERIFICATION.md](tasks/task-001-joyful-food-catalog/VERIFICATION.md)
+- PDF: [tasks/task-001-joyful-food-catalog/VERIFICATION.pdf](tasks/task-001-joyful-food-catalog/VERIFICATION.pdf)
+- Global report: [global/GLOBAL_VERIFICATION.md](global/GLOBAL_VERIFICATION.md)
+- Global PDF: [global/GLOBAL_VERIFICATION.pdf](global/GLOBAL_VERIFICATION.pdf)
 
-```text
-tests/verifications/
-├── GLOBAL_VERIFICATION.md
-├── GLOBAL_VERIFICATION.pdf
-├── global-manifest.json
-└── tasks/
-    └── task-001-joyful-food-catalog/
-        ├── VERIFICATION.md
-        ├── VERIFICATION.pdf
-        ├── manifest.json
-        ├── SEAL.sha256
-        ├── capture-data.json
-        ├── playwright-results.json
-        └── screenshots/
-```
-
-## Rules
-
-- Only sealed 100/100 packages appear in the global report.
-- Every screenshot carries a score, goal verdict, and intent verdict.
-- The minimum score for the package is the minimum score of its required screenshots.
-- Any sub-100 result requires a fix, a rerun, fresh screenshots, new scores, a new revision, and regenerated Markdown, PDF, manifest, seal, and global report.
-- The manifest seal is the SHA-256 of the compact JSON serialization of the manifest without its `seal` field.
-
-## Reproduce
-
-With the container running on `http://127.0.0.1:4310`:
-
-```bash
-./scripts/sh/runtest.sh
-node tests/e2e/capture-evidence.js
-node tests/e2e/finalize-evidence.js
-```
-
-`finalize-evidence.js` verifies every screenshot hash, score, verdict, and test result before sealing. It refuses to seal a package that is not a clean 100/100 pass.
+The package is sealed at 100/100 with 46 reviewed screenshots. The manifest seal covers the scope, run, revision, status, package score, and screenshot hashes.

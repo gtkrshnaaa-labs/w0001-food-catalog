@@ -1,0 +1,15 @@
+{
+  "schema": "verification-index/v1",
+  "project": "Crumb & Co. Food Catalog",
+  "updated_at": "2026-12-23T00:39:44.144Z",
+  "packages": [
+    {
+      "id": "task-001-joyful-food-catalog",
+      "path": "tasks/task-001-joyful-food-catalog",
+      "status": "verified",
+      "revision": 8,
+      "score": 100,
+      "seal": "b5fc9d6cea086877414ea3e8855dc03e8547781d39309946db70aa3f3f1289d7"
+    }
+  ]
+}
